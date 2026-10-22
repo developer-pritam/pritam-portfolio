@@ -1,0 +1,214 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import StationGrid from '../../components/StationGrid.astro';
+import { site, lines } from '../../data/site';
+import { mediaFor } from '../../lib/media';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const line = lines[d.line];
+const m = mediaFor(entry);
+const showStack = d.visibility === 'public' && d.stack && d.stack.length > 0;
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const sameLine = all.filter((e) => e.data.line === d.line && e.id !== entry.id);
+const idx = all.findIndex((e) => e.id === entry.id);
+const prev = all[idx - 1];
+const next = all[idx + 1];
+const nextStations = sameLine.slice(0, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': d.line === 'apps' ? 'SoftwareApplication' : 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  url: d.live ?? new URL(`/work/${entry.id}`, Astro.site).toString(),
+  author: { '@type': 'Person', name: site.name, url: site.url },
+  ...(d.repo ? { codeRepository: d.repo } : {}),
+  ...(d.line === 'apps' ? { operatingSystem: 'macOS', applicationCategory: 'UtilitiesApplication' } : {}),
+};
+---
+
+<Base title={d.title} description={d.summary} type="article" jsonLd={jsonLd} image={m.poster}>
+  <article style={`--line:${line.color}`}>
+    <header class="station-head">
+      <div class="track" aria-hidden="true">
+        <span class="stop"></span>
+      </div>
+      <div class="text">
+        <p class="meta meta-line">
+          <span class="code">{d.code}</span>
+          <a href={`/#${d.line}`} class="line-name">{line.name}</a>
+          {d.alsoOn.map((o) => <a href={`/#${o}`} class="line-name" style={`--line:${lines[o].color}`}>⇄ {lines[o].name}</a>)}
+        </p>
+        <h1>{d.title}</h1>
+        <p class="summary">{d.summary}</p>
+        <p class="meta meta-line">
+          <span class="chip" data-status={d.status}>{d.status}</span>
+          <span>{d.year}</span>
+          {d.visibility === 'company' && <span>· built at Lingopanda</span>}
+          {d.visibility === 'private' && <span>· product, closed source</span>}
+          {d.visibility === 'public' && d.repo && <span>· open source</span>}
+        </p>
+        <ul class="links">
+          {d.live && <li><a href={d.live} rel="noopener">Live ↗</a></li>}
+          {d.repo && <li><a href={d.repo} rel="noopener">GitHub ↗</a></li>}
+          {d.npm && <li><a href={d.npm} rel="noopener">npm ↗</a></li>}
+        </ul>
+        {
+          showStack && (
+            <p class="meta stack">
+              <span>Stack</span> {d.stack!.join(' · ')}
+            </p>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      m.video ? (
+        <figure class="hero-media" class:list={{ vertical: m.vertical }}>
+          <video controls preload="metadata" playsinline poster={m.poster}>
+            <source src={m.video} type="video/mp4" />
+          </video>
+          <figcaption class="meta">{d.title} — short launch video</figcaption>
+        </figure>
+      ) : (
+        m.poster && (
+          <figure class="hero-media">
+            <img src={m.poster} alt={`${d.title} screenshot`} width="1600" height="1000" />
+          </figure>
+        )
+      )
+    }
+
+    <div class="columns">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside>
+        <SpecTable rows={d.spec} />
+      </aside>
+    </div>
+
+    {
+      nextStations.length > 0 && (
+        <section class="section">
+          <h2>
+            <span class="swatch" />
+            Next stations on the {line.short} line
+          </h2>
+          <StationGrid entries={nextStations} />
+        </section>
+      )
+    }
+
+    <nav class="pager" aria-label="Other stations">
+      {prev ? <a href={`/work/${prev.id}`}>← {prev.data.title}</a> : <span />}
+      <a href="/">Map</a>
+      {next ? <a href={`/work/${next.id}`}>{next.data.title} →</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .station-head {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 1.25rem;
+    padding-block: 2rem 1.5rem;
+  }
+  .track {
+    position: relative;
+    background: var(--line);
+    border-radius: 999px;
+    width: 10px;
+    justify-self: center;
+  }
+  .stop {
+    position: absolute;
+    left: 50%;
+    top: 3.2rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 4px solid var(--ink);
+    transform: translateX(-50%);
+  }
+  .line-name {
+    color: var(--line);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .station-head h1 {
+    font-size: var(--fs-4);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.4rem 0 0.6rem;
+  }
+  .summary {
+    font-size: var(--fs-2);
+    line-height: 1.3;
+    max-width: 40ch;
+    margin: 0 0 0.75rem;
+  }
+  .stack {
+    margin-top: 0.75rem;
+  }
+  .stack span {
+    color: var(--line);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+  }
+  .hero-media {
+    margin: 0 0 2rem;
+  }
+  .hero-media video,
+  .hero-media img {
+    width: 100%;
+    max-height: 72vh;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-3);
+    object-fit: contain;
+  }
+  .hero-media.vertical video {
+    max-height: 80vh;
+    width: auto;
+    margin-inline: auto;
+  }
+  .hero-media figcaption {
+    margin-top: 0.4rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+    gap: var(--gutter);
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: var(--fs-0);
+  }
+</style>

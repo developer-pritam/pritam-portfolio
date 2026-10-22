@@ -1,0 +1,1 @@
+SQL, Actually is live: a SQL course where you join ShopKart, an Indian online store, as its first data analyst, and every lesson starts with a message from your team. 78 narrated lessons, real SQL that runs right in your browser, and one question a day to keep the streak. The first 19 lessons are free: sql-actually.developerpritam.workers.dev

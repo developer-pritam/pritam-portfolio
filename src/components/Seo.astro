@@ -1,0 +1,72 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  image = '/og-default.png',
+  type = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+// With build.format = 'file' the build-time pathname carries ".html"; canonical URLs never do.
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+const isHome = path === '/';
+const fullTitle = isHome ? site.title : `${title} · ${site.brand}`;
+const canonical = new URL(path, Astro.site);
+const ogImage = new URL(image, Astro.site);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: [site.brand, site.handle],
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: site.role.title,
+  worksFor: { '@type': 'Organization', name: site.role.company },
+  address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },
+  sameAs: Object.values(site.links),
+};
+const ld = jsonLd ? (Array.isArray(jsonLd) ? [person, ...jsonLd] : [person, jsonLd]) : [person];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta name="author" content={site.name} />
+<meta name="theme-color" content="#0d0f14" />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.brand} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_IN" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={`@${site.handle}`} />
+<meta name="twitter:creator" content={`@${site.handle}`} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

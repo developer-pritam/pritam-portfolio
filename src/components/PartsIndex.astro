@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { lines } from '../data/site';
+
+/**
+ * "Timetable": every station as a plain, screen-reader-friendly list.
+ * It sits under the map so the map is never the only way in.
+ */
+interface Props {
+  entries: CollectionEntry<'work'>[];
+  caption?: string;
+}
+
+const { entries, caption = 'Timetable — every station, newest first' } = Astro.props;
+const rows = [...entries].sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
+---
+
+<table class="sheet timetable">
+  <caption class="meta">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Code</th>
+      <th scope="col">Station</th>
+      <th scope="col">Line</th>
+      <th scope="col">Status</th>
+      <th scope="col">Year</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((e) => (
+        <tr style={`--line:${lines[e.data.line].color}`}>
+          <td>
+            <span class="code">{e.data.code}</span>
+          </td>
+          <td>
+            <a href={`/work/${e.id}`}>{e.data.title}</a>
+          </td>
+          <td class="meta line">{lines[e.data.line].short}</td>
+          <td>
+            <span class="chip" data-status={e.data.status}>{e.data.status}</span>
+          </td>
+          <td class="meta">{e.data.year}</td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .timetable td {
+    vertical-align: middle;
+  }
+  .timetable a {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .line {
+    color: var(--line);
+  }
+  @media (max-width: 640px) {
+    .timetable th:nth-child(3),
+    .timetable td:nth-child(3),
+    .timetable th:nth-child(5),
+    .timetable td:nth-child(5) {
+      display: none;
+    }
+  }
+</style>

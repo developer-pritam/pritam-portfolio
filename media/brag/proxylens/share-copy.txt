@@ -1,0 +1,1 @@
+Stripe can't reach localhost:3000. ProxyLens can — run `proxylens 3000` for a public URL, no signup, then inspect and replay every request that comes through.

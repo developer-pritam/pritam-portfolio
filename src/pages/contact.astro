@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contact" description="Get in touch with Pritam Kumar.">
+  <h1>Contact</h1>
+  <p>
+    Email is best: <a href={`mailto:${site.email}`}>{site.email}</a>. I'm in New Delhi (IST, UTC+5:30) and reply
+    within a day or two.
+  </p>
+
+  <h2>Good reasons to write</h2>
+  <ul>
+    <li>Backend, platform or AI-infrastructure roles, especially founding-team or early-stage.</li>
+    <li>Questions about <a href="/work/proxylens">ProxyLens</a>, <a href="/work/promptdeploy">PromptDeploy</a> or the Mac apps.</li>
+    <li>Something you built with <a href="/work/reel">/reel</a> or <a href="/work/create-vibe-project">create-vibe-project</a>.</li>
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <ul class="links">
+    <li><a href={site.links.github} rel="me">GitHub</a></li>
+    <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
+    <li><a href={site.links.x} rel="me">X</a></li>
+    <li><a href={site.links.youtube} rel="me">YouTube</a></li>
+    <li><a href={site.links.npm} rel="me">npm</a></li>
+  </ul>
+</Base>

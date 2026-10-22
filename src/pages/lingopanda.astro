@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StationGrid from '../components/StationGrid.astro';
+import { lines } from '../data/site';
+
+// The line's own stations first, then interchanges from other lines.
+const entries = (await getCollection('work', ({ data }) => data.line === 'lingopanda' || data.alsoOn.includes('lingopanda'))).sort(
+  (a, b) => Number(a.data.line !== 'lingopanda') - Number(b.data.line !== 'lingopanda') || a.data.order - b.data.order,
+);
+const line = lines.lingopanda;
+---
+
+<Base
+  title="Lingopanda line"
+  description="What Pritam Kumar built at Lingopanda as founding engineer: the app backend, Pingohub IAM, the Nexus API hub, an AI operations agent, real-time voice, media pipelines and more."
+>
+  <header class="head" style={`--line:${line.color}`}>
+    <p class="meta"><span class="code">L</span> Lingopanda line · 2021 → now</p>
+    <h1>Founding engineer at Lingopanda</h1>
+    <p class="lede">
+      An AI speaking-practice app for English and Spanish with <mark>3M+ downloads</mark>. I built the first version
+      alone in 2021 and have run the backend and platform since 2022: the app's APIs, voice services, the AI gateway,
+      identity for internal tools, an AI operations agent, media pipelines and the company website.
+    </p>
+    <dl class="board">
+      <div><dt>Downloads</dt><dd><strong>3M+</strong><span class="note">2M+ Google Play · 1M+ App Store</span></dd></div>
+      <div><dt>Ratings</dt><dd><strong>4.5 / 4.8</strong><span class="note">96K Play reviews · 21K App Store ratings</span></dd></div>
+      <div><dt>Recognition</dt><dd><strong>GPA 2026</strong><span class="note">Google Play Accelerator India</span></dd></div>
+      <div><dt>Internal tools behind one login</dt><dd><strong>8+</strong><span class="note">all on Pingohub IAM</span></dd></div>
+    </dl>
+  </header>
+
+  <section class="section">
+    <h2><span class="swatch" style={`--line:${line.color}`}></span>How we do things</h2>
+    <ul class="principles">
+      <li><strong>Edge first.</strong> Most internal services run close to users with a small database each; containers only where a job needs them.</li>
+      <li><strong>Safe by construction.</strong> Anything that touches production data has no delete path, previews every change, needs a reason and an approval, and writes an audit record.</li>
+      <li><strong>One login.</strong> Pingohub IAM sits in front of every internal tool and signs a separate token for each one.</li>
+      <li><strong>One API hub.</strong> Nexus sits in front of every AI vendor; services ask for a use case, not a provider, and get failover and per-feature cost for free.</li>
+      <li><strong>Humans approve.</strong> AI agents propose, people approve. Media pipelines have review gates at each stage.</li>
+      <li><strong>Everything observable.</strong> Spend, store rankings and product analytics are tracked in-house and readable by the whole team.</li>
+      <li><strong>Small tools, fast.</strong> Most systems here began as a tool for one teammate and grew into a service for the company.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2><span class="swatch" style={`--line:${line.color}`}></span>Stations on this line <span class="meta">{entries.length}</span></h2>
+    <StationGrid entries={entries} />
+  </section>
+
+  <p class="meta">
+    Described at the level of approach and outcome. Internal hostnames, data, costs and vendor details stay internal.
+  </p>
+</Base>
+
+<style>
+  .head {
+    padding-block: 2rem 0.5rem;
+  }
+  .head h1 {
+    font-size: var(--fs-4);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: var(--fs-2);
+    line-height: 1.35;
+    max-width: 52ch;
+  }
+  .principles {
+    display: grid;
+    gap: 0.6rem;
+    padding-left: 1.1rem;
+    max-width: 70ch;
+  }
+</style>

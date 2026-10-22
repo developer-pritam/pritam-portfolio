@@ -1,0 +1,1 @@
+My Mac kept opening work links in the wrong browser, signed out, so I built Browser Picker: click any link, press 1–9, and it opens where you meant. Native Swift, free and open source: browserpicker.developerpritam.in

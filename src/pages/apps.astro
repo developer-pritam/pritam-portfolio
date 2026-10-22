@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StationGrid from '../components/StationGrid.astro';
+import { lines } from '../data/site';
+
+const apps = (await getCollection('work', ({ data }) => data.line === 'apps')).sort((a, b) => a.data.order - b.data.order);
+const line = lines.apps;
+---
+
+<Base title="Mac apps" description="Native macOS utilities by Pritam Kumar: PortBar, PeekDock and Browser Picker. Free, open source, Swift.">
+  <header class="head" style={`--line:${line.color}`}>
+    <p class="meta"><span class="code">M</span> Mac line</p>
+    <h1>Mac apps</h1>
+    <p class="lede">Small native utilities I wanted to exist. Each is free, open source, and has its own download page.</p>
+  </header>
+
+  <StationGrid entries={apps} />
+
+  <table class="sheet">
+    <caption class="meta">Requirements and downloads</caption>
+    <thead>
+      <tr>
+        <th scope="col">App</th>
+        <th scope="col">Requires</th>
+        <th scope="col">Get it</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        apps.map((a) => {
+          const req = a.data.spec.find((s) => s.label.toLowerCase().startsWith('requires'));
+          return (
+            <tr>
+              <td>
+                <a href={`/work/${a.id}`}>{a.data.title}</a>
+              </td>
+              <td class="meta">{req?.value ?? '—'}</td>
+              <td class="meta">
+                {a.data.live && <a href={a.data.live}>Download</a>}
+                {a.data.repo && (
+                  <>
+                    {' · '}
+                    <a href={a.data.repo}>Source</a>
+                  </>
+                )}
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</Base>
+
+<style>
+  .head {
+    padding-block: 2rem 0.5rem;
+  }
+  .head h1 {
+    font-size: var(--fs-4);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: var(--fs-2);
+    line-height: 1.35;
+    max-width: 48ch;
+  }
+</style>

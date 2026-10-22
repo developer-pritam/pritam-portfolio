@@ -1,0 +1,176 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { lines, lineOrder } from '../data/site';
+
+/**
+ * The home map. Each line is a horizontal row; each station a project.
+ * Interchanges show the other line's colour as a small badge. The train
+ * rides the longest line as the page scrolls (CSS scroll-driven, optional).
+ */
+interface Props {
+  entries: CollectionEntry<'work'>[];
+}
+const { entries } = Astro.props;
+
+const X0 = 196;
+const STEP = 116;
+const ROW = 104;
+const Y0 = 28;
+const PAD_R = 110;
+
+const rows = lineOrder
+  .map((id) => ({
+    id,
+    stations: entries.filter((e) => e.data.onMap && e.data.line === id).sort((a, b) => a.data.order - b.data.order),
+  }))
+  .filter((r) => r.stations.length)
+  .map((r, i) => ({ ...r, y: Y0 + i * ROW + 24 }));
+
+const maxN = Math.max(...rows.map((r) => r.stations.length));
+const width = X0 + (maxN - 1) * STEP + PAD_R + 40;
+const height = Y0 + rows.length * ROW;
+const xAt = (i: number) => X0 + i * STEP;
+
+const trainRow = rows.reduce((a, b) => (b.stations.length > a.stations.length ? b : a), rows[0]);
+const trainPath = `M ${xAt(0) - 56} ${trainRow.y} H ${xAt(trainRow.stations.length - 1) + 56}`;
+---
+
+<figure class="map" aria-labelledby="map-title">
+  <figcaption class="meta" id="map-title">
+    Project map — every line is a discipline, every station a project. Dashed stations are unfinished.{' '}
+    <span class="hint">Scroll sideways on small screens.</span>
+  </figcaption>
+  <div class="scroller">
+    <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} style={`min-width:${width}px`} role="img" aria-label="Project map">
+      {
+        rows.map((row) => {
+          const c = lines[row.id].color;
+          const x1 = xAt(0) - 56;
+          const x2 = xAt(row.stations.length - 1) + 56;
+          return (
+            <g class="line">
+              <path d={`M ${x1} ${row.y} H ${x2}`} stroke={c} stroke-width="9" stroke-linecap="round" fill="none" />
+              <text x={x1 - 14} y={row.y + 4} text-anchor="end" class="line-label" fill={c}>
+                {lines[row.id].short}
+              </text>
+            </g>
+          );
+        })
+      }
+      {
+        rows.map((row) =>
+          row.stations.map((s, i) => {
+            const x = xAt(i);
+            const y = row.y;
+            const c = lines[row.id].color;
+            const others = s.data.alsoOn;
+            return (
+              <a href={`/work/${s.id}`} class="station" data-status={s.data.status}>
+                <title>{`${s.data.title} — ${lines[row.id].name}${others.length ? ' · also on ' + others.map((o) => lines[o].short).join(', ') : ''}`}</title>
+                {others.map((o, k) => (
+                  <circle cx={x + 12 + k * 9} cy={y - 14} r="4" fill={lines[o].color} />
+                ))}
+                <circle cx={x} cy={y} r={others.length ? 9 : 7.5} fill="var(--bg)" stroke={others.length ? 'var(--ink)' : c} stroke-width="3.5" />
+                <text x={x + 8} y={y + 24} transform={`rotate(32 ${x + 8} ${y + 24})`} class="label">
+                  {s.data.short ?? s.data.title}
+                </text>
+              </a>
+            );
+          }),
+        )
+      }
+      <g class="train" style={`--train-path: "${trainPath}"`} aria-hidden="true">
+        <rect x="-15" y="-7" width="30" height="14" rx="7" fill="var(--ink)" stroke="var(--bg)" stroke-width="2.5" />
+        <rect x="5" y="-3.5" width="6" height="7" rx="2" fill="var(--accent)" />
+      </g>
+    </svg>
+  </div>
+</figure>
+
+<style>
+  .map {
+    margin: 1.5rem 0 0;
+  }
+  figcaption {
+    margin-bottom: 0.5rem;
+  }
+  .hint {
+    display: none;
+  }
+  .scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-3);
+    background:
+      linear-gradient(var(--hairline) 1px, transparent 1px) 0 0 / 100% 35px,
+      linear-gradient(90deg, var(--hairline) 1px, transparent 1px) 0 0 / 35px 100%,
+      var(--bg-2);
+    background-blend-mode: normal;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .line-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .station {
+    cursor: pointer;
+  }
+  .station .label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--ink);
+    paint-order: stroke;
+    stroke: var(--bg-2);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  .station:hover .label,
+  .station:focus-visible .label {
+    fill: var(--accent);
+  }
+  .station:hover circle:last-of-type {
+    stroke-width: 5;
+  }
+  .station[data-status='wip'] circle:last-of-type,
+  .station[data-status='beta'] circle:last-of-type {
+    stroke-dasharray: 3 3;
+  }
+  .train {
+    offset-path: path(var(--train-path));
+    offset-distance: 30%;
+    offset-rotate: auto;
+  }
+  @supports (animation-timeline: scroll()) {
+    .train {
+      animation: ride linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes ride {
+      from {
+        offset-distance: 0%;
+      }
+      to {
+        offset-distance: 100%;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .train {
+      animation: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .hint {
+      display: inline;
+    }
+  }
+</style>

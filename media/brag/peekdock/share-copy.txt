@@ -1,0 +1,1 @@
+macOS never shipped Dock window previews, so I built them. PeekDock shows live thumbnails of every window an app has open (even minimized ones and windows on other Spaces) when you hover its Dock icon, and one click takes you straight there. Native Swift, ~0% CPU at idle, free and open source: peekdock.developerpritam.in

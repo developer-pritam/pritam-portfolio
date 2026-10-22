@@ -1,0 +1,2 @@
+/reel — Topic in. Reel out.
+Type one line in Claude Code and get back a finished 9:16 short: sourced research, voice-first timing, real archive footage with credits, word-synced captions, cover and sources.md. It's the plugin behind my channel Pritam Explains (16.6K subscribers) → github.com/developer-pritam/video-plugin

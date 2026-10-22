@@ -1,0 +1,37 @@
+---
+interface Props {
+  rows: { label: string; value: string }[];
+  title?: string;
+}
+const { rows, title = 'Specifications' } = Astro.props;
+---
+
+{
+  rows.length > 0 && (
+    <table class="sheet spec">
+      <caption class="meta">{title}</caption>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            <td>{r.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+<style>
+  .spec {
+    max-width: 48rem;
+  }
+  caption {
+    text-align: left;
+    padding-bottom: 0.5rem;
+  }
+  th {
+    width: 14rem;
+    border-top: 1px solid var(--hairline) !important;
+  }
+</style>

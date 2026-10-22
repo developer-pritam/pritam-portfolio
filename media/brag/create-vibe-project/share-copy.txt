@@ -1,0 +1,3 @@
+Made create-vibe-project: run `npx create-vibe-project`, answer 13 questions, and get a full-stack monorepo with your frontend, API, database, auth, payments, AI, CI and deploy already wired.
+Not a starter template you piece together: `npm run dev` and `npm run deploy` come already configured.
+vibestack.developerpritam.in

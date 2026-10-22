@@ -1,0 +1,84 @@
+/** Every discipline is a metro line. Each project is a station on one line, sometimes an interchange with another. */
+export const lines = {
+  products: { name: 'Products line', short: 'Products', color: '#4F8CFF', blurb: 'Things people pay for' },
+  apps: { name: 'Mac line', short: 'Mac apps', color: '#B18CFF', blurb: 'Native macOS utilities' },
+  tools: { name: 'Tools line', short: 'Dev tools', color: '#2ED3E6', blurb: 'CLIs and small utilities' },
+  games: { name: 'Games line', short: 'Games', color: '#3DD68C', blurb: 'Finished and unfinished' },
+  lab: { name: 'Lab line', short: 'Lab', color: '#FFC63D', blurb: 'Hardware and experiments' },
+  ai: { name: 'AI & Voice line', short: 'AI & Voice', color: '#FF5FA2', blurb: 'Speech, models, evals' },
+  lingopanda: { name: 'Lingopanda line', short: 'Lingopanda', color: '#FF7A1A', blurb: 'Platform work at the company' },
+} as const;
+
+export type LineId = keyof typeof lines;
+export const lineOrder: LineId[] = ['products', 'apps', 'tools', 'games', 'lab', 'ai', 'lingopanda'];
+
+export const site = {
+  brand: 'Developer Pritam',
+  name: 'Pritam Kumar',
+  handle: 'developerpritam',
+  url: 'https://developerpritam.in',
+  title: 'Developer Pritam — Pritam Kumar, founding engineer',
+  description:
+    'Pritam Kumar, a.k.a. Developer Pritam. Founding engineer at Lingopanda (3M+ downloads). Edge backends, voice and AI pipelines, native Mac apps, games, and the occasional ESP32 gadget. New Delhi, IST.',
+  positioning:
+    'Founding engineer who ships the whole route: edge backends, voice and AI pipelines, native Mac apps, and the occasional ESP32 gadget.',
+  email: 'hellopritamsingh@gmail.com',
+  location: 'New Delhi, India',
+  timezone: 'Asia/Kolkata',
+  role: {
+    title: 'Founding Engineer · Backend & Platform',
+    company: 'Lingopanda (PingoLearn)',
+    since: 2021,
+  },
+  links: {
+    github: 'https://github.com/developer-pritam',
+    linkedin: 'https://www.linkedin.com/in/developerpritam',
+    x: 'https://x.com/developerpritam',
+    youtube: 'https://www.youtube.com/@impritam45',
+    npm: 'https://www.npmjs.com/~developerpritam',
+    credly: 'https://www.credly.com/users/pritam-kumar.c2705064/badges',
+    leetcode: 'https://leetcode.com/u/developerpritam/',
+    instagram: 'https://www.instagram.com/developerpritam/',
+  },
+  stats: [
+    { label: 'Lingopanda downloads', value: '3M+', note: '2M+ Google Play · 1M+ App Store' },
+    { label: 'Store rating', value: '4.5 / 4.8', note: '96K Play reviews · 21K App Store ratings' },
+    { label: 'Pritam Explains', value: '16.6K', note: 'YouTube subscribers · 92 daily shorts made with /reel' },
+    { label: 'npm downloads', value: '4k+', note: 'node-proxylens · promptdeploy · create-vibe-project' },
+  ],
+  certifications: [
+    {
+      name: 'Google Cloud Professional Cloud Architect',
+      issued: '2026-07',
+      expires: '2028-07',
+      url: 'https://www.credly.com/badges/33d9ebfb-449a-400f-8c47-cf952b1a8ab7',
+    },
+    {
+      name: 'Google Cloud Associate Cloud Engineer',
+      issued: '2024-09',
+      expires: '2027-09',
+      url: 'https://www.credly.com/badges/be7e9084-5476-4321-bf61-ea6a72a31112',
+    },
+  ],
+  skillBadges: [
+    { name: 'Cloud Architecture: Design, Implement, and Manage', issued: '2026-06', url: 'https://www.credly.com/badges/524eabee-d4f9-4719-99cb-4ab3c3bdc4de' },
+    { name: 'Develop Serverless Applications on Cloud Run', issued: '2026-06', url: 'https://www.credly.com/badges/c0f6f9ce-a2a2-4537-9424-028d54684f4b' },
+    { name: 'Engineer AI Agents with Agent Development Kit', issued: '2026-05', url: 'https://www.credly.com/badges/d88b9e9a-137e-48c9-93db-e795b30f9ec8' },
+    { name: 'Manage Kubernetes in Google Cloud', issued: '2026-05', url: 'https://www.credly.com/badges/0ed3dbc9-c624-4acd-bdd5-8537ad802c76' },
+    { name: 'Develop Your Google Cloud Network', issued: '2024-07', url: 'https://www.credly.com/badges/d9b61cf2-2d2c-445a-9453-4ece6a350274' },
+    { name: 'Build Infrastructure with Terraform on Google Cloud', issued: '2024-07', url: 'https://www.credly.com/badges/9936a79d-9a42-43c2-8a53-6edc98c1cdb9' },
+    { name: 'Build a Secure Google Cloud Network', issued: '2024-07', url: 'https://www.credly.com/badges/c3cf9d55-eda7-4ddd-9148-4c864ffe3547' },
+    { name: 'Set Up an App Dev Environment on Google Cloud', issued: '2024-06', url: 'https://www.credly.com/badges/f1b55b65-60d7-4acc-8cc6-f79c9aa51346' },
+    { name: 'Implement Load Balancing on Compute Engine', issued: '2024-06', url: 'https://www.credly.com/badges/88d2df72-5dd2-4e65-8ca3-b39f3e62298e' },
+  ],
+  timeline: [
+    { from: '2022', to: 'now', title: 'Founding Engineer · Backend & Platform', org: 'Lingopanda (PingoLearn)', note: 'Own the app backend, the edge platform, voice and AI services, and internal tooling.' },
+    { from: '2021', to: '2021', title: 'Built the first PingoLearn app, solo', org: 'PingoLearn', note: '15k+ downloads and 3k+ monthly users before the company was incorporated; helped raise the ₹2 Cr pre-seed round.' },
+    { from: '2020', to: '2020', title: 'App Developer', org: 'Retouch Reform', note: 'MVP service-booking app with an admin panel, published on the Play Store.' },
+    { from: '2017', to: '2020', title: 'Self-taught Android apps', org: 'Independent', note: '10K+ installs on the Play Store.' },
+  ],
+  education: [
+    { degree: 'B.Tech, Computer Science', school: 'DPG Institute of Technology and Management, Gurugram', years: '2020–2023' },
+    { degree: 'Diploma, Civil Engineering', school: 'Pusa Institute of Technology, New Delhi', years: '2017–2020' },
+  ],
+} as const;

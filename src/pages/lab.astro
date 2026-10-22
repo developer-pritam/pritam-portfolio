@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StationGrid from '../components/StationGrid.astro';
+import { lines } from '../data/site';
+
+const lab = (await getCollection('work', ({ data }) => data.line === 'lab' || data.line === 'tools' || data.line === 'ai')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const archive = (await getCollection('archive')).sort((a, b) => b.data.year - a.data.year);
+const groups = (['tools', 'lab', 'ai'] as const).map((id) => ({ id, ...lines[id], entries: lab.filter((e) => e.data.line === id) }));
+---
+
+<Base title="Lab" description="Developer tools, hardware and AI/voice experiments by Pritam Kumar: ESP32 audio, CLIs, edge voice detection, study guides.">
+  <header class="head">
+    <p class="meta">Tools · Lab · AI &amp; Voice lines</p>
+    <h1>Lab</h1>
+    <p class="lede">Tools, hardware and experiments. Less polished than the products, more fun. Notes here are allowed to be rough.</p>
+  </header>
+
+  {
+    groups.map((g) => (
+      <section class="section" id={g.id}>
+        <h2>
+          <span class="swatch" style={`--line:${g.color}`} />
+          {g.name} <span class="meta">{g.blurb}</span>
+        </h2>
+        <StationGrid entries={g.entries} />
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <h2><span class="swatch" style="--line: var(--muted)"></span>Archive <span class="meta">earlier work, kept for the record</span></h2>
+    <table class="sheet">
+      <thead>
+        <tr>
+          <th scope="col">Year</th>
+          <th scope="col">Project</th>
+          <th scope="col">Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          archive.map((a) => (
+            <tr>
+              <td class="meta">{a.data.year}</td>
+              <td>
+                <strong>{a.data.title}</strong>
+                <div class="meta">
+                  {a.data.summary}
+                  {a.data.note && <> — {a.data.note}</>}
+                </div>
+              </td>
+              <td class="meta">
+                {a.data.live && <a href={a.data.live}>Live</a>}
+                {a.data.live && a.data.repo && ' · '}
+                {a.data.repo && <a href={a.data.repo}>GitHub</a>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-block: 2rem 0.5rem;
+  }
+  .head h1 {
+    font-size: var(--fs-4);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: var(--fs-2);
+    line-height: 1.35;
+    max-width: 48ch;
+  }
+</style>

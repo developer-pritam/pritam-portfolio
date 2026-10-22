@@ -1,0 +1,369 @@
+/* ------------------------------------------------------------------
+   Theme: "Interchange". A dark transit-map scheme with a warm signal
+   accent. Each discipline is a line with its own colour; everything
+   else stays quiet so the lines and the project media carry the page.
+   ------------------------------------------------------------------ */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d0f14;
+  --bg-2: #12151c;
+  --surface: #171b24;
+  --surface-2: #1d2230;
+  --ink: #f2f3f5;
+  --muted: #9aa3b2;
+  --hairline: #262c3a;
+  --accent: #ff7a1a;
+  --accent-ink: #14100a;
+  --board: #ffb347;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --bg-2: #ede9e1;
+  --surface: #ffffff;
+  --surface-2: #f3f0ea;
+  --ink: #15171c;
+  --muted: #5f6673;
+  --hairline: #d9d5cc;
+  --accent: #e8650a;
+  --accent-ink: #ffffff;
+  --board: #b45309;
+  --shadow: 0 10px 30px rgba(20, 20, 30, 0.12);
+}
+
+:root {
+  --line-products: #4f8cff;
+  --line-apps: #b18cff;
+  --line-tools: #2ed3e6;
+  --line-games: #3dd68c;
+  --line-lab: #ffc63d;
+  --line-ai: #ff5fa2;
+  --line-lingopanda: #ff7a1a;
+
+  --radius-1: 3px;
+  --radius-2: 8px;
+  --radius-3: 14px;
+
+  --measure: 66ch;
+  --gutter: clamp(16px, 4vw, 48px);
+  --page: 1180px;
+
+  --fs-0: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --fs-1: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --fs-2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-3: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --fs-4: clamp(2.6rem, 1.6rem + 4.5vw, 5.25rem);
+}
+
+/* Cross-document view transitions (progressive enhancement). */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  font-size: var(--fs-1);
+}
+main {
+  flex: 1;
+  min-width: 0; /* let wide children (the map) scroll instead of widening the page */
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0 0 0.5em;
+}
+h1 {
+  font-size: var(--fs-3);
+}
+h2 {
+  font-size: var(--fs-2);
+  margin-top: 2.5rem;
+}
+h3 {
+  font-size: var(--fs-1);
+  margin-top: 1.5rem;
+}
+p,
+ul,
+ol {
+  max-width: var(--measure);
+}
+a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-1);
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 2rem 0;
+}
+code,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+kbd {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-1);
+  padding: 0 0.35em;
+}
+mark {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  color: var(--ink);
+  padding: 0 0.2em;
+  border-radius: 2px;
+}
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.skip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-120%);
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+.skip:focus {
+  transform: none;
+}
+
+/* Metadata voice */
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-0);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+.meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--bg);
+  background: var(--line, var(--accent));
+  padding: 0.1em 0.45em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Status chip */
+.chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  padding: 0 0.5em;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.chip[data-status='live'],
+.chip[data-status='shipped'] {
+  border-color: color-mix(in oklab, var(--line-games) 60%, transparent);
+  color: var(--line-games);
+}
+.chip[data-status='wip'],
+.chip[data-status='beta'] {
+  border-color: color-mix(in oklab, var(--board) 60%, transparent);
+  color: var(--board);
+}
+
+/* Tables */
+.sheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-0);
+  margin: 1rem 0 2rem;
+}
+.sheet th,
+.sheet td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-top: 1px solid var(--hairline);
+}
+.sheet th {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+.sheet caption {
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+
+/* Section headings with a line swatch */
+.section {
+  padding-block: 1.5rem 0.5rem;
+}
+.section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.section > h2 .swatch {
+  width: 1.6rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--line, var(--accent));
+  flex: none;
+}
+.section > h2 .meta {
+  font-weight: 400;
+}
+
+/* Prose from Markdown bodies */
+.prose {
+  max-width: var(--measure);
+}
+.prose h2 {
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2.5rem;
+}
+.prose li + li {
+  margin-top: 0.3rem;
+}
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+/* Link rows */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-0);
+}
+.links a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.links a:hover {
+  border-color: var(--accent);
+}
+
+/* Departures-board style stats */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-2);
+  overflow: hidden;
+  margin: 2rem 0 1rem;
+}
+.board > div {
+  background: var(--surface);
+  padding: 0.9rem 1rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.board dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.board dd {
+  margin: 0;
+  display: grid;
+}
+.board strong {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  color: var(--board);
+  font-variant-numeric: tabular-nums;
+}
+.board .note {
+  color: var(--muted);
+  font-size: var(--fs-0);
+}

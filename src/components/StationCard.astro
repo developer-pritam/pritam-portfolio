@@ -1,0 +1,173 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { lines } from '../data/site';
+import { mediaFor } from '../lib/media';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+const { entry: e } = Astro.props;
+const m = mediaFor(e);
+const line = lines[e.data.line];
+const href = `/work/${e.id}`;
+---
+
+<article class="card" style={`--line:${line.color}`}>
+  <a href={href} class="media" data-video={m.video} aria-label={`${e.data.title} — open`}>
+    {
+      m.poster ? (
+        <img src={m.poster} alt="" loading="lazy" decoding="async" width="1600" height="1000" class:list={{ vertical: m.vertical }} />
+      ) : (
+        <div class="placeholder" aria-hidden="true">
+          <span class="big">{e.data.code}</span>
+          <span class="small">{line.short}</span>
+        </div>
+      )
+    }
+    {
+      m.video && (
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+          <source src={m.video} type="video/mp4" />
+        </video>
+      )
+    }
+    {m.video && <span class="play meta">▶ hover to play</span>}
+  </a>
+  <div class="body">
+    <p class="meta meta-line">
+      <span class="code">{e.data.code}</span>
+      <span class="chip" data-status={e.data.status}>{e.data.status}</span>
+      <span>{e.data.year}</span>
+      {e.data.alsoOn.map((o) => <span class="also" style={`--line:${lines[o].color}`}>⇄ {lines[o].short}</span>)}
+    </p>
+    <h3><a href={href}>{e.data.title}</a></h3>
+    <p class="summary">{e.data.summary}</p>
+    <ul class="links">
+      {e.data.live && <li><a href={e.data.live} rel="noopener">Live ↗</a></li>}
+      {e.data.repo && <li><a href={e.data.repo} rel="noopener">GitHub ↗</a></li>}
+      {e.data.npm && <li><a href={e.data.npm} rel="noopener">npm ↗</a></li>}
+      <li><a href={href}>Details →</a></li>
+    </ul>
+  </div>
+</article>
+
+<script>
+  // Hover-to-play previews on pointer devices only; nothing loads until hovered.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches;
+  if (!reduce && canHover) {
+    document.querySelectorAll<HTMLElement>('.card .media[data-video]').forEach((el) => {
+      const v = el.querySelector('video');
+      if (!v) return;
+      el.addEventListener('mouseenter', () => {
+        v.play().catch(() => {});
+      });
+      el.addEventListener('mouseleave', () => {
+        v.pause();
+      });
+    });
+  }
+</script>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--line);
+    border-radius: var(--radius-3);
+    overflow: hidden;
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--line) 55%, var(--hairline));
+  }
+  .media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .media img,
+  .media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media img.vertical {
+    object-fit: contain;
+  }
+  .media video {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .media:hover video {
+    opacity: 1;
+  }
+  .play {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.5rem;
+    background: color-mix(in oklab, var(--bg) 70%, transparent);
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    color: var(--ink);
+  }
+  .media:hover .play {
+    opacity: 0;
+  }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.25rem;
+    text-align: center;
+    background:
+      radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--line) 22%, transparent), transparent 60%),
+      var(--surface-2);
+  }
+  .placeholder .big {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--line);
+  }
+  .placeholder .small {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .body {
+    padding: 0.9rem 1rem 1rem;
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+  .body h3 {
+    margin: 0.1rem 0 0;
+    font-size: 1.125rem;
+  }
+  .body h3 a {
+    text-decoration: none;
+  }
+  .summary {
+    color: var(--muted);
+    font-size: var(--fs-0);
+    margin: 0;
+  }
+  .also {
+    color: var(--line);
+  }
+  .links {
+    margin-top: 0.4rem;
+  }
+</style>

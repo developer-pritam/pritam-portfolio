@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MetroMap from '../components/MetroMap.astro';
+import PartsIndex from '../components/PartsIndex.astro';
+import StationGrid from '../components/StationGrid.astro';
+import Logo from '../components/Logo.astro';
+import { site, lines, lineOrder } from '../data/site';
+
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((e) => e.data.featured);
+const byLine = lineOrder.map((id) => ({ id, ...lines[id], entries: all.filter((e) => e.data.line === id) })).filter((l) => l.entries.length);
+---
+
+<Base title={site.title} description={site.description}>
+  <section class="hero">
+    <p class="meta">{site.role.title} · {site.role.company} · {site.location}</p>
+    <h1>
+      <span class="roundel"><Logo size={56} wordmark={false} /></span>
+      <span>Developer <b>Pritam</b></span>
+    </h1>
+    <p class="lede">{site.positioning}</p>
+    <p class="ask">
+      Pritam Kumar. Founding engineer at <a href="/lingopanda">Lingopanda</a>, where the app has passed <mark>3M+ downloads</mark>;
+      shipping my own products on the side. <a href="/contact">Open to backend, platform and AI-infra conversations.</a>
+    </p>
+    <dl class="board">
+      {
+        site.stats.map((s) => (
+          <div>
+            <dt>{s.label}</dt>
+            <dd>
+              <strong>{s.value}</strong>
+              <span class="note">{s.note}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <MetroMap entries={all} />
+
+  <section class="section" id="featured">
+    <h2><span class="swatch" style="--line: var(--accent)"></span>Featured stations <span class="meta">{featured.length}</span></h2>
+    <StationGrid entries={featured} />
+  </section>
+
+  {
+    byLine.map((l) => (
+      <section class="section" id={l.id}>
+        <h2>
+          <span class="swatch" style={`--line:${l.color}`} />
+          {l.name} <span class="meta">{l.blurb} · {l.entries.length}</span>
+        </h2>
+        {l.id === 'lingopanda' && (
+          <p>
+            Systems I built for the company, described at the level of approach and outcome.{' '}
+            <a href="/lingopanda">Read the full Lingopanda line →</a>
+          </p>
+        )}
+        <StationGrid entries={l.entries} />
+      </section>
+    ))
+  }
+
+  <section class="section" id="timetable">
+    <h2><span class="swatch" style="--line: var(--muted)"></span>All stations <span class="meta">{all.length}</span></h2>
+    <PartsIndex entries={all} />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 6vw, 4.5rem) 1rem;
+  }
+  .hero h1 {
+    font-size: var(--fs-4);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em;
+    margin: 0.5rem 0 1rem;
+  }
+  .hero h1 b {
+    font-weight: 800;
+  }
+  .roundel {
+    display: inline-flex;
+  }
+  @media (max-width: 520px) {
+    .roundel :global(svg) {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  .lede {
+    font-size: var(--fs-2);
+    max-width: 34ch;
+    line-height: 1.3;
+    margin: 0.5rem 0 1rem;
+  }
+  .ask {
+    color: var(--muted);
+  }
+</style>

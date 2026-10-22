@@ -1,0 +1,1 @@
+Who left port 3000 running? I made PortBar to find out — a tiny native macOS menu-bar app that shows every open port, its project folder, and whether you, your editor, or Claude Code started it, then stops it in two clicks. Native Swift, ~1 MB, open source: portbar.developerpritam.in

@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+import { build } from '../data/build';
+import Logo from './Logo.astro';
+---
+
+<footer class="site-footer">
+  <div class="top">
+    <Logo size={22} />
+    <p class="meta">
+      {site.name} · {site.location} · <time id="ist" data-tz={site.timezone}>IST</time>
+    </p>
+  </div>
+  <ul class="links">
+    <li><a href={site.links.github} rel="me">GitHub</a></li>
+    <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
+    <li><a href={site.links.x} rel="me">X</a></li>
+    <li><a href={site.links.youtube} rel="me">YouTube</a></li>
+    <li><a href={site.links.npm} rel="me">npm</a></li>
+    <li><a href={site.links.credly} rel="me">Credly</a></li>
+    <li><a href={`mailto:${site.email}`}>Email</a></li>
+    <li><a href="/colophon">Colophon</a></li>
+  </ul>
+  <p class="meta rev">rev {build.rev} · built {build.date}</p>
+</footer>
+
+<script>
+  const el = document.getElementById('ist');
+  if (el) {
+    const tz = el.dataset.tz ?? 'Asia/Kolkata';
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false });
+    const tick = () => {
+      el.textContent = `${fmt.format(new Date())} IST`;
+    };
+    tick();
+    setInterval(tick, 30_000);
+  }
+</script>
+
+<style>
+  .site-footer {
+    width: 100%;
+    max-width: var(--page);
+    margin: 4rem auto 0;
+    padding: 1.5rem var(--gutter) 2rem;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    gap: 0.75rem;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+  .top p {
+    margin: 0;
+  }
+  .rev {
+    opacity: 0.7;
+  }
+</style>

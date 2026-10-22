@@ -1,0 +1,55 @@
+[
+  {
+    "id": "ai-content-detector",
+    "title": "AI Content Detector",
+    "summary": "Web UI around a GPT-2 output detector.",
+    "year": 2023,
+    "repo": "https://github.com/developer-pritam/ai-content-detector",
+    "note": "based on OpenAI's gpt-2-output-dataset detector"
+  },
+  {
+    "id": "minter",
+    "title": "Minter — AI text-to-image NFT generator",
+    "summary": "Won the Solana track at TecHacks 3.0 (Jan 2023).",
+    "year": 2023,
+    "live": "https://ai-nft-minter.web.app",
+    "repo": "https://github.com/developer-pritam/TechHacks3.0"
+  },
+  {
+    "id": "http-inspector",
+    "title": "HTTP Inspector",
+    "summary": "Local interceptor with replay, modify and cURL export. The seed that became ProxyLens.",
+    "year": 2024,
+    "repo": "https://github.com/developer-pritam/http-inspector"
+  },
+  {
+    "id": "whatsappstat",
+    "title": "WhatsApp Stat",
+    "summary": "Parse and visualise an exported WhatsApp chat.",
+    "year": 2023,
+    "live": "https://whatsappstat.developerpritam.in",
+    "repo": "https://github.com/developer-pritam/whatsappstat"
+  },
+  {
+    "id": "analytics4spotify",
+    "title": "Analytics4Spotify",
+    "summary": "Your Spotify listening data, visualised.",
+    "year": 2023,
+    "live": "https://analytics4spotify.developerpritam.in",
+    "repo": "https://github.com/developer-pritam/spotify-analytics"
+  },
+  {
+    "id": "spelling-improver",
+    "title": "Spelling Improver",
+    "summary": "Chrome extension that locks the tab until you spell a dictated word correctly.",
+    "year": 2024,
+    "repo": "https://github.com/developer-pritam/spelling-improver-extension"
+  },
+  {
+    "id": "firestore-panel-dragger",
+    "title": "Firestore Panel Dragger",
+    "summary": "Chrome extension that makes the Firestore console's panels resizable.",
+    "year": 2025,
+    "repo": "https://github.com/developer-pritam/firebaseui-ext"
+  }
+]

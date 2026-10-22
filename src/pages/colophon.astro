@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { build } from '../data/build';
+---
+
+<Base title="Colophon" description="How this site is built: Astro on Cloudflare, Mona Sans and Martian Mono, a transit-map theme, no tracking.">
+  <h1>Colophon</h1>
+  <p class="meta">Rev {build.rev} · built {build.date}</p>
+
+  <h2>Design</h2>
+  <p>
+    The site is a transit map. Every discipline is a line with its own colour, every project is a station, and a
+    project that spans two disciplines is an interchange. Unfinished stations are drawn dashed. The train on the home
+    page rides along as you scroll. Type is <a href="https://github.com/github/mona-sans">Mona Sans</a> for reading and
+    <a href="https://github.com/evilmartians/mono">Martian Mono</a> for codes and readouts.
+  </p>
+
+  <h2>Build</h2>
+  <ul>
+    <li>Astro 7, static output. Content pages ship a few lines of JavaScript: the theme toggle, the clock, and hover-to-play previews.</li>
+    <li>Served from Cloudflare Workers static assets. Fonts are self-hosted and subset at build time.</li>
+    <li>Page transitions use the browser's cross-document view transitions where supported.</li>
+    <li>No analytics, no cookies, no tracking pixels.</li>
+  </ul>
+
+  <h2>Videos</h2>
+  <p>
+    Each project's short launch video is produced from code with my own <a href="/work/reel">/reel</a> tooling on
+    HyperFrames: a plan, a storyboard, an HTML composition, then a render.
+  </p>
+
+  <h2>AI assistance</h2>
+  <p>
+    I use Claude Code and similar agents daily, including on this site and on the launch videos. Design decisions,
+    copy and the mistakes are mine.
+  </p>
+
+  <h2>Machine readers</h2>
+  <p>
+    There is an <a href="/llms.txt">llms.txt</a>, a <a href="/sitemap-index.xml">sitemap</a>, and schema.org data on
+    each page.
+  </p>
+</Base>

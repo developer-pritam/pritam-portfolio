@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import StationGrid from '../components/StationGrid.astro';
+import { lines } from '../data/site';
+
+const games = (await getCollection('work', ({ data }) => data.line === 'games')).sort((a, b) => a.data.order - b.data.order);
+const done = games.filter((g) => g.data.status !== 'wip');
+const wip = games.filter((g) => g.data.status === 'wip');
+const line = lines.games;
+---
+
+<Base title="Games" description="Games by Pritam Kumar: browser multiplayer, a chat-controlled livestream, word games, and a few unfinished netcode experiments.">
+  <header class="head" style={`--line:${line.color}`}>
+    <p class="meta"><span class="code">G</span> Games line</p>
+    <h1>Games</h1>
+    <p class="lede">
+      Weekend projects that teach me more about real-time systems than most work does. Some are playable, some are
+      half-built, and the half-built ones are listed too.
+    </p>
+  </header>
+
+  <section class="section">
+    <h2><span class="swatch" style={`--line:${line.color}`}></span>Playable <span class="meta">{done.length}</span></h2>
+    <StationGrid entries={done} />
+  </section>
+
+  {
+    wip.length > 0 && (
+      <section class="section">
+        <h2>
+          <span class="swatch" style={`--line:${line.color}`} />
+          Unfinished <span class="meta">{wip.length} · honest list</span>
+        </h2>
+        <StationGrid entries={wip} />
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .head {
+    padding-block: 2rem 0.5rem;
+  }
+  .head h1 {
+    font-size: var(--fs-4);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    font-size: var(--fs-2);
+    line-height: 1.35;
+    max-width: 48ch;
+  }
+</style>

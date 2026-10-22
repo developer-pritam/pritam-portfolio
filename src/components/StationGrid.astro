@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StationCard from './StationCard.astro';
+
+interface Props {
+  entries: CollectionEntry<'work'>[];
+  columns?: 2 | 3;
+}
+const { entries, columns = 3 } = Astro.props;
+---
+
+<div class="grid" data-cols={columns}>
+  {entries.map((e) => <StationCard entry={e} />)}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    margin: 1rem 0 2rem;
+  }
+  .grid[data-cols='2'] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+</style>

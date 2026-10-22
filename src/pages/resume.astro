@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Resume" description="Resume of Pritam Kumar: founding engineer at Lingopanda, backend and platform, Google Cloud Professional Cloud Architect.">
+  <header class="sheet-head">
+    <div>
+      <h1>{site.name}</h1>
+      <p class="summary">{site.role.title} · {site.role.company}</p>
+      <p>{site.description}</p>
+    </div>
+    <aside>
+      <ul class="links">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.links.linkedin}>LinkedIn</a></li>
+        <li><a href={site.links.github}>GitHub</a></li>
+        <li>{site.location}</li>
+      </ul>
+    </aside>
+  </header>
+
+  <h2>Experience</h2>
+  <table class="sheet collapsible">
+    <tbody>
+      {
+        site.timeline.map((t) => (
+          <tr>
+            <td data-label="" class="meta when">
+              {t.from}–{t.to}
+            </td>
+            <td data-label="">
+              <strong>{t.title}</strong> · {t.org}
+              <div class="note">{t.note}</div>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>At Lingopanda, in one paragraph</h2>
+  <p>
+    Built the first version of the app alone in 2021, before the company was incorporated; it helped close the pre-seed
+    round. Since 2022 I own the backend that serves AI conversation practice, pronunciation feedback and speech, plus
+    the edge platform behind it: the AI gateway, single sign-on for internal tools, an AI operations agent with
+    human-approved changes, real-time voice services, and the marketing site. The app has passed 3M+ downloads with a
+    4.5★ rating on Google Play and 4.8★ on the App Store.
+  </p>
+
+  <h2>Certifications</h2>
+  <ul>
+    {
+      site.certifications.map((c) => (
+        <li>
+          <a href={c.url}>{c.name}</a> <span class="meta">issued {c.issued} · valid to {c.expires}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="meta">
+    Plus {site.skillBadges.length} Google Cloud skill badges (Cloud Run, Kubernetes, Terraform, networking, ADK agents).
+    <a href={site.links.credly}>All on Credly.</a>
+  </p>
+
+  <h2>Education</h2>
+  <ul>
+    {
+      site.education.map((e) => (
+        <li>
+          <strong>{e.degree}</strong>, {e.school} <span class="meta">{e.years}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Capabilities, with receipts</h2>
+  <ul>
+    <li>Take a voice feature from microphone to production: <a href="/work/ai-tutor-voice">AI-tutor voice</a>, <a href="/work/peer-calls">peer calls</a>.</li>
+    <li>Run auth for a company's internal tools: <a href="/work/pingohub">Pingohub</a>.</li>
+    <li>Put an LLM in front of production data safely: <a href="/work/ops-agent">operations agent</a>, <a href="/work/ai-gateway">AI gateway</a>.</li>
+    <li>Ship a paid product end to end: <a href="/work/proxylens">ProxyLens</a>, <a href="/work/sql-actually">SQL, Actually</a>, <a href="/work/marriage-biodata">Marriage Biodata Maker</a>.</li>
+    <li>Build native Mac software: <a href="/apps">three apps</a>.</li>
+    <li>Make hardware talk to a backend: <a href="/work/esp32-ipod">ESP32 iPod</a>.</li>
+  </ul>
+</Base>
+
+<style>
+  .summary {
+    font-size: var(--fs-2);
+  }
+  .when {
+    white-space: nowrap;
+    width: 8rem;
+  }
+  .note {
+    color: var(--graphite);
+    font-size: var(--fs-0);
+    max-width: 60ch;
+  }
+</style>

@@ -1,0 +1,2 @@
+Made PromptDeploy because I kept redeploying my whole app to change one word in a prompt.
+Now it's edit → publish → pin to prod, and the app picks it up live. Your prompts. Versioned. Deployed. Live.

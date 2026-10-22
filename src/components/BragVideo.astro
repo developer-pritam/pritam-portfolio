@@ -1,0 +1,48 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+/**
+ * Plays the project's brag video if the final files were synced into
+ * public/media/brag/<slug>/ (see scripts/sync-media.mjs). Renders nothing
+ * otherwise, so a missing video never shows a broken player.
+ */
+interface Props {
+  slug: string;
+  title: string;
+}
+const { slug, title } = Astro.props;
+
+const base = path.join(process.cwd(), 'public', 'media', 'brag', slug);
+const mp4 = path.join(base, 'brag.mp4');
+const poster = path.join(base, 'brag.jpg');
+const hasVideo = fs.existsSync(mp4);
+const hasPoster = fs.existsSync(poster);
+---
+
+{
+  hasVideo && (
+    <figure class="brag">
+      <video controls preload="none" playsinline poster={hasPoster ? `/media/brag/${slug}/brag.jpg` : undefined}>
+        <source src={`/media/brag/${slug}/brag.mp4`} type="video/mp4" />
+      </video>
+      <figcaption class="meta">{title} — short launch video</figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .brag {
+    margin: 1.5rem 0 2rem;
+  }
+  video {
+    width: 100%;
+    max-height: 70vh;
+    background: var(--paper-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-2);
+  }
+  figcaption {
+    margin-top: 0.4rem;
+  }
+</style>
