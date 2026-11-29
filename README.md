@@ -61,13 +61,15 @@ A note is one JSON file in `src/content/notes/<slug>.json` (schema: `notes` in `
 2. Set `cover`: `big` is the number the video promises ("18", "10", "5"; max 4 characters) and `label` the thing it
    counts ("mistakes", "rules", "founder stories"; max 24 characters). No number in the video → pick the one word that
    names the topic as `big`'s label and use the item count.
-3. Draw the thumbnail: `npm run og` → `public/og/<slug>.png` (1200×630). It is the picture shown when the link is
+3. Draw the thumbnail: `npm run og` → `media/og/<slug>.png` (1200×630). It is the picture shown when the link is
    shared (WhatsApp, LinkedIn, X, Instagram DM) and the card cover on `/blog`. **Open the PNG and look at it**: the
    title fits in at most three lines, nothing is cut off, the number and label read at a glance. If the title wraps
    badly, shorten the title, don't shrink the text. `npm run og -- --all` redraws every note after a design change.
 4. `"unlisted": true` until the reel is posted (the link works; the note stays out of `/blog`, RSS, the sitemap and
    search). Add `video.youtube` / `video.instagram` and remove `unlisted` once it is posted.
-5. `npm run deploy`, then check `https://developerpritam.com/blog/<slug>` loads and its `og:image` URL returns 200.
+5. `npm run media` (uploads the thumbnail to the media bucket and updates `src/data/media.json`; commit that file),
+   then `npm run deploy`, then check `https://developerpritam.com/blog/<slug>` loads and its `og:image` URL returns 200.
 
 The thumbnail design lives in `scripts/og-notes.mjs` (sky panel with the number, title on the dot grid, photo + name +
-DP logo). Commit `public/og/*.png`: machines without Chrome reuse them.
+DP logo). Thumbnails, project videos and posters are not in git: they live on Cloudflare R2
+(`media.developerpritam.com`, bucket `pritam-portfolio-media`) and `src/data/media.json` lists them.

@@ -1,4 +1,5 @@
 ---
+import { mediaUrl } from '../lib/media';
 /**
  * Brand board (private, noindex): one identity for "Developer Pritam",
  * shown in four palettes on the same hero and cards so a colour can be picked by eye.
@@ -59,8 +60,8 @@ const palettes = [
 
 const work = [
   { title: 'Lingopanda', kind: 'Founding engineer', stat: '3M+ downloads', img: '/shots/lingopanda.png' },
-  { title: 'ProxyLens', kind: 'Product', stat: '2.5k npm installs', img: '/media/brag/proxylens/brag.jpg' },
-  { title: 'PortBar', kind: 'Mac app', stat: 'Open source', img: '/media/brag/portbar/brag.jpg' },
+  { title: 'ProxyLens', kind: 'Product', stat: '2.5k npm installs', img: mediaUrl('brag/proxylens/brag.jpg') },
+  { title: 'PortBar', kind: 'Mac app', stat: 'Open source', img: mediaUrl('brag/portbar/brag.jpg') },
 ];
 
 const taglines = [

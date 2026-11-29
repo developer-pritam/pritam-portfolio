@@ -1,7 +1,7 @@
-// Draws the share thumbnail (1200×630) for every note: public/og/<slug>.png. It is the picture people see when the
+// Draws the share thumbnail (1200×630) for every note: media/og/<slug>.png (not in git; scripts/media-push.mjs
+// uploads it to the media bucket, and `npm run media` runs both). It is the picture people see when the
 // link is shared (WhatsApp, LinkedIn, X, Instagram DM) and the cover on /blog. Run: npm run og
-// Needs Google Chrome (macOS path below, or CHROME=/path). Without Chrome it skips, and the PNGs already in
-// public/og/ are used, so commit them. A note is redrawn only when its JSON is newer than its PNG (--all redraws all).
+// Needs Google Chrome (macOS path below, or CHROME=/path). Without Chrome it skips. A note is redrawn only when its JSON is newer than its PNG (--all redraws all).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,10 +10,10 @@ import { join, resolve } from 'node:path';
 const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const root = process.cwd();
 const src = join(root, 'src/content/notes');
-const out = join(root, 'public/og');
+const out = join(root, 'media/og');
 mkdirSync(out, { recursive: true });
 if (!existsSync(chrome)) {
-  console.log('og-notes: Chrome not found, keeping the thumbnails already in public/og');
+  console.log('og-notes: Chrome not found, nothing drawn');
   process.exit(0);
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -54,4 +54,4 @@ h1{font-weight:800;font-size:${size}px;line-height:1.02;letter-spacing:-.035em;t
   execFileSync(chrome, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=1', `--screenshot=${png}`, '--window-size=1200,630', '--virtual-time-budget=2000', 'file://' + page], { stdio: 'ignore', timeout: 60000 });
   drawn++;
 }
-console.log(`og-notes: drew ${drawn} thumbnail(s) into public/og`);
+console.log(`og-notes: drew ${drawn} thumbnail(s) into media/og`);

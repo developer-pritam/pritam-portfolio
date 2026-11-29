@@ -1,9 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CollectionEntry } from 'astro:content';
+import manifest from '../data/media.json';
 
 const pub = path.join(process.cwd(), 'public');
 const exists = (rel: string) => fs.existsSync(path.join(pub, rel));
+const files = manifest.files as Record<string, string>;
+
+/**
+ * URL of a file on the media bucket (videos, posters, blog thumbnails), or undefined when it was never uploaded.
+ * src/data/media.json is written by scripts/media-push.mjs; the short hash busts caches when a file is replaced.
+ */
+export const mediaUrl = (key: string): string | undefined => (files[key] ? `${manifest.base}/${key}?v=${files[key]}` : undefined);
 
 /**
  * Resolves the poster image and hover video for a station at build time.
@@ -13,9 +21,8 @@ const exists = (rel: string) => fs.existsSync(path.join(pub, rel));
 export function mediaFor(entry: CollectionEntry<'work'>): { poster?: string; video?: string; vertical: boolean } {
   const out: { poster?: string; video?: string; vertical: boolean } = { vertical: false };
   if (entry.data.video) {
-    const base = `media/brag/${entry.data.video}`;
-    if (exists(`${base}/brag.jpg`)) out.poster = `/${base}/brag.jpg`;
-    if (exists(`${base}/brag.mp4`)) out.video = `/${base}/brag.mp4`;
+    out.poster = mediaUrl(`brag/${entry.data.video}/brag.jpg`);
+    out.video = mediaUrl(`brag/${entry.data.video}/brag.mp4`);
     // The two early videos were rendered 9:16.
     out.vertical = ['prompt-deploy', 'marriage-biodata'].includes(entry.data.video);
   }

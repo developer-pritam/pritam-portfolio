@@ -8,11 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/sync-media.mjs && node scripts/og-notes.mjs && astro build",
+    "build": "astro build",
     "og": "node scripts/og-notes.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "media": "node scripts/sync-media.mjs",
+    "media": "node scripts/og-notes.mjs && node scripts/media-push.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

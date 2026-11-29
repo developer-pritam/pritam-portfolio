@@ -1,8 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { existsSync } from 'node:fs';
+import { mediaUrl } from './media';
 
-/** A note's share thumbnail, drawn by scripts/og-notes.mjs into public/og/<slug>.png. */
-export const noteImage = (id: string) => (existsSync(`public/og/${id}.png`) ? `/og/${id}.png` : undefined);
+/** A note's share thumbnail: drawn by scripts/og-notes.mjs, served from the media bucket (og/<slug>.png). */
+export const noteImage = (id: string) => mediaUrl(`og/${id}.png`);
 
 export type Post = CollectionEntry<'work'> & { data: { published: Date } };
 

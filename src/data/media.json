@@ -1,0 +1,31 @@
+{
+  "base": "https://media.developerpritam.com",
+  "files": {
+    "brag/browser-picker/brag.jpg": "4c344ac5816e",
+    "brag/browser-picker/brag.mp4": "ccdd94602679",
+    "brag/create-vibe-project/brag.jpg": "b6fae8ee34f0",
+    "brag/create-vibe-project/brag.mp4": "15fee916e47a",
+    "brag/marriage-biodata/brag.jpg": "d96be3f1afc6",
+    "brag/marriage-biodata/brag.mp4": "8d4b1da48396",
+    "brag/peekdock/brag.jpg": "33fb6f6147db",
+    "brag/peekdock/brag.mp4": "38b1feced7c7",
+    "brag/portbar/brag.jpg": "bc03dec5feeb",
+    "brag/portbar/brag.mp4": "95917f8cd574",
+    "brag/prompt-deploy/brag.jpg": "5046c9f79fd7",
+    "brag/prompt-deploy/brag.mp4": "b9c368551a8d",
+    "brag/proxylens/brag-features-reel.jpg": "c0a214bf30ec",
+    "brag/proxylens/brag-features-reel.mp4": "fabad6722003",
+    "brag/proxylens/brag.jpg": "18c6f1b229cf",
+    "brag/proxylens/brag.mp4": "2c4d566f95f8",
+    "brag/reel/brag.jpg": "e6197bc39d10",
+    "brag/reel/brag.mp4": "ff02c7ffd459",
+    "brag/showreel/brag.jpg": "dff054bc6866",
+    "brag/showreel/brag.mp4": "e766a7fad951",
+    "brag/sql-actually/brag.jpg": "3a493d81ba5a",
+    "brag/sql-actually/brag.mp4": "350bf894c944",
+    "og/do-things-that-dont-scale.png": "536b751b13e9",
+    "og/startup-mistakes.png": "9c87ea16ecc3",
+    "og/yc-essential-advice.png": "6457694b1999",
+    "og/yc-idea-questions.png": "96858585f148"
+  }
+}

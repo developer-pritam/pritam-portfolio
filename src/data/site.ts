@@ -73,7 +73,7 @@ export const site = {
   ],
   /** Consulting offer (user, 2026-11-30): part-time alongside Lingopanda; contact by email and WhatsApp. */
   consulting: {
-    availability: 'Taking on 1–2 consulting projects alongside my role at Lingopanda.',
+    availability: 'Available for consulting and freelance projects.',
     // WhatsApp number in international format, digits only (e.g. '9198XXXXXXXX'). Empty = the WhatsApp button is hidden.
     whatsapp: '',
     services: [
