@@ -1,0 +1,5 @@
+# Old developerpritam.in (Next.js) pages → their new homes. developerpritam.in itself redirects here path-for-path.
+/about       /             301
+/projects    /             301
+/experience  /resume       301
+/education   /resume       301

@@ -1,0 +1,24 @@
+---
+/** Pritam's profile photo, the same one as on Instagram, X and YouTube (public/pritam.jpg, selfie on brand blue). */
+interface Props {
+  size?: number;
+  ring?: boolean;
+}
+const { size = 48, ring = true } = Astro.props;
+---
+
+<img class="photo" class:list={{ ring }} src="/pritam.jpg" width={size} height={size} alt="Pritam Kumar" decoding="async" />
+
+<style>
+  .photo {
+    display: block;
+    border-radius: 50%;
+    flex: none;
+    object-fit: cover;
+  }
+  .photo.ring {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--accent);
+  }
+</style>

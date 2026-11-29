@@ -1,0 +1,121 @@
+{
+  "slug": "yc-idea-questions",
+  "title": "YC's 10 questions for any startup idea",
+  "intro": "The framework YC partner Jared Friedman gives in his Startup School talk \"How to Get and Evaluate Startup Ideas\". Run your idea through all ten, then read the two notes at the end.",
+  "items": [
+    {
+      "title": "Do you have founder-market fit?",
+      "points": [
+        "Are you the right team for this idea? He calls this the single most important criterion.",
+        "Good answer: you'd be the team anyone would picture building it. PlanGrid (construction blueprints on an iPad) had one founder from construction and one great developer.",
+        "Reframe the search: you're not looking for a good idea in the abstract, you're looking for a good idea for your team."
+      ]
+    },
+    {
+      "title": "How big is the market?",
+      "points": [
+        "For a startup that usually means a billion-dollar market.",
+        "Two kinds are good: big now, or small today but growing fast.",
+        "Example: Bitcoin trading was tiny when Coinbase started in 2012, but it would be huge if Bitcoin worked out."
+      ]
+    },
+    {
+      "title": "How acute is the problem?",
+      "points": [
+        "The most common mistake is building something that isn't a real problem, or one people don't care enough about.",
+        "Good answer: the alternative to your product is literally nothing. Before Brex, no bank would give a startup a corporate credit card."
+      ]
+    },
+    {
+      "title": "Do you have competition?",
+      "points": [
+        "Counter-intuitively, most good startup ideas have competition.",
+        "If the competition is entrenched, you need a new insight they've missed."
+      ]
+    },
+    {
+      "title": "Do you want this yourself? Do you know people who want it?",
+      "points": [
+        "If the answer to both is no, worry that nobody wants it.",
+        "Next step: go talk to users before you build more."
+      ]
+    },
+    {
+      "title": "Did this only recently become possible, or necessary?",
+      "points": [
+        "A new technology, a regulatory change or a new problem often creates the opening.",
+        "Example: as DoorDash, Instacart and Uber hired huge pools of workers, Checkr built background checks as an API for that new use case."
+      ]
+    },
+    {
+      "title": "Are there good proxies?",
+      "points": [
+        "A proxy is a large company doing something similar that isn't a direct competitor.",
+        "Example: DoorDash doing well elsewhere showed food delivery would probably work for Rappi in Latin America."
+      ]
+    },
+    {
+      "title": "Is this an idea you'd want to work on for years?",
+      "points": [
+        "A yes is a good sign, but it's tricky: ideas often grow on founders once they start working.",
+        "Nobody starts out passionate about tax accounting software, yet it can be a good business."
+      ]
+    },
+    {
+      "title": "Is this a scalable business?",
+      "points": [
+        "Pure software: yes, you can tick this one off.",
+        "Trouble spots: services businesses like agencies or dev shops, anything that needs high-skill human labour for every customer."
+      ]
+    },
+    {
+      "title": "Is this a good idea space?",
+      "points": [
+        "An idea space is a class of related ideas (software for hospitals, food delivery, infrastructure monitoring). Hit rates differ hugely between spaces.",
+        "Pick a space with a decent hit rate and founder-market fit, so you can drift into a better adjacent idea if the first one is wrong.",
+        "Example: Fivetran pitched data-analysis tools companies didn't want, twice, but kept learning in the same space until they built one companies did want."
+      ]
+    },
+    {
+      "title": "Note 1: what looks bad is often good",
+      "points": [
+        "Hard to get started: Stripe needed a special deal with a bank and deep credit-card details, which scared others off (Paul Graham calls this schlep blindness).",
+        "Boring space: Gusto's payroll software. Boring ideas get left on the table and have a higher hit rate than fun ones.",
+        "Existing competitors: Dropbox was about the 20th file-storage company, but most people used none of them."
+      ]
+    },
+    {
+      "title": "Note 2: tar-pit ideas look great",
+      "points": [
+        "Common ideas that seem easy but have a structural reason they're hard, so founders get stuck in them.",
+        "Example: an app to make plans with friends on a Friday night. Pitched to YC for about 20 years, nobody has pulled it off.",
+        "If yours might be one: Google it, find who tried before, talk to them, and work out what the hard part is."
+      ]
+    }
+  ],
+  "closing": "Run your idea through all ten before you commit years to it.",
+  "sources": [
+    {
+      "label": "Jared Friedman, \"How to Get and Evaluate Startup Ideas\", YC Startup School (YouTube)",
+      "url": "https://www.youtube.com/watch?v=Th8JoIan4dg"
+    },
+    {
+      "label": "YC Startup Library: How to get startup ideas",
+      "url": "https://www.ycombinator.com/library/8g-how-to-get-startup-ideas"
+    },
+    {
+      "label": "Paul Graham, \"Schlep Blindness\"",
+      "url": "https://paulgraham.com/schlep.html"
+    }
+  ],
+  "updated": "2026-11-30",
+  "tags": [
+    "Startups",
+    "Y Combinator",
+    "Ideas"
+  ],
+  "cover": {
+    "big": "10",
+    "label": "questions"
+  }
+}

@@ -1,0 +1,371 @@
+---
+// A reel's cheat sheet at /blog/<slug> (src/content/notes/<slug>.json). Project posts use [slug].astro; the two never
+// share a slug. Unlisted notes get a page (the DM link works) but noindex and no listing.
+import BrandLayout from '../../layouts/BrandLayout.astro';
+import Photo from '../../components/Photo.astro';
+import { site } from '../../data/site';
+import { getNotes, getFeed, postUrl, formatDate, noteDate, noteMinutes, noteImage, type Note, type FeedItem } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const [notes, feed] = await Promise.all([getNotes({ all: true }), getFeed()]);
+  return notes.map((note) => ({ params: { note: note.id }, props: { note, others: feed.filter((f) => f.id !== note.id).slice(0, 3) } }));
+}
+
+const { note, others } = Astro.props as { note: Note; others: FeedItem[] };
+const d = note.data;
+const date = noteDate(note);
+const url = new URL(postUrl(note.id), Astro.site).toString();
+const description = d.description ?? d.intro;
+const image = noteImage(note.id);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description,
+    datePublished: date.toISOString(),
+    dateModified: d.updated.toISOString(),
+    author: { '@id': `${site.url}/#person`, '@type': 'Person', name: site.name, url: site.url },
+    publisher: { '@id': `${site.url}/#person` },
+    mainEntityOfPage: url,
+    url,
+    image: image ? new URL(image, Astro.site).toString() : undefined,
+    keywords: d.tags.join(', '),
+    citation: d.sources.map((s) => s.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: d.title,
+    numberOfItems: d.items.length,
+    itemListElement: d.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.title })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+const ig = 'https://www.instagram.com/developerpritam/';
+---
+
+<BrandLayout title={d.title} description={description} image={image} article={{ published: date, updated: d.updated, tags: d.tags }} jsonLd={jsonLd} noindex={d.unlisted}>
+  <article class="wrap note">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a>
+    </nav>
+
+    <header class="note-head">
+      {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span>{t}</span>)}</p>}
+      <h1>{d.title}</h1>
+      <p class="standfirst">{d.intro}</p>
+      <div class="byline">
+        <Photo size={44} />
+        <div>
+          <a href="/" class="author">Pritam Kumar</a>
+          <p class="when">
+            <time datetime={date.toISOString()}>{formatDate(date)}</time> · {d.items.length} points · {noteMinutes(note)} min read
+          </p>
+        </div>
+      </div>
+      {
+        d.video && (d.video.youtube || d.video.instagram) && (
+          <p class="watch">
+            {d.video.youtube && <a class="btn ghost" href={d.video.youtube}>Watch on YouTube ↗</a>}
+            {d.video.instagram && <a class="btn ghost" href={d.video.instagram}>Watch on Instagram ↗</a>}
+          </p>
+        )
+      }
+    </header>
+
+    <ol class="items">
+      {
+        d.items.map((it) => (
+          <li>
+            <h2>{it.title}</h2>
+            <ul>
+              {it.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+            {it.quote && (
+              <blockquote>
+                <p>“{it.quote.text}”</p>
+                <cite>{it.quote.by}</cite>
+              </blockquote>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+    {d.closing && <p class="closing">{d.closing}</p>}
+
+    <section class="sources" aria-labelledby="src-h">
+      <h2 id="src-h">Sources</h2>
+      <ol>
+        {
+          d.sources.map((s) => (
+            <li>
+              <a href={s.url} rel="noopener">{s.label}</a>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="fine">A summary in my own words, not an official document from the people quoted. Updated {formatDate(d.updated)}.</p>
+    </section>
+
+    <footer class="note-foot">
+      <div class="author-box">
+        <Photo size={64} />
+        <div>
+          <p class="author-name">Written by Pritam Kumar</p>
+          <p>
+            Founding engineer and product builder. I turn startup and tech ideas into short videos and keep the full notes here.
+            Building something? <a href="/work-with-me">Work with me</a>.
+          </p>
+          <p class="box-links">
+            <a href={ig}>Instagram</a>
+            <a href={site.links.linkedin}>LinkedIn</a>
+            <a href={site.links.github}>GitHub</a>
+            <a href="/rss.xml">RSS</a>
+          </p>
+        </div>
+      </div>
+      {
+        others.length > 0 && (
+          <section class="more">
+            <h2>More posts</h2>
+            <ul>
+              {others.map((p) => (
+                <li>
+                  <a href={postUrl(p.id)}>{p.title}</a>
+                  <span>{formatDate(p.date)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <p><a href="/blog">← All posts</a></p>
+    </footer>
+  </article>
+</BrandLayout>
+
+<style>
+  .note {
+    padding-top: clamp(1.5rem, 4vw, 2.5rem);
+    max-width: 52rem;
+  }
+  .crumbs {
+    font-size: var(--fs-0);
+    color: var(--muted);
+  }
+  .crumbs a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .note-head {
+    padding-block: clamp(1.5rem, 4vw, 2.5rem) 1.5rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 1rem;
+  }
+  .tags span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--link);
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+  }
+  h1 {
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 3.4rem);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+  .standfirst {
+    font-size: var(--fs-2);
+    line-height: 1.45;
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .author {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .when {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+  .watch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+  }
+  .items {
+    list-style: none;
+    counter-reset: n;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .items > li {
+    counter-increment: n;
+    position: relative;
+    padding: 1.1rem 1.1rem 1.1rem 4.1rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r3);
+    background: var(--bg-2);
+  }
+  .items > li::before {
+    content: counter(n, decimal-leading-zero);
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    color: #111;
+    font: 800 0.95rem/2.3rem var(--font-mono);
+    text-align: center;
+  }
+  .items h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0.3rem 0 0.4rem;
+  }
+  .items ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+  .items ul li + li {
+    margin-top: 0.25rem;
+  }
+  blockquote {
+    margin: 0.75rem 0 0;
+    padding: 0.6rem 0.9rem;
+    border-left: 3px solid var(--accent);
+    background: color-mix(in oklab, var(--accent) 8%, transparent);
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  blockquote p {
+    margin: 0;
+  }
+  cite {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: var(--fs-0);
+    font-style: normal;
+  }
+  .closing {
+    font-weight: 700;
+    margin: 1.5rem 0 0;
+  }
+  .sources {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hairline);
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+  .sources h2 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0 0 0.6rem;
+  }
+  .sources ol {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .sources li {
+    margin: 0.3rem 0;
+    overflow-wrap: anywhere;
+  }
+  .fine {
+    margin: 0.9rem 0 0;
+  }
+  .note-foot {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .author-box {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .author-name {
+    font-weight: 800;
+    margin: 0 0 0.25rem;
+  }
+  .author-box p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .box-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0.75rem 0 0 !important;
+  }
+  .box-links a {
+    font-weight: 600;
+  }
+  .more {
+    margin-top: 2.5rem;
+  }
+  .more h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0 0 0.75rem;
+  }
+  .more ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .more li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .more span {
+    color: var(--muted);
+    font-size: var(--fs-0);
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .items > li {
+      padding: 3.8rem 1rem 1rem;
+    }
+    .author-box {
+      flex-direction: column;
+    }
+  }
+</style>

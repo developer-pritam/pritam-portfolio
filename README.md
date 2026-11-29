@@ -47,3 +47,27 @@ node scripts/shots.mjs [id …]  # capture poster screenshots of live sites into
 - Canonical email (`site.ts` uses the one on the current resume).
 - Whether `global-iam` (Pingohub) should stay public on GitHub; the entry links it.
 - Replace `public/og-default.png` with a designed version once the look is final.
+
+## Notes (reel cheat sheets) and their thumbnails
+
+A note is one JSON file in `src/content/notes/<slug>.json` (schema: `notes` in `src/content.config.ts`), served at
+`/blog/<slug>`. The reel pipeline writes it; the link is what a reel's comment → DM sends.
+
+**For the AI writing a note, every time:**
+
+1. Write the JSON. `title` ≤ 60 characters and written the way people search for it. `intro` is one or two plain lines.
+   `description` (≤ 170 characters) when the intro is too long for a search result. `tags` 2–3. Every point traces to
+   a link in `sources`; quotes only when word-for-word.
+2. Set `cover`: `big` is the number the video promises ("18", "10", "5"; max 4 characters) and `label` the thing it
+   counts ("mistakes", "rules", "founder stories"; max 24 characters). No number in the video → pick the one word that
+   names the topic as `big`'s label and use the item count.
+3. Draw the thumbnail: `npm run og` → `public/og/<slug>.png` (1200×630). It is the picture shown when the link is
+   shared (WhatsApp, LinkedIn, X, Instagram DM) and the card cover on `/blog`. **Open the PNG and look at it**: the
+   title fits in at most three lines, nothing is cut off, the number and label read at a glance. If the title wraps
+   badly, shorten the title, don't shrink the text. `npm run og -- --all` redraws every note after a design change.
+4. `"unlisted": true` until the reel is posted (the link works; the note stays out of `/blog`, RSS, the sitemap and
+   search). Add `video.youtube` / `video.instagram` and remove `unlisted` once it is posted.
+5. `npm run deploy`, then check `https://developerpritam.com/blog/<slug>` loads and its `og:image` URL returns 200.
+
+The thumbnail design lives in `scripts/og-notes.mjs` (sky panel with the number, title on the dot grid, photo + name +
+DP logo). Commit `public/og/*.png`: machines without Chrome reuse them.

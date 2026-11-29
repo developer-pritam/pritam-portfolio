@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
     '',
     `> ${site.description}`,
     '',
-    `Role: ${site.role.title} at ${site.role.company}, since ${site.role.since}. Location: ${site.location}.`,
+    `Role: ${site.role.title} at ${site.role.company}, since ${site.role.since}.`,
     `Certifications: ${site.certifications.map((c) => c.name).join('; ')}.`,
     '',
     ...sections,

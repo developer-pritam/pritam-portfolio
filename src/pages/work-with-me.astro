@@ -1,0 +1,373 @@
+---
+// The consulting page: the offer, proof, how it starts, and the two ways to reach me (email, WhatsApp).
+// All copy and facts come from site.consulting / site.stats in src/data/site.ts.
+import BrandLayout from '../layouts/BrandLayout.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+
+const c = site.consulting;
+const brief = ['What you want built or fixed:', 'Where it stands today:', 'When you need it:', 'Budget range (optional):'].join('\n\n');
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(brief)}`;
+const wa = c.whatsapp ? `https://wa.me/${c.whatsapp}?text=${encodeURIComponent("Hi Pritam, I'd like to talk about a project.")}` : null;
+const url = `${site.url}/work-with-me`;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: `${site.name} — software consulting`,
+    url,
+    description: 'Consulting and freelance engineering: backend and platform work, MVP builds, and AI video automation.',
+    founder: { '@id': `${site.url}/#person` },
+    areaServed: 'Worldwide',
+    email: `mailto:${site.email}`,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Services',
+      itemListElement: c.services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, description: `${s.pitch} ${s.forWho}`, provider: { '@id': `${site.url}/#person` } },
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Work with me', item: url },
+    ],
+  },
+];
+const steps = [
+  { t: 'Send the brief', d: 'A few lines by email or WhatsApp: what you want built or fixed, and by when.' },
+  { t: 'I reply in a day or two', d: "Whether I'm the right person, how I'd approach it, and what I'd need from you." },
+  { t: 'We agree the scope', d: 'What gets delivered and when, in writing, before any work starts.' },
+];
+---
+
+<BrandLayout
+  title="Work with me: backend, MVP and AI video consulting"
+  description="Hire Pritam Kumar for consulting and freelance work: backend and platform engineering, MVPs built in weeks, and AI video automation. Founding engineer behind an app with 3M+ downloads."
+  jsonLd={jsonLd}
+>
+  <section class="wrap hero">
+    <p class="who"><Photo size={72} /><span><b>Pritam Kumar</b>Founding engineer · Lingopanda</span></p>
+    <p class="kicker">Consulting · freelance</p>
+    <h1>I build the part your <span>product runs on.</span></h1>
+    <p class="lede">
+      Backends that hold up, first versions that ship in weeks, and AI pipelines that make video on their own. One engineer,
+      from the first call to production.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href={mail}>Email me your brief</a>
+      {wa && <a class="btn wa" href={wa} rel="noopener">WhatsApp me</a>}
+    </div>
+    <p class="avail"><i aria-hidden="true"></i>{c.availability}</p>
+  </section>
+
+  <section class="wrap">
+    <dl class="numbers">
+      <div><dt>Downloads of the app I run the backend for</dt><dd>3M+</dd></div>
+      <div><dt>Years as a founding engineer</dt><dd>5</dd></div>
+      <div><dt>Google Cloud certifications</dt><dd>2×</dd></div>
+      <div><dt>Subscribers on the channel my pipeline runs</dt><dd>16.6K</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="services">
+    <header class="sec-head">
+      <h2>What I can do for you</h2>
+      <p>Three kinds of project. If yours is close to one of them, write to me.</p>
+    </header>
+    <ol class="services">
+      {
+        c.services.map((s, i) => (
+          <li id={s.id}>
+            <div class="s-head">
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.name}</h3>
+              <p class="pitch">{s.pitch}</p>
+            </div>
+            <div class="s-body">
+              <p class="for">
+                <b>For</b> {s.forWho}
+              </p>
+              <ul>
+                {s.get.map((g) => (
+                  <li>{g}</li>
+                ))}
+              </ul>
+              <p class="proof">
+                <b>Proof</b> {s.proof} <a href={s.link.href}>{s.link.label} →</a>
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap" id="how">
+    <header class="sec-head">
+      <h2>How it starts</h2>
+      <p>No forms and no sales call you didn't ask for.</p>
+    </header>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="close">
+      <div>
+        <h2>Tell me what you're building.</h2>
+        <p>I'm in New Delhi (IST, UTC+5:30) and work with teams anywhere.</p>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href={mail}>{site.email}</a>
+        {wa && <a class="btn wa" href={wa} rel="noopener">WhatsApp me</a>}
+        <a class="btn ghost" href={site.links.linkedin} rel="me">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</BrandLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 3rem);
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 2rem;
+    color: var(--muted);
+  }
+  .who b {
+    display: block;
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 1.3rem + 5.6vw, 5.4rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    margin: 0 0 1.25rem;
+    max-width: 16ch;
+    text-wrap: balance;
+  }
+  h1 span {
+    color: var(--accent);
+  }
+  .lede {
+    color: var(--muted);
+    font-size: var(--fs-2);
+    line-height: 1.4;
+    max-width: 50ch;
+    margin: 0 0 1.75rem;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .btn.wa {
+    background: #25d366;
+    color: #06240f;
+  }
+  .avail {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+  .avail i {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #3dd68c;
+    box-shadow: 0 0 0 4px color-mix(in oklab, #3dd68c 22%, transparent);
+    flex: none;
+  }
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 0;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--hairline);
+  }
+  .numbers dt {
+    color: var(--muted);
+    font-size: var(--fs-0);
+    max-width: 22ch;
+  }
+  .numbers dd {
+    margin: 0.2rem 0 0;
+    font-size: var(--fs-3);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  section[id] {
+    padding-top: clamp(3rem, 7vw, 5rem);
+  }
+  .services {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .services > li {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r3);
+    background: var(--bg-2);
+  }
+  .num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.3rem;
+    height: 2.3rem;
+    padding: 0 0.5rem;
+    border-radius: 0.6rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 800 0.95rem / 1 var(--font-mono);
+  }
+  .services h3 {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin: 0.9rem 0 0.5rem;
+  }
+  .pitch {
+    color: var(--muted);
+    font-size: var(--fs-2);
+    line-height: 1.35;
+    margin: 0;
+  }
+  .s-body p {
+    margin: 0;
+  }
+  .s-body b {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-right: 0.4rem;
+  }
+  .s-body ul {
+    margin: 0.9rem 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .s-body ul li {
+    padding: 0.6rem 0 0.6rem 1.6rem;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+  }
+  .s-body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .proof {
+    color: var(--muted);
+  }
+  .proof a {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .steps {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .steps li {
+    padding: 1.25rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r3);
+    background: var(--bg-2);
+  }
+  .steps h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0.9rem 0 0.35rem;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .close {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: var(--r3);
+    background:
+      radial-gradient(circle, rgba(17, 17, 17, 0.14) 1.4px, transparent 1.9px) 0 0 / 22px 22px,
+      #5ec4ff;
+    color: #111;
+    margin-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .close h2 {
+    font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin: 0 0 0.4rem;
+  }
+  .close p {
+    margin: 0;
+    font-weight: 500;
+  }
+  .close .btn.primary {
+    background: #111;
+    color: #fff;
+  }
+  .close .btn.ghost {
+    border-color: #111;
+    color: #111;
+  }
+  @media (max-width: 760px) {
+    .services > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

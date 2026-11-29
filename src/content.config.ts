@@ -33,6 +33,11 @@ const work = defineCollection({
       featured: z.boolean().default(false),
       onMap: z.boolean().default(true), // draw as a station on the home map
       order: z.number().default(100),
+      // Blog post fields: an entry with `published` is a post at /blog/<id>.
+      headline: z.string().optional(), // article title; falls back to `title`
+      published: z.coerce.date().optional(),
+      updated: z.coerce.date().optional(),
+      tags: z.array(z.string()).default([]),
     })
     .refine((d) => d.visibility === 'public' || !d.stack?.length, {
       message: 'Only public entries may list a tech stack (private products and company work: features only).',
@@ -52,4 +57,36 @@ const archive = defineCollection({
   }),
 });
 
-export const collections = { work, archive };
+/**
+ * Notes: cheat sheets and write-ups that go with a reel (sent by comment → DM, linked from the video's description).
+ * One JSON file per note in src/content/notes/<slug>.json, served at /blog/<slug>. The reel pipeline writes these.
+ * Every point must trace to a source; quotes only when word-for-word.
+ */
+const notes = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/notes' }),
+  schema: z.object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    title: z.string(),
+    intro: z.string(),
+    description: z.string().max(170).optional(), // meta description; falls back to intro
+    items: z
+      .array(
+        z.object({
+          title: z.string(),
+          points: z.array(z.string()).min(1),
+          quote: z.object({ text: z.string(), by: z.string() }).optional(),
+        }),
+      )
+      .min(1),
+    closing: z.string().optional(),
+    sources: z.array(z.object({ label: z.string(), url: z.url() })).min(1),
+    tags: z.array(z.string()).default([]),
+    cover: z.object({ big: z.string().max(4), label: z.string().max(24) }).optional(), // card cover: "18" + "mistakes"
+    published: z.coerce.date().optional(), // falls back to `updated`
+    updated: z.coerce.date(),
+    video: z.object({ youtube: z.url().optional(), instagram: z.url().optional() }).optional(),
+    unlisted: z.boolean().default(false), // works by link; kept out of /blog, RSS, the sitemap and search (noindex)
+  }),
+});
+
+export const collections = { work, archive, notes };

@@ -1,0 +1,170 @@
+{
+  "slug": "startup-mistakes",
+  "title": "The 18 mistakes that kill startups",
+  "intro": "Paul Graham's list (Y Combinator co-founder, 2006), in short. His point: really there's one mistake, not making something users want. These 18 are how it happens.",
+  "items": [
+    {
+      "title": "Single founder",
+      "points": [
+        "Few successful startups were started by one person.",
+        "A startup is too hard for one person: you need people to brainstorm with, talk you out of bad decisions and cheer you up."
+      ],
+      "quote": {
+        "text": "The low points in a startup are so low that few could bear them alone.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "Bad location",
+      "points": [
+        "Startups do best where the experts are: higher standards, people who get what you're doing, the people you want to hire.",
+        "In 2006 he named Silicon Valley first, then Boston, Seattle, Austin, Denver and New York."
+      ]
+    },
+    {
+      "title": "Marginal niche",
+      "points": [
+        "Picking a small, obscure niche to avoid competition.",
+        "If you make anything good, you'll have competitors. Face it."
+      ],
+      "quote": {
+        "text": "You can only avoid competition by avoiding good ideas.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "Derivative idea",
+      "points": [
+        "Copying an existing company instead of starting from a problem.",
+        "Apple: Wozniak wanted a computer. Google: Larry and Sergey couldn't find stuff online. Hotmail: its founders couldn't email at work.",
+        "Ask: what do people complain about? What do you wish existed?"
+      ]
+    },
+    {
+      "title": "Obstinacy",
+      "points": [
+        "Your first plan is probably wrong; most successful startups end up doing something different.",
+        "But switching every week is just as fatal. Good sign: each new idea re-uses most of what you built.",
+        "Ask your users: if they're excited about the new direction, it's probably a good bet."
+      ]
+    },
+    {
+      "title": "Hiring bad programmers",
+      "points": [
+        "Business founders who hire programmers to build their idea often can't tell good ones from bad.",
+        "Result: the startup lumbers along while competitors race past."
+      ]
+    },
+    {
+      "title": "Choosing the wrong platform",
+      "points": [
+        "Some platforms look like safe, responsible choices and still destroy you (his example: server apps on Windows in the 90s).",
+        "Let good programmers choose, or see what top computer science departments use for research."
+      ]
+    },
+    {
+      "title": "Slowness in launching",
+      "points": [
+        "Software is always 85% done. It takes an effort of will to release it.",
+        "Launching forces you to finish something, and only users show you what your idea really is.",
+        "Fix for most delays: force yourself to launch something fairly quickly."
+      ]
+    },
+    {
+      "title": "Launching too early",
+      "points": [
+        "Possible, but launching too slowly has probably killed a hundred times more startups.",
+        "The risk: early adopters try a bad product and never come back.",
+        "Launch a core that's useful on its own and can grow into the whole project."
+      ]
+    },
+    {
+      "title": "Having no specific user in mind",
+      "points": [
+        "\"Business users\"? Which ones? Gas stations? Movie studios?",
+        "If you're building for people other than yourself, find real ones and get them using it. If you can't, you're on the wrong track."
+      ]
+    },
+    {
+      "title": "Raising too little money",
+      "points": [
+        "Funding is runway: when it runs out you're either airborne or dead.",
+        "Raise enough to reach the next visible step: prototype, launch, or real growth."
+      ]
+    },
+    {
+      "title": "Spending too much",
+      "points": [
+        "The classic way: hiring lots of people. It costs more and slows you down.",
+        "Hire only if you can't avoid it, and at first only people who write code or go get users."
+      ]
+    },
+    {
+      "title": "Raising too much money",
+      "points": [
+        "Big money brings offices, employees instead of founders, and pressure to spend.",
+        "It also makes it harder to change direction."
+      ],
+      "quote": {
+        "text": "When you raise a lot of money, your company moves to the suburbs and has kids.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "Poor investor management",
+      "points": [
+        "Don't ignore investors, but don't let them run the company.",
+        "Caving in to them is more dangerous than annoying them."
+      ]
+    },
+    {
+      "title": "Sacrificing users to (supposed) profit",
+      "points": [
+        "Making something people want is much harder than making money from it, so solve that first.",
+        "Google made search work, then worried about how to make money from it."
+      ]
+    },
+    {
+      "title": "Not wanting to get your hands dirty",
+      "points": [
+        "Larry and Sergey first tried to sell their search algorithm to another company.",
+        "There's not much of a market for ideas: build it into a product and grow users.",
+        "At least one founder has to go out and do the business work."
+      ]
+    },
+    {
+      "title": "Fights between founders",
+      "points": [
+        "About 20% of the startups YC had funded (by 2006) had a founder leave.",
+        "Most disputes come from the people, not the situation. Don't start a company with someone you have doubts about."
+      ],
+      "quote": {
+        "text": "Don't suppress misgivings.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "A half-hearted effort",
+      "points": [
+        "The most common failure: a side project next to a day job that never gets anywhere and is slowly abandoned.",
+        "Most founders of failed startups don't quit their day jobs; most founders of successful ones do."
+      ]
+    }
+  ],
+  "closing": "In a sense there's just one mistake that kills startups: not making something users want.",
+  "sources": [
+    {
+      "label": "Paul Graham, \"The 18 Mistakes That Kill Startups\" (October 2006)",
+      "url": "https://paulgraham.com/startupmistakes.html"
+    }
+  ],
+  "updated": "2026-11-30",
+  "tags": [
+    "Startups",
+    "Paul Graham"
+  ],
+  "cover": {
+    "big": "18",
+    "label": "mistakes"
+  }
+}

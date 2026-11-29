@@ -7,7 +7,7 @@ visibility: company
 status: live
 year: 2026
 spec:
-  - { label: Runner, value: "A Mac mini in the office, reachable only through a private network" }
+  - { label: Runner, value: "A self-hosted Mac mini" }
   - { label: Pipeline, value: "Build → sign → TestFlight / Play / tester distribution" }
   - { label: Control, value: "Manual triggers with inputs for channel and version" }
 featured: false

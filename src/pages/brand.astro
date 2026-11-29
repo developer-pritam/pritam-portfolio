@@ -1,0 +1,505 @@
+---
+/**
+ * Brand board (private, noindex): one identity for "Developer Pritam",
+ * shown in four palettes on the same hero and cards so a colour can be picked by eye.
+ */
+import { Font } from 'astro:assets';
+import BrandMark from '../components/BrandMark.astro';
+
+const palettes = [
+  {
+    id: 'electric',
+    name: 'A · Electric',
+    note: 'Ink black, clean white, electric blue. Technical and trustworthy; reads "engineering company".',
+    bg: '#F7F7F5',
+    surface: '#FFFFFF',
+    ink: '#0B0B0F',
+    muted: '#5B5E66',
+    line: '#E4E4E0',
+    accent: '#3B5BFF',
+    onAccent: '#FFFFFF',
+  },
+  {
+    id: 'signal',
+    name: 'B · Signal',
+    note: 'Graphite on warm white with a signal orange-red. Energetic, confident, a little editorial.',
+    bg: '#F4F1EC',
+    surface: '#FFFFFF',
+    ink: '#141414',
+    muted: '#5F5A52',
+    line: '#E2DCD2',
+    accent: '#FF4D1F',
+    onAccent: '#FFFFFF',
+  },
+  {
+    id: 'volt',
+    name: 'C · Volt',
+    note: 'Near-black with a volt green. Loud, modern, very memorable; strongest on dark.',
+    bg: '#0B0C0A',
+    surface: '#151713',
+    ink: '#EEF0EA',
+    muted: '#9A9F94',
+    line: '#262922',
+    accent: '#C8F031',
+    onAccent: '#0B0C0A',
+  },
+  {
+    id: 'midnight',
+    name: 'D · Midnight',
+    note: 'Deep navy with a coral accent. Premium and calm, warmer than pure black.',
+    bg: '#0D1430',
+    surface: '#141C3D',
+    ink: '#F2F4FA',
+    muted: '#A3AAC6',
+    line: '#232C52',
+    accent: '#FF6B5B',
+    onAccent: '#0D1430',
+  },
+];
+
+const work = [
+  { title: 'Lingopanda', kind: 'Founding engineer', stat: '3M+ downloads', img: '/shots/lingopanda.png' },
+  { title: 'ProxyLens', kind: 'Product', stat: '2.5k npm installs', img: '/media/brag/proxylens/brag.jpg' },
+  { title: 'PortBar', kind: 'Mac app', stat: 'Open source', img: '/media/brag/portbar/brag.jpg' },
+];
+
+const taglines = [
+  'From localhost to millions.',
+  'Engineering that ships.',
+  'Built to ship. Shipped to millions.',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Brand board · Developer Pritam</title>
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <header class="board-head">
+      <p class="eyebrow">Brand board · draft 1 · pick a palette</p>
+      <h1>Developer Pritam<span>.</span></h1>
+      <p class="intro">
+        One identity: the <b>P.</b> mark, the wordmark with its full stop, Mona Sans for everything, Martian Mono for small
+        labels. The four sections below are the same page in four colour palettes. Tell me a letter (A, B, C or D), or
+        "A but darker", "B with C's green" — anything.
+      </p>
+    </header>
+
+    <section class="spec">
+      <div class="spec-card">
+        <p class="label">Mark</p>
+        <div class="marks">
+          <span class="tile light"><BrandMark size={72} ink="#0B0B0F" accent="#3B5BFF" /></span>
+          <span class="tile dark"><BrandMark size={72} ink="#EEF0EA" accent="#C8F031" /></span>
+          <span class="tile accent"><BrandMark size={72} ink="#FFFFFF" accent="#0B0B0F" /></span>
+          <span class="tile small light"><BrandMark size={28} ink="#0B0B0F" accent="#FF4D1F" /> <BrandMark size={18} ink="#0B0B0F" accent="#FF4D1F" /></span>
+        </div>
+        <p class="note">A "P" made of a stem and a ring, followed by a square full stop. It works at favicon size and on any background. The full stop is the one brand device: it closes the wordmark, taglines and headlines.</p>
+      </div>
+      <div class="spec-card">
+        <p class="label">Wordmark</p>
+        <div class="wm-row"><BrandMark size={56} ink="#0B0B0F" accent="#3B5BFF" wordmark /></div>
+        <p class="label">Type</p>
+        <p class="type-display">Founding engineer.</p>
+        <p class="type-body">Mona Sans for headlines and reading. One family, heavy weights for display, regular for body.</p>
+        <p class="type-mono">MARTIAN MONO · LABELS · STATS · 3M+ · 2026</p>
+        <p class="label">Taglines</p>
+        <ul class="tags">{taglines.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </section>
+
+    {
+      palettes.map((p) => (
+        <section
+          class="pal"
+          id={p.id}
+          style={`--bg:${p.bg};--surface:${p.surface};--ink:${p.ink};--muted:${p.muted};--line:${p.line};--accent:${p.accent};--on-accent:${p.onAccent}`}
+        >
+          <div class="pal-head">
+            <div>
+              <p class="pal-name">{p.name}</p>
+              <p class="pal-note">{p.note}</p>
+            </div>
+            <ul class="swatches">
+              {[p.bg, p.surface, p.ink, p.muted, p.accent].map((c) => (
+                <li>
+                  <span style={`background:${c}`} />
+                  <code>{c}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mock">
+            <nav class="mock-nav">
+              <BrandMark size={30} ink={p.ink} accent={p.accent} wordmark />
+              <span class="mock-links">
+                <span>Work</span>
+                <span>Lingopanda</span>
+                <span>Apps</span>
+                <span>Games</span>
+                <span class="cta">Contact</span>
+              </span>
+            </nav>
+
+            <div class="mock-hero">
+              <p class="eyebrow">Pritam Kumar · Founding engineer at Lingopanda · New Delhi</p>
+              <h2>
+                From localhost
+                <br />
+                to millions<span class="dot">.</span>
+              </h2>
+              <p class="lede">
+                I build backends, voice and AI systems, and native Mac apps, then ship them to real users. The app I
+                started in 2021 now has 3M+ downloads.
+              </p>
+              <div class="buttons">
+                <span class="btn primary">See the work</span>
+                <span class="btn ghost">Resume</span>
+              </div>
+            </div>
+
+            <dl class="mock-stats">
+              <div><dt>Downloads</dt><dd>3M+</dd></div>
+              <div><dt>Rating</dt><dd>4.8★</dd></div>
+              <div><dt>Subscribers</dt><dd>16.6K</dd></div>
+              <div><dt>Certified</dt><dd>GCP PCA</dd></div>
+            </dl>
+
+            <div class="mock-cards">
+              {work.map((w) => (
+                <article>
+                  <div class="img" style={`background-image:url(${w.img})`} />
+                  <p class="kind">{w.kind}</p>
+                  <h3>
+                    {w.title}
+                    <span class="dot">.</span>
+                  </h3>
+                  <p class="stat">{w.stat} →</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+
+    <footer class="board-foot">
+      <p>Reply with a letter. The chosen palette becomes the site's tokens; the mark becomes the favicon, OG image and video end cards.</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    font-family: var(--font-sans);
+    background: #ececea;
+    color: #111;
+  }
+  body {
+    margin: 0;
+    padding: 0 0 4rem;
+  }
+  code {
+    font-family: var(--font-mono);
+  }
+</style>
+
+<style>
+  .board-head,
+  .spec,
+  .pal,
+  .board-foot {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: clamp(16px, 4vw, 40px);
+  }
+  .board-head {
+    padding-block: 3rem 1.5rem;
+  }
+  .eyebrow,
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+    margin: 0 0 0.6rem;
+  }
+  .board-head h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 0;
+  }
+  .board-head h1 span {
+    color: #3b5bff;
+  }
+  .intro {
+    max-width: 62ch;
+    color: #444;
+    line-height: 1.55;
+  }
+  .spec {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .spec-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+  .marks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+  }
+  .tile {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+  }
+  .tile.light {
+    background: #f4f4f2;
+  }
+  .tile.dark {
+    background: #0b0c0a;
+  }
+  .tile.accent {
+    background: #3b5bff;
+  }
+  .tile.small {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+  .note {
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 1rem 0 0;
+  }
+  .wm-row {
+    padding: 0.5rem 0 1.25rem;
+    color: #0b0b0f;
+  }
+  .type-display {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0 0 0.25rem;
+  }
+  .type-body {
+    margin: 0 0 0.5rem;
+    color: #444;
+  }
+  .type-mono {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #666;
+    margin: 0 0 1.25rem;
+  }
+  .tags {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: #333;
+    line-height: 1.7;
+  }
+
+  /* --- palette sections --- */
+  .pal {
+    margin-top: 2.5rem;
+  }
+  .pal-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .pal-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .pal-note {
+    margin: 0.2rem 0 0;
+    color: #555;
+    max-width: 60ch;
+  }
+  .swatches {
+    list-style: none;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+  .swatches li {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+  }
+  .swatches span {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .swatches code {
+    font-size: 0.65rem;
+    color: #666;
+  }
+
+  .mock {
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 20px;
+    overflow: hidden;
+    padding: clamp(16px, 3vw, 36px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+  }
+  .mock-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .mock-links {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .mock-links .cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .mock-hero {
+    padding-block: clamp(2.5rem, 7vw, 5.5rem) 2rem;
+  }
+  .mock-hero .eyebrow {
+    color: var(--muted);
+  }
+  .mock-hero h2 {
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin: 0 0 1.5rem;
+  }
+  .dot {
+    color: var(--accent);
+  }
+  .lede {
+    max-width: 52ch;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 1.75rem;
+  }
+  .buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.8rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn.ghost {
+    border: 1.5px solid var(--line);
+  }
+  .mock-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2rem;
+    padding-block: 1.5rem;
+    border-block: 1px solid var(--line);
+  }
+  .mock-stats div {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .mock-stats dt {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mock-stats dd {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .mock-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+  }
+  .mock-cards article {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 0.6rem 0.6rem 1rem;
+    border: 1px solid var(--line);
+  }
+  .mock-cards .img {
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 0.9rem;
+  }
+  .mock-cards .kind {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0.4rem;
+  }
+  .mock-cards h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.2rem 0.4rem 0.3rem;
+  }
+  .mock-cards .stat {
+    margin: 0 0.4rem;
+    color: var(--muted);
+  }
+  .board-foot {
+    margin-top: 2.5rem;
+    color: #555;
+  }
+</style>

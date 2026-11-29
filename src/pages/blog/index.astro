@@ -1,0 +1,421 @@
+---
+// Blog home: the newest post as a feature, then a card grid. Notes (reel cheat sheets) have no photo, so their cover is
+// drawn: a sky panel with the big number from the video ("18" + "mistakes"). Chips filter the grid by kind.
+import BrandLayout from '../../layouts/BrandLayout.astro';
+import { site } from '../../data/site';
+import { mediaFor } from '../../lib/media';
+import { getFeed, postUrl, formatDate, type FeedItem } from '../../lib/posts';
+
+const posts = await getFeed();
+const [lead, ...rest] = posts;
+const poster = (p: FeedItem) => (p.post ? mediaFor(p.post).poster : p.image);
+const kindLabel = { note: 'Cheat sheet', build: 'Build log' } as const;
+const counts = { note: posts.filter((p) => p.kind === 'note').length, build: posts.filter((p) => p.kind === 'build').length };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${site.brand} — blog`,
+  url: `${site.url}/blog`,
+  author: { '@id': `${site.url}/#person` },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    datePublished: p.date.toISOString(),
+    url: `${site.url}${postUrl(p.id)}`,
+  })),
+};
+---
+
+<BrandLayout
+  title="Blog"
+  description="Startup cheat sheets from my videos and build logs from the things I ship: backends, AI features, developer tools and Mac apps."
+  jsonLd={jsonLd}
+>
+  <section class="wrap blog">
+    <header class="blog-head">
+      <p class="kicker">Blog · {posts.length} posts</p>
+      <h1>Notes worth <span>saving.</span></h1>
+      <p class="sub">
+        The full cheat sheets behind my startup videos, and build logs from the things I ship. Every claim links to its source.
+      </p>
+      <div class="chips" role="group" aria-label="Filter posts">
+        <button type="button" class="chip on" data-filter="all">All <b>{posts.length}</b></button>
+        {counts.note > 0 && <button type="button" class="chip" data-filter="note">Cheat sheets <b>{counts.note}</b></button>}
+        {counts.build > 0 && <button type="button" class="chip" data-filter="build">Build logs <b>{counts.build}</b></button>}
+        <a class="chip rss" href="/rss.xml">RSS</a>
+      </div>
+    </header>
+
+    {
+      lead && (
+        <a class="lead card" href={postUrl(lead.id)} data-kind={lead.kind}>
+          <div class="cover" class:list={{ drawn: !poster(lead) }}>
+            {poster(lead) ? (
+              <img src={poster(lead)} alt="" width="1600" height="1000" />
+            ) : (
+              lead.cover && (
+                <>
+                  <span class="big">{lead.cover.big}</span>
+                  <span class="word">{lead.cover.label}</span>
+                </>
+              )
+            )}
+          </div>
+          <div class="body">
+            <p class="meta">
+              <span class="kind">{kindLabel[lead.kind]}</span>
+              <span class="new">Latest</span>
+            </p>
+            <h2>{lead.title}</h2>
+            <p class="excerpt">{lead.summary}</p>
+            <p class="foot">
+              <time datetime={lead.date.toISOString()}>{formatDate(lead.date)}</time> · {lead.minutes} min read
+              <span class="go" aria-hidden="true">Read →</span>
+            </p>
+          </div>
+        </a>
+      )
+    }
+
+    <ol class="grid">
+      {
+        rest.map((p) => (
+          <li data-kind={p.kind}>
+            <a class="card" href={postUrl(p.id)}>
+              <div class="cover" class:list={{ drawn: !poster(p) }}>
+                {poster(p) ? (
+                  <img src={poster(p)} alt="" loading="lazy" decoding="async" width="1600" height="1000" />
+                ) : (
+                  p.cover && (
+                    <>
+                      <span class="big">{p.cover.big}</span>
+                      <span class="word">{p.cover.label}</span>
+                    </>
+                  )
+                )}
+              </div>
+              <div class="body">
+                <p class="meta">
+                  <span class="kind">{kindLabel[p.kind]}</span>
+                </p>
+                <h2>{p.title}</h2>
+                <p class="excerpt">{p.summary}</p>
+                <p class="foot">
+                  <time datetime={p.date.toISOString()}>{formatDate(p.date)}</time> · {p.minutes} min read
+                </p>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <aside class="follow">
+      <div>
+        <p class="follow-t">New cheat sheet with every video.</p>
+        <p class="follow-s">I post the short version on Instagram and YouTube, and keep the full notes here.</p>
+      </div>
+      <p class="follow-b">
+        <a class="btn primary" href="https://www.instagram.com/developerpritam/">Follow on Instagram</a>
+        <a class="btn ghost" href="https://www.youtube.com/@developerpritam">YouTube</a>
+      </p>
+    </aside>
+  </section>
+</BrandLayout>
+
+<script>
+  // Filter chips: hide cards of the other kind. Without JS every post simply shows.
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('[data-kind]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.classList.toggle('on', c === chip));
+      items.forEach((el) => (el.hidden = f !== 'all' && el.dataset.kind !== f));
+    }),
+  );
+</script>
+
+<style>
+  .blog {
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .blog-head {
+    padding-block: clamp(2.5rem, 7vw, 4.5rem) 2rem;
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.9rem;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 1.4rem + 6vw, 5.6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    margin: 0 0 1.1rem;
+  }
+  h1 span {
+    color: var(--accent);
+  }
+  .sub {
+    color: var(--muted);
+    font-size: var(--fs-2);
+    line-height: 1.4;
+    margin: 0;
+    max-width: 46ch;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: var(--bg-2);
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .chip b {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .chip.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .chip.on b {
+    color: inherit;
+  }
+  .chip.rss {
+    margin-left: auto;
+    color: var(--muted);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r3);
+    background: var(--bg-2);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .card:hover {
+    transform: translate(-3px, -3px);
+    border-color: var(--accent);
+    box-shadow: 8px 8px 0 var(--deep);
+  }
+  .cover {
+    aspect-ratio: 1200 / 630;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Drawn cover: the reel's sky chapter panel with its giant numeral. */
+  .cover.drawn {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.9rem;
+    padding: 1rem 1.25rem;
+    background:
+      radial-gradient(circle, rgba(17, 17, 17, 0.14) 1.4px, transparent 1.9px) 0 0 / 22px 22px,
+      #5ec4ff;
+    color: #111;
+  }
+  .big {
+    font-size: clamp(4.5rem, 3rem + 7vw, 7.5rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+  }
+  .word {
+    font-family: var(--font-mono);
+    font-size: clamp(0.85rem, 0.75rem + 0.5vw, 1.1rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 0.35rem;
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+  .meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0 0 0.6rem;
+  }
+  .kind,
+  .new {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+  }
+  .kind {
+    color: var(--link);
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+  .new {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .card h2 {
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .excerpt {
+    color: var(--muted);
+    margin: 0 0 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .foot {
+    margin: auto 0 0;
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+  .go {
+    float: right;
+    color: var(--link);
+    font-weight: 700;
+  }
+
+  .lead {
+    flex-direction: row;
+    margin-bottom: 1.25rem;
+  }
+  .lead .cover {
+    flex: 0 0 46%;
+    aspect-ratio: auto;
+    min-height: 300px;
+  }
+  .lead .cover.drawn {
+    padding: 1.75rem 2rem;
+  }
+  .lead .big {
+    font-size: clamp(6rem, 3rem + 12vw, 12rem);
+  }
+  .lead .word {
+    font-size: clamp(1rem, 0.8rem + 0.9vw, 1.5rem);
+    padding-bottom: 0.7rem;
+  }
+  .lead .body {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    justify-content: center;
+  }
+  .lead h2 {
+    font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.8rem);
+    line-height: 1.05;
+  }
+  .lead .excerpt {
+    font-size: var(--fs-2);
+    line-height: 1.4;
+  }
+  .lead .foot {
+    margin-top: 0.5rem;
+  }
+
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1.25rem;
+  }
+  [hidden] {
+    display: none !important;
+  }
+
+  .follow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r3);
+    background: var(--bg-2);
+  }
+  .follow-t {
+    font-size: var(--fs-2);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.25rem;
+  }
+  .follow-s {
+    color: var(--muted);
+    margin: 0;
+  }
+  .follow-b {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .lead {
+      flex-direction: column;
+    }
+    .lead .cover {
+      flex: none;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+    .chip.rss {
+      margin-left: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,140 @@
+{
+  "slug": "yc-essential-advice",
+  "title": "YC's essential startup advice: 10 rules",
+  "intro": "Ten rules from Y Combinator's own list of the advice it considers most important for startups (YC Startup Library, \"YC's essential startup advice\"). Short version in my words, with the original lines quoted.",
+  "items": [
+    {
+      "title": "Launch now",
+      "points": [
+        "Ship a mediocre first version as soon as possible instead of waiting for the perfect one.",
+        "Launching is the only way to really understand your customers' problems and whether you solve them.",
+        "It works as long as the product already gives real value that outweighs its warts (YC calls it a \"quantum of utility\")."
+      ],
+      "quote": {
+        "text": "The first thing we always tell founders is to launch their product right away",
+        "by": "YC, Essential startup advice"
+      }
+    },
+    {
+      "title": "Do things that don't scale",
+      "points": [
+        "Get your first customers by any means, even manual work you could never do for 100 or 1,000 customers.",
+        "Don't build technology and processes for scale before you know what to build.",
+        "Airbnb's founders offered hosts professional photos of their listings, then took the photos themselves. Listings and conversions improved, and they learned from every visit."
+      ]
+    },
+    {
+      "title": "Find the 90/10 solution",
+      "points": [
+        "Talking to users gives you a long feature list. Look for the version that gets 90% of the value for 10% of the work.",
+        "A 90% solution to a real problem that ships now beats a 100% solution that takes ages.",
+        "This one comes from YC partner Paul Buchheit."
+      ]
+    },
+    {
+      "title": "Write code and talk to users",
+      "points": [
+        "These two tasks should take almost all of your time early on.",
+        "Conferences, dinners, meeting VCs or big-company corp dev, and chasing press are mostly distractions.",
+        "Launch, talk to users, take their feedback, iterate. For great companies the loop never ends.",
+        "When choosing between directions, Sam Altman says the more ambitious path is nearly always better."
+      ]
+    },
+    {
+      "title": "10 customers who love you beat 1,000 who kind of like you",
+      "points": [
+        "You choose your customers as much as they choose you.",
+        "Ten customers with a burning problem are better than a thousand with a passing annoyance.",
+        "The pocket version: find 10 to 100 customers who love your product."
+      ],
+      "quote": {
+        "text": "recruiting 10 customers who have a burning problem is much better than 1000 customers who have a passing annoyance",
+        "by": "YC, Essential startup advice"
+      }
+    },
+    {
+      "title": "Fire customers who cost more than they bring",
+      "points": [
+        "Some customers cost far more than they give you in revenue or learning.",
+        "Justin.tv only became a breakout success as Twitch when it focused on video game broadcasters."
+      ]
+    },
+    {
+      "title": "Growth comes after something people want",
+      "points": [
+        "Growth is the result of talking to users, building what they want and iterating fast, not the starting point.",
+        "Growing before product-market fit just produces poor retention.",
+        "If each customer loses you money, growth only drains cash. Unit economics matter."
+      ],
+      "quote": {
+        "text": "it never makes sense to take 80 cents from a customer and then hand them a dollar back",
+        "by": "Paul Buchheit, quoted in YC's Essential startup advice"
+      }
+    },
+    {
+      "title": "Ignore your competitors",
+      "points": [
+        "Worrying about competitors early is nearly always a waste of time.",
+        "Competition can matter later, but rarely in the first year or two.",
+        "Also: do less, really well. Pick one or two key metrics and choose work by how it moves them."
+      ],
+      "quote": {
+        "text": "startup companies always die of suicide not murder",
+        "by": "YC, Essential startup advice"
+      }
+    },
+    {
+      "title": "Raise fast, then get back to work",
+      "points": [
+        "Raise as quickly as possible and get back to building: growth curves often go flat while founders fundraise.",
+        "Valuation is not success, or even the probability of success. Airbnb, Dropbox and Twitch raised on tiny initial valuations.",
+        "The money you raise is not your money: spend it only to improve the company's prospects."
+      ]
+    },
+    {
+      "title": "Be nice, and look after yourself",
+      "points": [
+        "Most companies that fail fast fail because the founders fall out. Founder relationships matter more than you think.",
+        "Open, honest communication between founders prevents most debacles.",
+        "Take breaks, see friends and family, sleep and exercise between bouts of intense work.",
+        "Every startup is badly broken at some point. What counts is what the founders do about it."
+      ],
+      "quote": {
+        "text": "Be nice! Or at least don't be a jerk",
+        "by": "YC, The Pocket Guide of Essential YC Advice"
+      }
+    }
+  ],
+  "closing": "YC's full pocket guide has 22 lines. Read it, and the essays behind each rule, at the links below.",
+  "sources": [
+    {
+      "label": "YC Startup Library: YC's essential startup advice",
+      "url": "https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice"
+    },
+    {
+      "label": "Paul Graham: Do Things That Don't Scale",
+      "url": "https://paulgraham.com/ds.html"
+    },
+    {
+      "label": "Sam Altman: Unit Economics",
+      "url": "https://blog.samaltman.com/unit-economics"
+    },
+    {
+      "label": "Geoff Ralston: A Guide to Seed Fundraising",
+      "url": "https://www.ycombinator.com/blog/how-to-raise-a-seed-round/"
+    },
+    {
+      "label": "Paul Graham: Mean People Fail",
+      "url": "https://paulgraham.com/mean.html"
+    }
+  ],
+  "updated": "2026-11-30",
+  "tags": [
+    "Startups",
+    "Y Combinator"
+  ],
+  "cover": {
+    "big": "10",
+    "label": "rules"
+  }
+}

@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/sync-media.mjs && astro build",
+    "build": "node scripts/sync-media.mjs && node scripts/og-notes.mjs && astro build",
+    "og": "node scripts/og-notes.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "media": "node scripts/sync-media.mjs",
@@ -16,6 +17,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.1",
+    "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.4.2"
   },

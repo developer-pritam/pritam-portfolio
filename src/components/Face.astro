@@ -1,0 +1,25 @@
+---
+/**
+ * Developer Pritam mark: the sky-blue DP logo used on Instagram, LinkedIn, X and YouTube (public/logo-dp.png).
+ * The earlier line-art face avatar is in git history.
+ */
+interface Props {
+  size?: number;
+  disc?: string;
+  title?: string;
+}
+const { size = 40, disc = 'var(--accent)', title } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const ink = '#111111';
+const paper = '#FFFFFF';
+---
+
+<img class="face" src="/logo-dp.png" width={size} height={size} alt={title ?? ''} aria-hidden={title ? undefined : 'true'} decoding="async" />
+
+<style>
+  .face {
+    display: block;
+    border-radius: 50%;
+    flex: none;
+  }
+</style>

@@ -1,0 +1,124 @@
+{
+  "slug": "do-things-that-dont-scale",
+  "title": "Do things that don't scale",
+  "intro": "The startup advice YC gives most often, from Paul Graham's 2013 essay, plus the five founder stories from the reel.",
+  "items": [
+    {
+      "title": "Recruit your first users by hand",
+      "points": [
+        "Startups rarely take off on their own. The founders make them take off.",
+        "Go out and get users one by one. Most founders resist this out of shyness, or because the numbers look too small.",
+        "Small numbers compound: 100 users growing 10% a week is about 14,000 after a year and 2 million after two."
+      ],
+      "quote": {
+        "text": "Actually startups take off because the founders make them take off.",
+        "by": "Paul Graham, Do Things That Don't Scale (2013)"
+      }
+    },
+    {
+      "title": "Stripe: the \"Collison installation\"",
+      "points": [
+        "Most founders ask \"Will you try our beta?\" and then say \"Great, we'll send you a link.\"",
+        "When anyone agreed to try Stripe, the Collison brothers said \"Right then, give me your laptop\" and set it up on the spot.",
+        "YC named the technique after them."
+      ]
+    },
+    {
+      "title": "Airbnb: fix the photos yourself",
+      "points": [
+        "In 2009 Airbnb's revenue was flat at about $200 a week.",
+        "Their New York listings had poor photos, so the founders flew to New York and replaced them with good photos themselves.",
+        "A week later weekly revenue had doubled to $400, the first improvement in over eight months.",
+        "Paul Graham: about 30 days of meeting users in person made the difference between success and failure."
+      ]
+    },
+    {
+      "title": "DoorDash: be the delivery service",
+      "points": [
+        "Four Stanford students built a prototype site, PaloAltoDelivery.com, in one afternoon and got their first order almost right away.",
+        "Before joining Y Combinator in summer 2013, the four founders delivered a couple hundred orders themselves."
+      ]
+    },
+    {
+      "title": "Wufoo: delight users in ways big companies can't",
+      "points": [
+        "Wufoo, an online form builder, sent every new user a hand-written thank-you note for as long as it could.",
+        "Your first users should feel signing up with you was one of the best choices they ever made.",
+        "Being small lets you give a level of service no big company can."
+      ],
+      "quote": {
+        "text": "Tim Cook doesn't send you a hand-written note after you buy a laptop. He can't. But you can.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "Pebble: \"pull a Meraki\" in hardware",
+      "points": [
+        "Meraki's founders assembled their routers themselves; YC calls this \"pulling a Meraki\".",
+        "The Pebble team assembled their first several hundred watches themselves, then sold $10 million worth on Kickstarter.",
+        "Being the factory lets you tweak the design faster. Eric Migicovsky's lesson: how valuable it was to source good screws."
+      ]
+    },
+    {
+      "title": "Be the software: do it manually first",
+      "points": [
+        "Stripe's \"instant\" merchant accounts for its first users were the founders signing them up for traditional merchant accounts behind the scenes.",
+        "Doing it by hand lets you launch sooner, and when you automate you'll know exactly what to build."
+      ]
+    },
+    {
+      "title": "Start with a narrow market",
+      "points": [
+        "Keep the fire contained so it gets really hot: Facebook started only for Harvard students.",
+        "Ben Silbermann noticed early Pinterest users liked design, so he went to a conference of design bloggers to recruit more.",
+        "For B2B, other startups are usually the best early adopters."
+      ]
+    },
+    {
+      "title": "Consult for one user",
+      "points": [
+        "Pick one user and build as if you were consultants making it just for them; others usually want it too.",
+        "At Viaweb, Paul Graham's team built online stores for merchants who wouldn't use the software themselves, and learned what merchants needed."
+      ]
+    },
+    {
+      "title": "Skip the Big Launch and the big partnership",
+      "points": [
+        "All you need from a launch is an initial core of users. How happy you make them matters more than how many there were.",
+        "Partnerships with big companies rarely get growth started."
+      ]
+    },
+    {
+      "title": "Think of your idea as a pair",
+      "points": [
+        "What you'll build, plus the unscalable thing you'll do to get it going.",
+        "Usually that second part is: recruit users manually and give them an overwhelmingly good experience."
+      ]
+    }
+  ],
+  "closing": "Do it by hand first. You'll know exactly what to automate later.",
+  "sources": [
+    {
+      "label": "Paul Graham, \"Do Things That Don't Scale\" (July 2013)",
+      "url": "https://paulgraham.com/ds.html"
+    },
+    {
+      "label": "First Round Review, \"How design thinking transformed Airbnb from failing startup to billion-dollar business\"",
+      "url": "https://review.firstround.com/how-design-thinking-transformed-airbnb-from-failing-startup-to-billion-dollar-business/"
+    },
+    {
+      "label": "The Stanford Daily, \"Alumni-founded startup delivers local eatery goods to campus\" (Sept 2013)",
+      "url": "https://stanforddaily.com/2013/09/23/alumni-founded-startup-caters-to-palo-alto-mountain-view-food-deliveries/"
+    }
+  ],
+  "updated": "2026-11-30",
+  "tags": [
+    "Startups",
+    "Paul Graham",
+    "Growth"
+  ],
+  "cover": {
+    "big": "5",
+    "label": "founder stories"
+  }
+}

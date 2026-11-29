@@ -16,10 +16,10 @@ export const site = {
   brand: 'Developer Pritam',
   name: 'Pritam Kumar',
   handle: 'developerpritam',
-  url: 'https://developerpritam.in',
+  url: 'https://developerpritam.com',
   title: 'Developer Pritam — Pritam Kumar, founding engineer',
   description:
-    'Pritam Kumar, a.k.a. Developer Pritam. Founding engineer at Lingopanda (3M+ downloads). Edge backends, voice and AI pipelines, native Mac apps, games, and the occasional ESP32 gadget. New Delhi, IST.',
+    'Pritam Kumar, a.k.a. Developer Pritam. Founding engineer at Lingopanda (3M+ downloads). Edge backends, voice and AI pipelines, native Mac apps, games, and the occasional ESP32 gadget.',
   positioning:
     'Founding engineer who ships the whole route: edge backends, voice and AI pipelines, native Mac apps, and the occasional ESP32 gadget.',
   email: 'hellopritamsingh@gmail.com',
@@ -71,6 +71,41 @@ export const site = {
     { name: 'Set Up an App Dev Environment on Google Cloud', issued: '2024-06', url: 'https://www.credly.com/badges/f1b55b65-60d7-4acc-8cc6-f79c9aa51346' },
     { name: 'Implement Load Balancing on Compute Engine', issued: '2024-06', url: 'https://www.credly.com/badges/88d2df72-5dd2-4e65-8ca3-b39f3e62298e' },
   ],
+  /** Consulting offer (user, 2026-11-30): part-time alongside Lingopanda; contact by email and WhatsApp. */
+  consulting: {
+    availability: 'Taking on 1–2 consulting projects alongside my role at Lingopanda.',
+    // WhatsApp number in international format, digits only (e.g. '9198XXXXXXXX'). Empty = the WhatsApp button is hidden.
+    whatsapp: '',
+    services: [
+      {
+        id: 'backend',
+        name: 'Backend & platform',
+        pitch: 'Your backend, built or fixed by someone who runs one in production.',
+        forWho: 'Teams whose API is slow, expensive or fragile, or who need a platform built right the first time.',
+        get: ['API and data design, built on Cloudflare or Google Cloud', 'Scaling, reliability and cloud-cost reviews with the fixes shipped', 'Architecture review with a written plan your team can follow'],
+        proof: 'I run the backend and platform for Lingopanda: 3M+ downloads. Google Cloud Professional Cloud Architect.',
+        link: { href: '/#lingopanda', label: 'See the Lingopanda work' },
+      },
+      {
+        id: 'mvp',
+        name: 'MVP in weeks',
+        pitch: 'From idea to a product real users can sign up for.',
+        forWho: 'Founders who need a first version in front of users, not a six-month build.',
+        get: ['One engineer for the whole route: backend, app or web front end, deploy', 'A working product on your own accounts and domain, with the code handed over', 'Scope cut to what proves the idea'],
+        proof: "I built Lingopanda's first app alone in 2021: 15k+ downloads before the company was incorporated. PortBar took two days.",
+        link: { href: '/#work', label: 'See products I shipped' },
+      },
+      {
+        id: 'video',
+        name: 'AI video automation',
+        pitch: 'A pipeline that turns a topic into a finished short video.',
+        forWho: 'Creators and marketing teams who want daily short-form video without a daily edit.',
+        get: ['Research, script, voice, visuals, captions and render, automated end to end', 'Your brand kit, voice and formats built in', 'A dashboard for the output, posting and analytics'],
+        proof: 'My open-source /reel pipeline runs a YouTube channel with 16.6K subscribers and 92 daily shorts.',
+        link: { href: '/work/reel', label: 'See /reel' },
+      },
+    ],
+  },
   timeline: [
     { from: '2022', to: 'now', title: 'Founding Engineer · Backend & Platform', org: 'Lingopanda (PingoLearn)', note: 'Own the app backend, the edge platform, voice and AI services, and internal tooling.' },
     { from: '2021', to: '2021', title: 'Built the first PingoLearn app, solo', org: 'PingoLearn', note: '15k+ downloads and 3k+ monthly users before the company was incorporated; helped raise the ₹2 Cr pre-seed round.' },

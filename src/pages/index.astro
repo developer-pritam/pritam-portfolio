@@ -1,108 +1,775 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import MetroMap from '../components/MetroMap.astro';
-import PartsIndex from '../components/PartsIndex.astro';
-import StationGrid from '../components/StationGrid.astro';
-import Logo from '../components/Logo.astro';
-import { site, lines, lineOrder } from '../data/site';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BrandLayout from '../layouts/BrandLayout.astro';
+import { site } from '../data/site';
+import { mediaFor } from '../lib/media';
+import { postUrl } from '../lib/posts';
+import Photo from '../components/Photo.astro';
 
+type Entry = CollectionEntry<'work'>;
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const featured = all.filter((e) => e.data.featured);
-const byLine = lineOrder.map((id) => ({ id, ...lines[id], entries: all.filter((e) => e.data.line === id) })).filter((l) => l.entries.length);
+const byId = new Map(all.map((e) => [e.id, e]));
+const pick = (ids: string[]) => ids.map((id) => byId.get(id)).filter((e): e is Entry => Boolean(e));
+
+const selected = pick(['lingopanda', 'proxylens', 'reel', 'portbar']);
+const projects = all.filter((e) => e.data.line !== 'lingopanda' && e.data.visibility !== 'company');
+const lingo = all.filter((e) => e.data.line === 'lingopanda' && e.id !== 'lingopanda');
+
+const typeOf = (e: Entry) => {
+  if (e.data.visibility === 'company') return 'Lingopanda';
+  const base = { products: 'Product', apps: 'Mac app', tools: 'Developer tool', games: 'Game', lab: 'Experiment', ai: 'AI', lingopanda: 'Lingopanda' }[e.data.line];
+  return base;
+};
+// Entries that have been written up as blog posts link to the post; the rest to their project page.
+const linkFor = (e: Entry) => (e.data.published ? postUrl(e.id) : `/work/${e.id}`);
+const statusText: Record<string, string> = { live: 'Live', shipped: 'Released', beta: 'Beta', wip: 'In progress', archived: 'Archived' };
+const tagline: Record<string, string> = {
+  lingopanda: 'Company · since 2021',
+  proxylens: 'My product · 2025',
+  reel: 'Open source · 2026',
+  portbar: 'Mac app · open source',
+};
 ---
 
-<Base title={site.title} description={site.description}>
-  <section class="hero">
-    <p class="meta">{site.role.title} · {site.role.company} · {site.location}</p>
-    <h1>
-      <span class="roundel"><Logo size={56} wordmark={false} /></span>
-      <span>Developer <b>Pritam</b></span>
-    </h1>
-    <p class="lede">{site.positioning}</p>
-    <p class="ask">
-      Pritam Kumar. Founding engineer at <a href="/lingopanda">Lingopanda</a>, where the app has passed <mark>3M+ downloads</mark>;
-      shipping my own products on the side. <a href="/contact">Open to backend, platform and AI-infra conversations.</a>
-    </p>
-    <dl class="board">
-      {
-        site.stats.map((s) => (
-          <div>
-            <dt>{s.label}</dt>
-            <dd>
-              <strong>{s.value}</strong>
-              <span class="note">{s.note}</span>
-            </dd>
-          </div>
-        ))
-      }
+<BrandLayout title={site.title} description={site.description}>
+  <!-- Hero -->
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="hero-photo"><Photo size={96} /></p>
+      <h1>Pritam Kumar</h1>
+      <p class="lede">
+        I build backends, first versions of products, and AI video pipelines for startups. For the past five
+        years I've been a founding engineer, and I ship products of my own.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="/work-with-me">Work with me</a>
+        <a class="btn ghost" href="#work">See my work</a>
+      </div>
+      <p class="open">{site.consulting.availability} <a href="/resume">Resume</a></p>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="wrap">
+    <dl class="numbers">
+      <div><dt>Lingopanda downloads</dt><dd>3M+</dd></div>
+      <div><dt>App Store rating</dt><dd>4.8★</dd></div>
+      <div><dt>YouTube subscribers</dt><dd>16.6K</dd></div>
+      <div><dt>Google Cloud certified</dt><dd>Architect</dd></div>
     </dl>
   </section>
 
-  <MetroMap entries={all} />
-
-  <section class="section" id="featured">
-    <h2><span class="swatch" style="--line: var(--accent)"></span>Featured stations <span class="meta">{featured.length}</span></h2>
-    <StationGrid entries={featured} />
+  <!-- Selected work -->
+  <section class="wrap" id="work">
+    <header class="sec-head">
+      <h2>Selected work</h2>
+      <p>Four things I've built that people use every day.</p>
+    </header>
+    <div class="selected">
+      {
+        selected.map((e, i) => {
+          const m = mediaFor(e);
+          return (
+            <article class="project">
+              <a class="media" href={linkFor(e)} data-video={m.video} aria-label={`${e.data.title}: read more`}>
+                {m.poster && <img src={m.poster} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" width="1600" height="1000" />}
+                {m.video && (
+                  <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+                    <source src={m.video} type="video/mp4" />
+                  </video>
+                )}
+                {m.video && <span class="play">▶ Hover to play</span>}
+              </a>
+              <p class="label">{tagline[e.id] ?? typeOf(e)}</p>
+              <h3>
+                <a href={linkFor(e)}>{e.data.title}</a>
+              </h3>
+              <p class="summary">{e.data.summary}</p>
+              <ul class="facts">
+                {e.data.spec.slice(0, 3).map((s) => (
+                  <li>
+                    <span>{s.label}</span>
+                    <span>{s.value}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="links">
+                <a href={linkFor(e)}>Read more →</a>
+                {e.data.live && <a href={e.data.live}>Visit ↗</a>}
+                {e.data.repo && <a href={e.data.repo}>GitHub ↗</a>}
+              </p>
+            </article>
+          );
+        })
+      }
+    </div>
   </section>
 
-  {
-    byLine.map((l) => (
-      <section class="section" id={l.id}>
-        <h2>
-          <span class="swatch" style={`--line:${l.color}`} />
-          {l.name} <span class="meta">{l.blurb} · {l.entries.length}</span>
-        </h2>
-        {l.id === 'lingopanda' && (
-          <p>
-            Systems I built for the company, described at the level of approach and outcome.{' '}
-            <a href="/lingopanda">Read the full Lingopanda line →</a>
-          </p>
-        )}
-        <StationGrid entries={l.entries} />
-      </section>
-    ))
+  <!-- Lingopanda -->
+  <section class="wrap" id="lingopanda">
+    <header class="sec-head">
+      <h2>At Lingopanda</h2>
+      <p>An AI app for practising spoken English and Spanish.</p>
+    </header>
+    <div class="lingo">
+      <div class="lingo-story">
+        <p class="big">
+          I joined before Lingopanda was a company and built the first version of the app by myself. It helped raise the
+          first funding round.
+        </p>
+        <p>
+          Since 2022 I've led the backend and built most of the tools the team works with: one login for every internal
+          tool, one gateway for every AI provider, an assistant that answers questions about our data, and the real-time
+          voice features learners use to practise speaking.
+        </p>
+        <ul class="facts">
+          <li><span>Downloads</span><span>3M+ (2M+ Google Play, 1M+ App Store)</span></li>
+          <li><span>Rating</span><span>4.8★ App Store, 4.5★ Google Play</span></li>
+          <li><span>Recognition</span><span>Google Play Accelerator India 2026</span></li>
+        </ul>
+        <p class="links">
+          <a href="/lingopanda">More about this work →</a>
+          <a href="https://lingopanda.app">lingopanda.app ↗</a>
+        </p>
+      </div>
+      <ul class="systems">
+        {
+          lingo.map((e) => (
+            <li>
+              <a href={linkFor(e)}>{e.data.title}</a>
+              <span>{e.data.summary}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Lab at home -->
+  <section class="wrap" id="lab">
+    <header class="sec-head">
+      <h2>The lab at home</h2>
+      <p>A Mac mini that never sleeps, microcontrollers on the desk, and tools I'd rather build than buy.</p>
+    </header>
+    <div class="lab">
+      <div class="terminal" role="figure" aria-label="What runs on my Mac mini server">
+        <div class="term-bar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>pritam@mac-mini — zsh</span>
+        </div>
+        <pre><code><span class="prompt">pritam@mac-mini ~ %</span> cat what-runs-here.txt
+<span class="dim">power</span>     never sleeps · restarts itself after a power cut
+
+<span class="ok">●</span> space-crew-live   a 24/7 YouTube livestream game, in 16:9 and 9:16
+<span class="ok">●</span> ios build server  builds, signs and ships iOS apps to TestFlight
+<span class="ok">●</span> whatsapp server   an always-on WhatsApp bot
+<span class="prompt">pritam@mac-mini ~ %</span> <span class="cursor" aria-hidden="true"></span></code></pre>
+      </div>
+
+      <div class="gadgets">
+        <article class="gadget">
+          <h3><a href="/work/esp32-ipod">ESP32 iPod</a></h3>
+          <p>My laptop decodes a song and streams it over Wi-Fi to an ESP32, which plays it on Bluetooth headphones. I wrote the little packet protocol between them.</p>
+          <p class="links"><a href="https://github.com/developer-pritam/esp32-ipod">GitHub ↗</a></p>
+        </article>
+        <article class="gadget">
+          <h3><a href="/work/meet-3d">3D avatar webcam</a></h3>
+          <p>My webcam drives a 3D character that joins Google Meet as my camera. It follows my head, nods and arm movements.</p>
+        </article>
+        <article class="gadget">
+          <h3><a href="/work/portbar">PortBar</a></h3>
+          <p>AI coding agents keep leaving dev servers running, so I built a menu-bar app that shows every open port and which tool started it.</p>
+          <p class="links"><a href="https://github.com/developer-pritam/mac-open-port">GitHub ↗</a></p>
+        </article>
+        <article class="gadget">
+          <h3><a href="/work/tank-game">Netcode lab</a></h3>
+          <p>A multiplayer tank game built only to learn how real games stay in sync: client prediction, lag compensation, a server that adapts its tick rate.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- All projects -->
+  <section class="wrap" id="projects">
+    <header class="sec-head">
+      <h2>All projects</h2>
+      <p>Products, Mac apps, developer tools, games and experiments. Hover one to see it.</p>
+    </header>
+    <div class="index">
+      <table class="list">
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col" class="hide-sm">Type</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            projects.map((e) => {
+              const m = mediaFor(e);
+              return (
+                <tr data-poster={m.poster ?? ''} data-video={m.video ?? ''} data-title={e.data.title}>
+                  <td class="name">
+                    {m.poster ? <img class="thumb" src={m.poster} alt="" loading="lazy" decoding="async" width="96" height="60" /> : <span class="thumb blank" />}
+                    <span>
+                      <a href={linkFor(e)}>{e.data.title}</a>
+                      <span class="sub">{e.data.summary}</span>
+                    </span>
+                  </td>
+                  <td class="hide-sm type">{typeOf(e)}</td>
+                  <td>
+                    <span class="status" data-status={e.data.status}>
+                      {statusText[e.data.status]}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+      <aside class="preview" aria-hidden="true">
+        <div class="frame">
+          <img id="pv-img" src={mediaFor(projects[0]).poster} alt="" width="1600" height="1000" />
+          <video id="pv-video" muted loop playsinline preload="none" hidden></video>
+          <div id="pv-empty" class="pv-empty" hidden>No preview yet</div>
+        </div>
+        <p id="pv-title" class="label">{projects[0].data.title}</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="wrap">
+    <header class="sec-head">
+      <h2>Certifications</h2>
+      <p>Verified on <a href={site.links.credly}>Credly</a>.</p>
+    </header>
+    <ul class="facts certs">
+      {
+        site.certifications.map((c) => (
+          <li>
+            <span>{c.issued.slice(0, 4)}</span>
+            <span>
+              <a href={c.url}>{c.name}</a>
+            </span>
+          </li>
+        ))
+      }
+      <li><span>2024 – 2026</span><span>{site.skillBadges.length} Google Cloud skill badges, including Cloud Run, Kubernetes and Terraform</span></li>
+      <li><span>2023</span><span>Winner, Solana track at TecHacks 3.0</span></li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section class="wrap contact" id="contact">
+    <h2>Let's work together<span class="accent">.</span></h2>
+    <p>I'm open to backend, platform and AI engineering roles, and happy to talk about anything I've built.</p>
+    <p class="based">Based in New Delhi, India.</p>
+    <div class="cta">
+      <a class="btn primary" href={`mailto:${site.email}`}>Email me</a>
+      <a class="btn ghost" href={site.links.linkedin}>LinkedIn</a>
+      <a class="btn ghost" href={site.links.github}>GitHub</a>
+    </div>
+  </section>
+</BrandLayout>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover)').matches && !reduce;
+
+  if (canHover) {
+    document.querySelectorAll<HTMLElement>('.project .media[data-video]').forEach((el) => {
+      const v = el.querySelector('video');
+      if (!v) return;
+      el.addEventListener('mouseenter', () => v.play().catch(() => {}));
+      el.addEventListener('mouseleave', () => v.pause());
+    });
   }
 
-  <section class="section" id="timetable">
-    <h2><span class="swatch" style="--line: var(--muted)"></span>All stations <span class="meta">{all.length}</span></h2>
-    <PartsIndex entries={all} />
-  </section>
-</Base>
+  const img = document.getElementById('pv-img') as HTMLImageElement | null;
+  const vid = document.getElementById('pv-video') as HTMLVideoElement | null;
+  const empty = document.getElementById('pv-empty');
+  const title = document.getElementById('pv-title');
+  document.querySelectorAll<HTMLElement>('.list tbody tr').forEach((row) => {
+    row.addEventListener('mouseenter', () => {
+      const { poster = '', video = '' } = row.dataset;
+      if (title) title.textContent = row.dataset.title ?? '';
+      if (img) {
+        img.hidden = !poster;
+        if (poster) img.src = poster;
+      }
+      if (empty) empty.hidden = Boolean(poster);
+      if (vid) {
+        vid.pause();
+        vid.hidden = true;
+        if (video && canHover) {
+          vid.src = video;
+          vid.hidden = false;
+          vid.play().catch(() => {});
+        }
+      }
+    });
+  });
+</script>
 
 <style>
+  .hero-photo {
+    margin: 0 0 1.5rem;
+  }
+  .accent {
+    color: var(--accent);
+  }
+
+  /* Hero */
   .hero {
-    padding-block: clamp(2rem, 6vw, 4.5rem) 1rem;
+    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3rem);
   }
-  .hero h1 {
-    font-size: var(--fs-4);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35em;
-    margin: 0.5rem 0 1rem;
-  }
-  .hero h1 b {
+  h1 {
+    font-size: clamp(3rem, 1.6rem + 6vw, 6.8rem);
+    line-height: 0.95;
     font-weight: 800;
-  }
-  .roundel {
-    display: inline-flex;
-  }
-  @media (max-width: 520px) {
-    .roundel :global(svg) {
-      width: 40px;
-      height: 40px;
-    }
+    letter-spacing: -0.05em;
+    margin: 0 0 1.5rem;
   }
   .lede {
     font-size: var(--fs-2);
-    max-width: 34ch;
-    line-height: 1.3;
-    margin: 0.5rem 0 1rem;
-  }
-  .ask {
+    line-height: 1.45;
     color: var(--muted);
+    max-width: 46ch;
+    margin: 0 0 2rem;
+  }
+  .lede strong {
+    color: var(--ink);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .open {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+
+  /* Numbers */
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    margin: 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .numbers div {
+    padding: 1.4rem 1rem 1.4rem 0;
+  }
+  @media (max-width: 560px) {
+    .numbers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .numbers div {
+      padding: 1rem 0.75rem 1rem 0;
+    }
+  }
+  .numbers dt {
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+  .numbers dd {
+    margin: 0.3rem 0 0;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  /* Selected work */
+  .selected {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  }
+  @media (max-width: 860px) {
+    .selected {
+      grid-template-columns: 1fr;
+    }
+  }
+  .media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r3);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    margin-bottom: 1rem;
+  }
+  .media img,
+  .media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .media video {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .media:hover video {
+    opacity: 1;
+  }
+  .play {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    background: color-mix(in oklab, #000 60%, transparent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+  }
+  .media:hover .play {
+    opacity: 0;
+  }
+  .project .label {
+    margin: 0 0 0.35rem;
+  }
+  .project h3 {
+    font-size: var(--fs-3);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin: 0 0 0.6rem;
+  }
+  .project h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .project h3 a:hover {
+    color: var(--accent);
+  }
+  .summary {
+    color: var(--muted);
+    margin: 0 0 1rem;
+    max-width: 52ch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 1rem 0 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .links a {
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+
+  /* Lingopanda */
+  .lingo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  @media (max-width: 860px) {
+    .lingo {
+      grid-template-columns: 1fr;
+    }
+  }
+  .big {
+    font-size: var(--fs-2);
+    line-height: 1.4;
+    margin: 0 0 1rem;
+  }
+  .lingo-story > p:not(.big):not(.links) {
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+  }
+  .systems {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 250px;
+    column-gap: 1.75rem;
+  }
+  .systems li {
+    break-inside: avoid;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .systems a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .systems a:hover {
+    color: var(--accent);
+  }
+  .systems span {
+    color: var(--muted);
+    font-size: var(--fs-0);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Lab at home */
+  .lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .lab {
+      grid-template-columns: 1fr;
+    }
+  }
+  .terminal {
+    background: #0b0b0a;
+    color: #e9e6e0;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r3);
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    background: #1a1917;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #9a958d;
+  }
+  .lights {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+  .lights i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: #3a3834;
+  }
+  .lights i:first-child {
+    background: var(--accent);
+  }
+  .terminal pre {
+    margin: 0;
+    padding: 1.1rem 1.2rem 1.3rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+    line-height: 1.75;
+  }
+  .prompt {
+    color: var(--accent);
+  }
+  .dim {
+    color: #8a857d;
+  }
+  .ok {
+    color: #3fcf81;
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    vertical-align: -0.15em;
+    background: #e9e6e0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor {
+      animation: blink 1.1s steps(1) infinite;
+    }
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+  }
+  .gadgets {
+    display: grid;
+    gap: 1rem;
+  }
+  .gadget {
+    border-top: 1px solid var(--hairline);
+    padding-top: 1rem;
+  }
+  .gadget h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.35rem;
+  }
+  .gadget h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .gadget h3 a:hover {
+    color: var(--accent);
+  }
+  .gadget p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .gadget .links {
+    margin-top: 0.5rem;
+  }
+
+  /* All projects */
+  .index {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+  .list {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .list th {
+    text-align: left;
+    font-weight: 500;
+    font-size: var(--fs-0);
+    color: var(--muted);
+    padding: 0 0.75rem 0.6rem 0;
+  }
+  .list td {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    border-top: 1px solid var(--hairline);
+    vertical-align: middle;
+  }
+  .list tbody tr:hover {
+    background: var(--bg-2);
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .name a {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .name a:hover {
+    color: var(--accent);
+  }
+  .sub {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--fs-0);
+  }
+  .thumb {
+    width: 64px;
+    height: 40px;
+    flex: none;
+    object-fit: cover;
+    border-radius: var(--r1);
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+  .type {
+    color: var(--muted);
+    font-size: var(--fs-0);
+    white-space: nowrap;
+  }
+  .preview {
+    position: sticky;
+    top: 84px;
+  }
+  .frame {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--r3);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+  .frame img,
+  .frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pv-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .pv-empty[hidden],
+  .frame img[hidden],
+  .frame video[hidden] {
+    display: none;
+  }
+  .preview .label {
+    margin: 0.5rem 0 0;
+  }
+  @media (max-width: 980px) {
+    .index {
+      grid-template-columns: 1fr;
+    }
+    .preview {
+      display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .hide-sm,
+    .sub {
+      display: none;
+    }
+  }
+
+  /* Certifications */
+  .certs {
+    font-size: var(--fs-1);
+  }
+  .certs li {
+    grid-template-columns: 8rem 1fr;
+  }
+
+  /* Contact */
+  .contact {
+    margin-top: clamp(4rem, 9vw, 6.5rem);
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+    border-top: 1px solid var(--hairline);
+  }
+  .contact h2 {
+    font-size: var(--fs-4);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
+  }
+  .contact p {
+    color: var(--muted);
+    font-size: var(--fs-2);
+    max-width: 44ch;
+    margin: 0 0 1.75rem;
+  }
+  .contact p:has(+ .based) {
+    margin-bottom: 0.5rem;
+  }
+  .contact .based {
+    font-size: var(--fs-0);
   }
 </style>

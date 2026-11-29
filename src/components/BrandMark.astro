@@ -1,0 +1,44 @@
+---
+/**
+ * Developer Pritam brand mark: a "P" (stem + ring bowl) followed by a square
+ * full stop in the accent colour. Reads as "P." — the period is the brand device.
+ */
+interface Props {
+  size?: number;
+  ink?: string;
+  accent?: string;
+  wordmark?: boolean;
+}
+const { size = 40, ink = 'currentColor', accent = 'var(--accent)', wordmark = false } = Astro.props;
+---
+
+<span class="bm" style={`--bm-size:${size}px`}>
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="12" y="10" width="11" height="44" rx="2" fill={ink} />
+    <path d="M17.5 15.5 H34 a12.5 12.5 0 0 1 0 25 H17.5" fill="none" stroke={ink} stroke-width="11" stroke-linejoin="round" />
+    <rect x="43" y="43" width="11" height="11" rx="1.5" fill={accent} />
+  </svg>
+  {
+    wordmark && (
+      <span class="wm">
+        Developer Pritam<span class="dot" style={`color:${accent}`}>.</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .bm {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(var(--bm-size) * 0.28);
+  }
+  .wm {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    font-size: calc(var(--bm-size) * 0.62);
+    line-height: 1;
+    white-space: nowrap;
+  }
+</style>
