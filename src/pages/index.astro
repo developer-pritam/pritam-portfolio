@@ -221,7 +221,7 @@ const tagline: Record<string, string> = {
             projects.map((e) => {
               const m = mediaFor(e);
               return (
-                <tr data-poster={m.poster ?? ''} data-video={m.video ?? ''} data-title={e.data.title}>
+                <tr data-poster={m.poster ?? ''} data-video={m.video ?? ''} data-vertical={m.vertical ? '1' : undefined} data-title={e.data.title}>
                   <td class="name">
                     {m.poster ? <img class="thumb" src={m.poster} alt="" loading="lazy" decoding="async" width="96" height="60" /> : <span class="thumb blank" />}
                     <span>
@@ -308,6 +308,8 @@ const tagline: Record<string, string> = {
     row.addEventListener('mouseenter', () => {
       const { poster = '', video = '' } = row.dataset;
       if (title) title.textContent = row.dataset.title ?? '';
+      // 9:16 media is shown whole, not cropped to the wide frame.
+      img?.parentElement?.classList.toggle('vertical', row.dataset.vertical === '1');
       if (img) {
         img.hidden = !poster;
         if (poster) img.src = poster;
@@ -827,6 +829,10 @@ const tagline: Record<string, string> = {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .frame.vertical img,
+  .frame.vertical video {
+    object-fit: contain;
   }
   .pv-empty {
     position: absolute;

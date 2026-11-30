@@ -26,7 +26,7 @@ const href = `/work/${e.id}`;
     }
     {
       m.video && (
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" class:list={{ vertical: m.vertical }}>
           <source src={m.video} type="video/mp4" />
         </video>
       )
@@ -99,7 +99,9 @@ const href = `/work/${e.id}`;
     height: 100%;
     object-fit: cover;
   }
-  .media img.vertical {
+  /* 9:16 videos and their posters are shown whole (letterboxed), never cropped to the wide frame. */
+  .media img.vertical,
+  .media video.vertical {
     object-fit: contain;
   }
   .media video {
