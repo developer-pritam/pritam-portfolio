@@ -48,7 +48,7 @@ h1{font-weight:800;font-size:${size}px;line-height:1.02;letter-spacing:-.035em;t
 .by img.dp{width:64px;height:64px;border-radius:50%;margin-left:auto}
 </style><div class="wrap"><div class="panel"><div class="big">${esc(cover.big)}</div><div class="word">${esc(cover.label)}</div></div>
 <div class="main"><div><div class="kick">Cheat sheet</div><h1>${esc(d.title)}</h1></div>
-<div class="by"><img class="me" src="${uri('public/pritam.jpg')}"><div><b>Pritam Kumar</b><span>developerpritam.com</span></div><img class="dp" src="${uri('public/logo-dp-512.png')}"></div></div></div>`;
+<div class="by"><img class="me" src="${uri('public/pritam.jpg')}"><div><b>Pritam Kumar</b><span>developerpritam.in</span></div><img class="dp" src="${uri('public/logo-dp-512.png')}"></div></div></div>`;
   const page = join(tmpdir(), `og-${slug}.html`);
   writeFileSync(page, html);
   execFileSync(chrome, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=1', `--screenshot=${png}`, '--window-size=1200,630', '--virtual-time-budget=2000', 'file://' + page], { stdio: 'ignore', timeout: 60000 });

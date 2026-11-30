@@ -1,5 +1,5 @@
 {
-  "base": "https://media.developerpritam.com",
+  "base": "https://media.developerpritam.in",
   "files": {
     "brag/browser-picker/brag.jpg": "4c344ac5816e",
     "brag/browser-picker/brag.mp4": "ccdd94602679",
@@ -23,9 +23,9 @@
     "brag/showreel/brag.mp4": "e766a7fad951",
     "brag/sql-actually/brag.jpg": "3a493d81ba5a",
     "brag/sql-actually/brag.mp4": "350bf894c944",
-    "og/do-things-that-dont-scale.png": "536b751b13e9",
-    "og/startup-mistakes.png": "9c87ea16ecc3",
-    "og/yc-essential-advice.png": "6457694b1999",
-    "og/yc-idea-questions.png": "96858585f148"
+    "og/do-things-that-dont-scale.png": "db02f2fb3f5c",
+    "og/startup-mistakes.png": "1fa41af5e005",
+    "og/yc-essential-advice.png": "877e4b7eb058",
+    "og/yc-idea-questions.png": "f63889293e53"
   }
 }

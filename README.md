@@ -68,8 +68,8 @@ A note is one JSON file in `src/content/notes/<slug>.json` (schema: `notes` in `
 4. `"unlisted": true` until the reel is posted (the link works; the note stays out of `/blog`, RSS, the sitemap and
    search). Add `video.youtube` / `video.instagram` and remove `unlisted` once it is posted.
 5. `npm run media` (uploads the thumbnail to the media bucket and updates `src/data/media.json`; commit that file),
-   then `npm run deploy`, then check `https://developerpritam.com/blog/<slug>` loads and its `og:image` URL returns 200.
+   then `npm run deploy`, then check `https://developerpritam.in/blog/<slug>` loads and its `og:image` URL returns 200.
 
 The thumbnail design lives in `scripts/og-notes.mjs` (sky panel with the number, title on the dot grid, photo + name +
 DP logo). Thumbnails, project videos and posters are not in git: they live on Cloudflare R2
-(`media.developerpritam.com`, bucket `pritam-portfolio-media`) and `src/data/media.json` lists them.
+(`media.developerpritam.in`, bucket `pritam-portfolio-media`) and `src/data/media.json` lists them.

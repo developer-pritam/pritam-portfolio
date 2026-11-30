@@ -1,7 +1,8 @@
 {
+  // www → the main address, path kept. www.developerpritam.in has a proxied DNS record already, so it is a route.
   "name": "dp-redirects",
   "main": "worker.js",
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
-  "routes": [{ "pattern": "www.developerpritam.com", "custom_domain": true }]
+  "routes": [{ "pattern": "www.developerpritam.in/*", "zone_name": "developerpritam.in" }]
 }

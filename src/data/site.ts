@@ -16,7 +16,7 @@ export const site = {
   brand: 'Developer Pritam',
   name: 'Pritam Kumar',
   handle: 'developerpritam',
-  url: 'https://developerpritam.com',
+  url: 'https://developerpritam.in',
   title: 'Developer Pritam — Pritam Kumar, founding engineer',
   description:
     'Pritam Kumar, a.k.a. Developer Pritam. Founding engineer at Lingopanda (3M+ downloads). Edge backends, voice and AI pipelines, native Mac apps, games, and the occasional ESP32 gadget.',

@@ -8,5 +8,9 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [{ "pattern": "developerpritam.com", "custom_domain": true }]
+  // developerpritam.in already has a proxied DNS record (the old site's origin), so this is a route on the zone,
+  // not a custom domain: the Worker answers every path and the old origin is never reached.
+  // developerpritam.com was bought on 2026-11-29 but put on registrar hold (clientHold); when it is back, decide
+  // which domain is primary and redirect the other (redirects/).
+  "routes": [{ "pattern": "developerpritam.in/*", "zone_name": "developerpritam.in" }]
 }

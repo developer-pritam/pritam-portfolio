@@ -11,7 +11,7 @@ const unlisted = readdirSync('./src/content/notes')
   .map((f) => `/blog/${f.replace(/\.json$/, '')}`);
 
 export default defineConfig({
-  site: 'https://developerpritam.com',
+  site: 'https://developerpritam.in',
   // Clean URLs without trailing slashes: /work/proxylens → dist/work/proxylens.html
   trailingSlash: 'never',
   build: { format: 'file' },

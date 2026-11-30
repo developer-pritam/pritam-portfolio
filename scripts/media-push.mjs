@@ -1,4 +1,4 @@
-// Uploads the site's heavy media to Cloudflare R2 (bucket pritam-portfolio-media → https://media.developerpritam.com)
+// Uploads the site's heavy media to Cloudflare R2 (bucket pritam-portfolio-media → https://media.developerpritam.in)
 // and writes src/data/media.json, the list the site builds its URLs from. Videos, posters and blog thumbnails are
 // NOT in git: this folder layout is the source, R2 is where the site reads them.
 //
@@ -13,7 +13,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join } from 'node:path';
 
 const BUCKET = 'pritam-portfolio-media';
-const BASE = 'https://media.developerpritam.com';
+const BASE = 'https://media.developerpritam.in';
 const root = process.cwd();
 const manifestPath = join(root, 'src/data/media.json');
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : { base: BASE, files: {} };
