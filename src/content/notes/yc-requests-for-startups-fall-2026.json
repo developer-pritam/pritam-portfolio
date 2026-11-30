@@ -1,0 +1,153 @@
+{
+  "slug": "yc-requests-for-startups-fall-2026",
+  "title": "YC's 13 Requests for Startups (Fall 2026), explained",
+  "description": "All 13 startup ideas Y Combinator asked founders to build in its Fall 2026 Requests for Startups, who wrote each one, and the key detail behind it.",
+  "intro": "Y Combinator's Fall 2026 Requests for Startups lists 13 ideas its partners want founders to build. YC's own framing: AI is moving into the physical world, and this batch includes, for the first time, a request from the sitting U.S. Secretary of the Army. You don't need to work on one of these to apply; YC says they are just a fraction of what it funds.",
+  "items": [
+    {
+      "title": "1. The Primer: an AI tutor for every child",
+      "points": [
+        "By Andrew Miklas. Named after the interactive book in Neal Stephenson's The Diamond Age.",
+        "The ask: a product that adaptively teaches young children to read, write and do arithmetic, at the quality of a devoted private tutor and at consumer scale.",
+        "Not a replacement for teachers: YC calls it a supplement that makes them more effective, likely starting as something a parent buys."
+      ],
+      "quote": {
+        "text": "Aristotle taught Alexander. But that privilege has been reserved for the few. AI can bring it to every child.",
+        "by": "Andrew Miklas, YC"
+      }
+    },
+    {
+      "title": "2. The Future of American Defense",
+      "points": [
+        "Written by Daniel P. Driscoll, US Secretary of the Army: the first RFS from a sitting Secretary of the Army.",
+        "The Army is actively funding low-cost interceptors, or any component that helps lower the cost per kill.",
+        "Also wanted: next-gen sensors, software, payloads and hardware that plug into the Army's open system architecture, drones, resilient logistics and advanced manufacturing that survive extreme climates."
+      ]
+    },
+    {
+      "title": "3. A Cloud for Small Software",
+      "points": [
+        "By Pete Koomen. \"Small software\" = purpose-built tools with one or a handful of users, now easy to build with agents.",
+        "Clouds like AWS and Azure were designed for big software at the cost of complexity; a cloud for small software could delete most of it.",
+        "Hard parts: per-company environments, auth and permissions, and letting nontechnical users share code securely. Goal: as easy to share as a Google Doc."
+      ]
+    },
+    {
+      "title": "4. Multiplayer AI",
+      "points": [
+        "By Aaron Epstein. Work tools won by going multiplayer: Google Docs replaced Word, Figma beat Photoshop.",
+        "AI is still single-player: a chat box only you can see, shared at best as a read-only transcript.",
+        "The ask: anyone on a team can drop into the same live agent session to watch it, redirect it and hand it off."
+      ]
+    },
+    {
+      "title": "5. Compute at Sea",
+      "points": [
+        "By Francois Chaubard. New data centers can take years to get approval and enough megawatts, and can be killed by local opposition.",
+        "The ocean is 70% of Earth's surface, has abundant sunlight, and is an enormous natural heat sink.",
+        "The picture: compute flotillas, many standardized modular vessels working together as one global cloud."
+      ]
+    },
+    {
+      "title": "6. AI-Powered Consumer Products for 1 Billion People",
+      "points": [
+        "By Raphael Schaad. Every platform shift minted consumer giants; three years into AI, the only new icon on most home screens is ChatGPT.",
+        "Today the magic can cost $1,000 a month in tokens per user, but that cost is falling about 10x a year.",
+        "Areas: getting things done, getting around, learning, health, money, play and friends."
+      ]
+    },
+    {
+      "title": "7. AI for the Aging Population",
+      "points": [
+        "By Max Kolysh. By 2030 one in five Americans will be over 65; 53 million family members already give care unpaid.",
+        "Wanted: voice interfaces that hold real conversations, monitoring for safety and independence, home robotics, and software that helps families coordinate care."
+      ]
+    },
+    {
+      "title": "8. New Operating Systems for the Physical World",
+      "points": [
+        "By Charlie Warren. 80% of the global workforce doesn't sit at a desk, and its software hasn't really changed in 20 years.",
+        "There are now three kinds of workers: AI agents that quote and schedule, robots in the field, and humans recording their work with wearables.",
+        "The new OS routes jobs between all three, and records how the work actually happens: data the labs and incumbents won't have."
+      ]
+    },
+    {
+      "title": "9. The Best Time to Build in Crypto",
+      "points": [
+        "By Nemil Dalal. Prices are down and builders are leaving; YC says it is more optimistic than ever.",
+        "Reasons: regulatory clarity, stablecoins adopted by major institutions, tokenized stocks, and agents likely using crypto networks as financial rails.",
+        "Interests: capital raising, stablecoins, agentic commerce, trading, institutional products, scalable and private blockchains."
+      ]
+    },
+    {
+      "title": "10. Data for the Real World",
+      "points": [
+        "By Austin Tindle and Diana Hu. AI has superhuman models for code, language and images, but sparse data about the physical world.",
+        "Sensors are cheap enough now for dense physical-world data collection (examples: Gecko Robotics, Sorcerer's autonomous weather balloons).",
+        "Model a system and you can control it: energy, agriculture, logistics and construction."
+      ]
+    },
+    {
+      "title": "11. Proving You're Human",
+      "points": [
+        "By Max Kolysh. A finance worker on a video call with his CFO and colleagues wired out $25 million; every other person on the call was a deepfake.",
+        "Every trust signal was built for a world where faking a human was expensive.",
+        "The ask: a verification layer that banks, apps and video calls check before trusting anyone, ideally without giving up privacy."
+      ]
+    },
+    {
+      "title": "12. AI-Native Compliance Infrastructure",
+      "points": [
+        "By Daivik Goel. Financial compliance is still spreadsheets, siloed tools and expensive headcount.",
+        "Most of the work (monitoring regulatory changes, flagging anomalies, reports, audit trails) is work AI can do faster and cheaper.",
+        "Pain is worst for state-by-state licensing, renewals and audits."
+      ]
+    },
+    {
+      "title": "13. Self-Maintaining APIs",
+      "points": [
+        "By Harsha Gaddipati. Breaking changes ship with little warning and changelogs go unread.",
+        "When Stripe ships a breaking change or new feature, an agent should scan customer codebases and open a PR with the fix.",
+        "Could be per-provider update agents, or a neutral service across vendors: like Dependabot, but for APIs."
+      ]
+    }
+  ],
+  "closing": "Which one would you build? YC's page has each partner's full request and a short video for every idea.",
+  "sources": [
+    {
+      "label": "Y Combinator, Requests for Startups (Fall 2026 tab)",
+      "url": "https://www.ycombinator.com/rfs"
+    },
+    {
+      "label": "YC video: The Primer",
+      "url": "https://www.youtube.com/watch?v=e7TyxRj-GDU"
+    },
+    {
+      "label": "YC video: The Future of American Defense",
+      "url": "https://www.youtube.com/watch?v=iOeW40N-1VI"
+    },
+    {
+      "label": "YC video: Multiplayer AI",
+      "url": "https://www.youtube.com/watch?v=CzQbI8_bBEs"
+    },
+    {
+      "label": "YC video: Proving You're Human",
+      "url": "https://www.youtube.com/watch?v=nB7QBdjrOwE"
+    },
+    {
+      "label": "YC video: Compute at Sea",
+      "url": "https://www.youtube.com/watch?v=xZW8fR9ediE"
+    }
+  ],
+  "tags": [
+    "startups",
+    "ycombinator",
+    "startup ideas"
+  ],
+  "cover": {
+    "big": "13",
+    "label": "YC startup ideas"
+  },
+  "updated": "2026-12-01",
+  "unlisted": true
+}
