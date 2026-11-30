@@ -14,14 +14,16 @@ interface Props {
   noindex?: boolean;
 }
 const props = Astro.props;
+const here = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+const current = (href: string) => (here === href || here.startsWith(href + '/') ? 'page' : undefined);
 
 const nav = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#lingopanda', label: 'Lingopanda' },
-  { href: '/#lab', label: 'Lab' },
+  { href: '/work', label: 'Work' },
+  { href: '/lingopanda', label: 'Lingopanda' },
+  { href: '/lab', label: 'Lab' },
   { href: '/blog', label: 'Blog' },
   { href: '/work-with-me', label: 'Services' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/contact', label: 'Contact' },
 ];
 ---
 
@@ -48,14 +50,14 @@ const nav = [
           <span class="wordmark">Developer <b>Pritam</b></span>
         </a>
         <nav aria-label="Primary">
-          <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+          <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
         </nav>
         <a class="btn primary hire" href="/work-with-me">Work with me</a>
         <button type="button" class="theme" id="theme" aria-label="Switch between light and dark">◐</button>
         <details class="menu">
           <summary aria-label="Menu">Menu</summary>
           <div class="menu-panel">
-            <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+            <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
             <a class="btn primary" href="/work-with-me">Work with me</a>
           </div>
         </details>
@@ -145,6 +147,11 @@ const nav = [
   }
   nav a:hover {
     color: var(--ink);
+  }
+  nav a[aria-current='page'],
+  .menu-panel a[aria-current='page'] {
+    color: var(--accent);
+    font-weight: 700;
   }
   .hire {
     padding: 0.5rem 0.95rem;

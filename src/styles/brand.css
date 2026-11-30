@@ -297,3 +297,9 @@ button {
     gap: 0.1rem;
   }
 }
+
+/* The page you are on, in the header menu. */
+.top nav a[aria-current='page'],
+.menu-panel a[aria-current='page'] {
+  color: var(--accent);
+}
