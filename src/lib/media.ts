@@ -23,8 +23,9 @@ export function mediaFor(entry: CollectionEntry<'work'>): { poster?: string; vid
   if (entry.data.video) {
     out.poster = mediaUrl(`brag/${entry.data.video}/brag.jpg`);
     out.video = mediaUrl(`brag/${entry.data.video}/brag.mp4`);
-    // The two early videos were rendered 9:16.
-    out.vertical = ['prompt-deploy', 'marriage-biodata'].includes(entry.data.video);
+    // Every brag video is 16:9 now (the two early 9:16 ones were re-rendered wide on 2026-11-30). List a slug here
+    // if a vertical one is ever added: cards then show it whole instead of cropping it.
+    out.vertical = ([] as string[]).includes(entry.data.video);
   }
   if (!out.poster && exists(`shots/${entry.id}.png`)) out.poster = `/shots/${entry.id}.png`;
   if (entry.data.image) out.poster = entry.data.image;
