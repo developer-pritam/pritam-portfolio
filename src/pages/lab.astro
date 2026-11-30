@@ -4,18 +4,22 @@ import Base from '../layouts/Base.astro';
 import StationGrid from '../components/StationGrid.astro';
 import { lines } from '../data/site';
 
-const lab = (await getCollection('work', ({ data }) => data.line === 'lab' || data.line === 'tools' || data.line === 'ai')).sort(
+// Experiments and side projects: hardware, games, AI and voice experiments, and the archive.
+// Finished products, Mac apps and developer tools are on /work. A project is listed on one page only.
+const lab = (
+  await getCollection('work', ({ data }) => data.line === 'lab' || data.line === 'ai' || (data.line === 'games' && data.visibility !== 'company'))
+).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const archive = (await getCollection('archive')).sort((a, b) => b.data.year - a.data.year);
-const groups = (['tools', 'lab', 'ai'] as const).map((id) => ({ id, ...lines[id], entries: lab.filter((e) => e.data.line === id) }));
+const groups = (['lab', 'games', 'ai'] as const).map((id) => ({ id, ...lines[id], entries: lab.filter((e) => e.data.line === id) }));
 ---
 
-<Base title="Lab" description="Developer tools, hardware and AI/voice experiments by Pritam Kumar: ESP32 audio, CLIs, edge voice detection, study guides.">
+<Base title="Lab: experiments, games and hardware" description="Side projects and experiments by Pritam Kumar: ESP32 hardware, browser games, AI and voice experiments, and an archive of older work.">
   <header class="head">
-    <p class="meta">Tools · Lab · AI &amp; Voice lines</p>
+    <p class="meta">Hardware · Games · AI &amp; Voice · Archive</p>
     <h1>Lab</h1>
-    <p class="lede">Tools, hardware and experiments. Less polished than the products, more fun. Notes here are allowed to be rough.</p>
+    <p class="lede">Hardware, games and experiments. Less polished than the products, more fun. Finished products and tools are on the <a href="/work">Work</a> page.</p>
   </header>
 
   {

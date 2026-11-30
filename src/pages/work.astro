@@ -1,15 +1,17 @@
 ---
-// Every project on one page, grouped by kind. Company work lives on /lingopanda.
+// Finished things a client can judge me by: products, Mac apps and developer tools.
+// Experiments, games and hardware live on /lab; company work on /lingopanda. A project is listed on one page only.
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StationGrid from '../components/StationGrid.astro';
 import { lines, lineOrder, site } from '../data/site';
 
-const all = (await getCollection('work', ({ data }) => data.visibility !== 'company' && data.line !== 'lingopanda')).sort(
+const kinds = ['products', 'apps', 'tools'] as const;
+const all = (await getCollection('work', ({ data }) => data.visibility !== 'company' && (kinds as readonly string[]).includes(data.line))).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const groups = lineOrder
-  .filter((id) => id !== 'lingopanda')
+  .filter((id) => (kinds as readonly string[]).includes(id))
   .map((id) => ({ id, ...lines[id], entries: all.filter((e) => e.data.line === id) }))
   .filter((g) => g.entries.length > 0);
 const url = `${site.url}/work`;
@@ -39,15 +41,16 @@ const jsonLd = [
 
 <Base
   title="Work: products, apps and tools I've built"
-  description={`${all.length} projects by Pritam Kumar: products people pay for, Mac apps, developer tools, games, and hardware and AI experiments.`}
+  description={`${all.length} things Pritam Kumar has built and shipped: products people pay for, Mac apps and developer tools.`}
   jsonLd={jsonLd}
 >
   <header class="head">
     <p class="meta">{all.length} projects · {groups.length} kinds</p>
     <h1>Work</h1>
     <p class="lede">
-      Everything I've built outside my day job. For the platform work behind a 3M+ download app, see{' '}
-      <a href="/lingopanda">Lingopanda</a>. Want something like this built? <a href="/work-with-me">Work with me</a>.
+      Products, Mac apps and developer tools I've built and shipped outside my day job. For the platform work behind a
+      3M+ download app, see <a href="/lingopanda">Lingopanda</a>. Experiments, games and hardware are in the{' '}
+      <a href="/lab">Lab</a>. Want something like this built? <a href="/work-with-me">Work with me</a>.
     </p>
     <nav class="jump" aria-label="Kinds of project">
       {groups.map((g) => <a href={`#${g.id}`}><span class="swatch" style={`--line:${g.color}`} />{g.short} <b>{g.entries.length}</b></a>)}
