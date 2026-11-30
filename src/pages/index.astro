@@ -47,15 +47,16 @@ const tagline: Record<string, string> = {
       </div>
       <p class="open">{site.consulting.availability} <a href="/resume">Resume</a></p>
     </div>
-    <!-- The terminal from the LinkedIn / X banner: the proof, readable in a second. -->
-    <div class="term" role="img" aria-label="Terminal: whoami --stats. 3M+ app downloads. 2x Google Cloud certified. 16.6K YouTube subscribers.">
-      <div class="term-bar"><i></i><i></i><i></i><span>pritam — zsh</span></div>
-      <div class="term-body" aria-hidden="true">
-        <p><b>~ $</b> whoami <em>--stats</em></p>
-        <p class="row hot"><b>3M+</b> app downloads</p>
-        <p class="row"><b>2x</b> GCP certified</p>
-        <p class="row"><b>16.6K</b> YouTube subscribers</p>
-        <p class="last"><b>~ $</b> open /work-with-me<u></u></p>
+    <!-- The terminal from the LinkedIn / X banner, listing what I've shipped. Each row opens that project. -->
+    <div class="term" aria-label="What I've shipped">
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>pritam — zsh</span></div>
+      <div class="term-body">
+        <p aria-hidden="true"><b>~ $</b> ls <em>shipped/</em></p>
+        <a class="row hot" href="/lingopanda"><b>lingopanda</b> 3M+ downloads</a>
+        <a class="row" href="/work/proxylens"><b>proxylens</b> localhost → public URL</a>
+        <a class="row" href="/blog/portbar"><b>portbar</b> Mac menu-bar app</a>
+        <a class="row" href="/work/reel"><b>reel</b> topic → video pipeline</a>
+        <a class="last" href="/work"><b>~ $</b> open /work<u></u></a>
       </div>
     </div>
   </section>
@@ -347,7 +348,7 @@ const tagline: Record<string, string> = {
     background: #141a23;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     font-family: var(--font-mono);
-    font-size: clamp(0.9rem, 0.8rem + 0.45vw, 1.12rem);
+    font-size: clamp(0.86rem, 0.78rem + 0.3vw, 1rem);
     font-weight: 700;
     color: #fff;
     overflow: hidden;
@@ -375,10 +376,22 @@ const tagline: Record<string, string> = {
   .term-body {
     padding: 1.1rem 0.9rem 1.3rem;
   }
-  .term-body p {
+  .term-body p,
+  .term-body a {
+    display: block;
     margin: 0;
     padding: 0.42rem 0.7rem;
     white-space: nowrap;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .term-body a.row:hover,
+  .term-body a.last:hover {
+    background: #222c3a;
+  }
+  .term-body a.row.hot:hover {
+    background: #7fd1ff;
   }
   .term-body b {
     color: #5ec4ff;
@@ -390,7 +403,7 @@ const tagline: Record<string, string> = {
   }
   .row b {
     display: inline-block;
-    min-width: 4.2em;
+    min-width: 12ch;
     margin-right: 0;
   }
   .row.hot {
