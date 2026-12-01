@@ -1,7 +1,7 @@
 ---
 title: Lingopanda
 code: L-01
-summary: An AI speaking-practice app for English and Spanish. I built the first version alone in 2021 and have run its backend and platform since.
+summary: An AI app for learning a language by speaking it. I built the first version alone in 2021 and have run its backend and platform since.
 line: lingopanda
 visibility: company
 status: live
