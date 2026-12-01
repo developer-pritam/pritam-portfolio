@@ -517,10 +517,13 @@ const tagline: Record<string, string> = {
       grid-template-columns: 1fr;
     }
   }
+  /* The poster and video sit inside the frame with a small margin, like a matted picture. The frame is 16:9, the
+     shape of the videos, so nothing is cropped. */
   .media {
+    --mat: 0.6rem;
     position: relative;
     display: block;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border-radius: var(--r3);
     overflow: hidden;
     background: var(--surface);
@@ -530,10 +533,11 @@ const tagline: Record<string, string> = {
   .media img,
   .media video {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: var(--mat);
+    width: calc(100% - 2 * var(--mat));
+    height: calc(100% - 2 * var(--mat));
     object-fit: cover;
+    border-radius: calc(var(--r3) - var(--mat) + 2px);
   }
   .media video {
     opacity: 0;
@@ -544,8 +548,8 @@ const tagline: Record<string, string> = {
   }
   .play {
     position: absolute;
-    right: 0.6rem;
-    bottom: 0.6rem;
+    right: 1.1rem;
+    bottom: 1.1rem;
     background: color-mix(in oklab, #000 60%, transparent);
     color: #fff;
     font-size: 0.72rem;

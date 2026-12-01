@@ -91,13 +91,16 @@ const href = `/work/${e.id}`;
     background: var(--surface-2);
     overflow: hidden;
   }
+  /* A small margin around the poster and video inside the frame. */
   .media img,
   .media video {
+    --mat: 0.5rem;
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: var(--mat);
+    width: calc(100% - 2 * var(--mat));
+    height: calc(100% - 2 * var(--mat));
     object-fit: cover;
+    border-radius: var(--r2);
   }
   /* 9:16 videos and their posters are shown whole (letterboxed), never cropped to the wide frame. */
   .media img.vertical,
@@ -113,8 +116,8 @@ const href = `/work/${e.id}`;
   }
   .play {
     position: absolute;
-    right: 0.6rem;
-    bottom: 0.5rem;
+    right: 1rem;
+    bottom: 0.9rem;
     background: color-mix(in oklab, var(--bg) 70%, transparent);
     padding: 0.1rem 0.5rem;
     border-radius: 999px;
