@@ -1,0 +1,91 @@
+{
+  "slug": "zero-to-27k-organic-marketing-playbook",
+  "title": "$0 to $27k/month with no paid ads: Buildpad's five-channel playbook",
+  "description": "How Felix Heikka grew Buildpad from $0 to $27k a month in 12 months using X, Reddit, Product Hunt, sponsored articles and TikTok, in his own words.",
+  "intro": "Felix Heikka and his brother David build Buildpad (aicofounder.com), an AI co-founder for people turning ideas into businesses. On r/SaaSMarketing, Felix wrote up the marketing that took it from $0 to $27k a month in 12 months and over a thousand customers, without paid ads. Their first product had flopped: months of paid ads, SEO and cold DMs brought almost no signups. Here is everything he says worked, channel by channel.",
+  "items": [
+    {
+      "title": "1. X: 3 posts and 30 replies a day",
+      "points": [
+        "He started with about 80 inactive followers, half of them bots. His point: everyone starts from zero, and about two weeks of commenting gets you your first followers.",
+        "First he learned where his target audience hung out, and found two communities with over 100k members (Build in Public and Startup). Posting in communities brought more impressions than his own timeline.",
+        "High volume on purpose: a daily goal of 3 posts and 30 replies.",
+        "Posts only on topics useful to his audience, built as a strong hook plus his real experience: how he validated the idea, how he got his first 3 users, what he learned from talking to a user.",
+        "Many replies answered questions his product solves. The reply gives the full answer, so people can do it themselves; the tool is only mentioned as a faster option."
+      ],
+      "quote": {
+        "text": "The important part is that my reply actually gives value.",
+        "by": "Felix Heikka"
+      }
+    },
+    {
+      "title": "2. Reddit: only post what already won on X",
+      "points": [
+        "Started in r/SaaS and r/indiehackers, then r/sideproject and r/microsaas.",
+        "No account warm-up and no random comments to look natural: he says it isn't necessary.",
+        "X is the testing ground. Only the posts that did well on X get rewritten for Reddit, which works out to about one post every 2–3 days.",
+        "Share real lessons at whatever level you are: he posted lessons from reaching 10 users long before $27k a month.",
+        "He never dropped his tool into other people's threads."
+      ],
+      "quote": {
+        "text": "ROI is simply better by writing one good post and having it reach 100k+ people instead of commenting on 100k+ people.",
+        "by": "Felix Heikka"
+      }
+    },
+    {
+      "title": "3. Product Hunt: a simple page and a loud launch day",
+      "points": [
+        "The page: a short benefit-focused tagline, a short demo with a laptop facecam so people see real humans behind it, and 3 simple images of the product.",
+        "On launch day he posted actively in the X and Reddit communities he was already part of, and ended his best posts with a note that he was live on Product Hunt.",
+        "Live updates on X all day about how the launch was going.",
+        "He emailed every user asking for a quick upvote, and added a banner on his landing page linking to the launch.",
+        "Result, per the founders' own timeline: #4 of the day with 500+ upvotes, 475 new users in 24 hours, 1,000 users after a week, and their first paying customers.",
+        "His caveat: it's much easier if your product fits the Product Hunt crowd (tech people)."
+      ]
+    },
+    {
+      "title": "4. Sponsored articles: the channel that found him",
+      "points": [
+        "An article about new AI tools for entrepreneurs featured his tool. He saw a traffic spike, traced it to the article in his analytics, and asked the author what another one would cost.",
+        "Then he looked for more writers covering similar topics on the same platform and sponsored their articles.",
+        "How he prices it: customer lifetime value, conversion rate and a target ROI of 3:1.",
+        "Without solid metrics, sponsoring creators is a gamble that most likely won't pay off."
+      ],
+      "quote": {
+        "text": "Paid advertising is something you earn the right to by first grinding out organic marketing until your product and metrics are good enough.",
+        "by": "Felix Heikka"
+      }
+    },
+    {
+      "title": "5. TikTok: still learning",
+      "points": [
+        "2 accounts, 4 posts a day in total.",
+        "Results so far: one video past 100k views, a few past 30k, and a couple of thousand dollars in revenue.",
+        "The method: find similar products that do well on TikTok, break down why their videos work, and recreate the concept.",
+        "His honest verdict: it takes time and it's difficult, like every other channel."
+      ]
+    }
+  ],
+  "closing": "The pattern across all five: test cheaply where you already are (X), reuse only what wins (Reddit), spend your attention on one big moment (Product Hunt), and only pay for reach once your numbers say it will pay back.",
+  "sources": [
+    {
+      "label": "Felix Heikka, \"$0 to $27k/mo in 12 months\", r/SaaSMarketing (screenshots shared on X by @AIGuide_)",
+      "url": "https://x.com/AIGuide_/status/2127562719230300594"
+    },
+    {
+      "label": "Buildpad: Our story (Product Hunt launch numbers)",
+      "url": "https://aicofounder.com/our-story"
+    }
+  ],
+  "tags": [
+    "marketing",
+    "startups",
+    "saas"
+  ],
+  "cover": {
+    "big": "$27K",
+    "label": "a month, no paid ads"
+  },
+  "updated": "2026-12-01",
+  "unlisted": true
+}
