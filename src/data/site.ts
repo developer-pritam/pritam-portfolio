@@ -43,7 +43,7 @@ export const site = {
   stats: [
     { label: 'Lingopanda downloads', value: '3M+', note: '2M+ Google Play · 1M+ App Store' },
     { label: 'Store rating', value: '4.5 / 4.8', note: '96K Play reviews · 21K App Store ratings' },
-    { label: 'Pritam Explains', value: '16.6K', note: 'YouTube subscribers · 92 daily shorts made with /reel' },
+    { label: 'Pritam Explains', value: '17.6K', note: 'YouTube subscribers · 92 daily shorts made with /reel' },
     { label: 'npm downloads', value: '4k+', note: 'node-proxylens · promptdeploy · create-vibe-project' },
   ],
   certifications: [
@@ -101,7 +101,7 @@ export const site = {
         pitch: 'A pipeline that turns a topic into a finished short video.',
         forWho: 'Creators and marketing teams who want daily short-form video without a daily edit.',
         get: ['Research, script, voice, visuals, captions and render, automated end to end', 'Your brand kit, voice and formats built in', 'A dashboard for the output, posting and analytics'],
-        proof: 'My open-source /reel pipeline runs a YouTube channel with 16.6K subscribers and 92 daily shorts.',
+        proof: 'My open-source /reel pipeline runs a YouTube channel with 17.6K subscribers and 92 daily shorts.',
         link: { href: '/work/reel', label: 'See /reel' },
       },
     ],

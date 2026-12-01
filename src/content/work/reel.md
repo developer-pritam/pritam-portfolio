@@ -11,7 +11,7 @@ live: https://www.youtube.com/@impritam45
 repo: https://github.com/developer-pritam/video-plugin
 stack: [Claude Code plugin, HyperFrames, FFmpeg, ElevenLabs / Kokoro TTS, Wikimedia · NASA · Smithsonian · Pexels APIs]
 spec:
-  - { label: Output, value: "Pritam Explains: 16.6K subscribers, 92 daily shorts" }
+  - { label: Output, value: "Pritam Explains: 17.6K subscribers, 92 daily shorts" }
   - { label: Deliverables, value: "1080×1920 MP4, cover, thumbnails, caption, sources.md" }
   - { label: Stages, value: "research → script → voice → visuals → compose → deliver" }
   - { label: Cost, value: "Every paid service has a free fallback" }

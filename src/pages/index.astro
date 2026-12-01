@@ -11,7 +11,7 @@ const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.o
 const byId = new Map(all.map((e) => [e.id, e]));
 const pick = (ids: string[]) => ids.map((id) => byId.get(id)).filter((e): e is Entry => Boolean(e));
 
-const selected = pick(['lingopanda', 'proxylens', 'reel', 'portbar']);
+const selected = pick(['lingopanda', 'proxylens', 'reel-studio', 'promptdeploy']);
 const projects = all.filter((e) => e.data.line !== 'lingopanda' && e.data.visibility !== 'company');
 const lingo = all.filter((e) => e.data.line === 'lingopanda' && e.id !== 'lingopanda');
 
@@ -26,8 +26,8 @@ const statusText: Record<string, string> = { live: 'Live', shipped: 'Released', 
 const tagline: Record<string, string> = {
   lingopanda: 'Company · since 2021',
   proxylens: 'My product · 2025',
-  reel: 'Open source · 2026',
-  portbar: 'Mac app · open source',
+  'reel-studio': 'My product · 2026',
+  promptdeploy: 'My product · 2026',
 };
 ---
 
@@ -54,8 +54,8 @@ const tagline: Record<string, string> = {
         <p aria-hidden="true"><b>~ $</b> ls <em>shipped/</em></p>
         <a class="row hot" href="/lingopanda"><b>lingopanda</b> 3M+ downloads</a>
         <a class="row" href="/work/proxylens"><b>proxylens</b> localhost → public URL</a>
-        <a class="row" href="/blog/portbar"><b>portbar</b> Mac menu-bar app</a>
-        <a class="row" href="/work/reel"><b>reel</b> topic → video pipeline</a>
+        <a class="row" href="/work/promptdeploy"><b>promptdeploy</b> versioned LLM prompts</a>
+        <a class="row" href="/work/reel-studio"><b>reel-studio</b> comments, DMs, analytics</a>
         <a class="last" href="/work"><b>~ $</b> open /work<u></u></a>
       </div>
     </div>
@@ -66,7 +66,7 @@ const tagline: Record<string, string> = {
     <dl class="numbers">
       <div><dt>Lingopanda downloads</dt><dd>3M+</dd></div>
       <div><dt>App Store rating</dt><dd>4.8★</dd></div>
-      <div><dt>YouTube subscribers</dt><dd>16.6K</dd></div>
+      <div><dt>YouTube subscribers</dt><dd>17.6K</dd></div>
       <div><dt>Google Cloud certified</dt><dd>Architect</dd></div>
     </dl>
   </section>
