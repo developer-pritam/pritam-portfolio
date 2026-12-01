@@ -12,6 +12,7 @@ spec:
   - { label: Platforms, value: "YouTube · Instagram · TikTok" }
   - { label: Comment → DM, value: "Keyword reply, follower check, then the link" }
   - { label: Access, value: "Invite only while in beta" }
+video: reel-studio
 featured: true
 order: 30
 ---
