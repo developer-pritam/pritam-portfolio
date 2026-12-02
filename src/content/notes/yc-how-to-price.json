@@ -1,0 +1,90 @@
+{
+  "slug": "yc-how-to-price",
+  "title": "How YC says to price your product: Kevin Hale's 10-5-20 rule",
+  "description": "YC partner Kevin Hale's Startup Pricing 101 in six rules: the pricing thermometer, early adopters, a price-test table, the sales quadrant and the 10-5-20 rule.",
+  "intro": "YC partner Kevin Hale gave Startup Pricing 101 at YC's Startup School in 2019. His headline advice: most startups charge too little, and he calls that the number one piece of pricing advice YC gives. Here are his six rules, with the numbers from his own slides.",
+  "items": [
+    {
+      "title": "Why pricing first: the biggest lever",
+      "points": [
+        "Hale cites a survey of over 500 SaaS companies on where extra effort pays off.",
+        "1% more effort on acquisition (more customers) returned 3.32%. On retention (keeping customers), 6.71%. On monetization (more money per customer, i.e. pricing), 12.7%.",
+        "Pricing is the biggest return and the most neglected, because founders are scared that a wrong price will lose all their customers."
+      ]
+    },
+    {
+      "title": "1. Know three numbers: cost, price and value",
+      "points": [
+        "Hale's 'pricing thermometer': cost at the bottom, price in the middle, value at the top.",
+        "The gap between cost and price is your margin, your incentive to sell.",
+        "The gap between price and value is the customer's incentive to buy.",
+        "Aim for value-based pricing (start from what it's worth to the customer), not cost-plus."
+      ]
+    },
+    {
+      "title": "2. Cheap looks suspicious to early adopters",
+      "points": [
+        "Your first buyers are early adopters, roughly the first 2–5% of a market. Growth only picks up after you get past them.",
+        "They care about benefits above all and are not price sensitive.",
+        "A better product at a lower price looks too good to be true: people ask what the catch is, and it takes longer to sell.",
+        "If a customer wants lots of proof that others use it, they are probably not an early adopter."
+      ]
+    },
+    {
+      "title": "3. Test prices in a simple table",
+      "points": [
+        "One row per price you try, with columns for conversion rate, sales volume and revenue.",
+        "His example: $5 → 20% conversion, 40 sales, $200. $10 → 15%, 25, $250. $15 → 10%, 20, $300. $20 → 2%, 5, $100.",
+        "The winner is the row with the most revenue: $15.",
+        "The lower prices you can afford are where discounts and cheaper tiers come from."
+      ]
+    },
+    {
+      "title": "4. Your price decides how you sell",
+      "points": [
+        "Under $2,000 (self-serve): inbound marketing only, self-serve support, no sales team, and customers buy the same day.",
+        "$2,000–$10,000 (transactional): marketing generates qualified leads, you can add an inside sales rep or a demo person, and deals close in 1–3 months.",
+        "Over $25,000 (enterprise): brand marketing, high-touch support, sales managers and sales engineers, and deals take 6–12 months.",
+        "Low price plus a slow, complex sale is what Hale calls the 'garbage zone': acquisition costs more than the deal brings in. Raise the price or cut the cost of selling.",
+        "His danger zone is SMB: customers who spend like consumers but look like they might be an enterprise."
+      ]
+    },
+    {
+      "title": "5. Make the value 10× the price",
+      "points": [
+        "Price at about a tenth of the value to the customer: a $10 product should feel worth $100.",
+        "The 10× has to be easy to see right away. If it isn't obvious, their incentive to buy is too low."
+      ]
+    },
+    {
+      "title": "6. Raise your price 5% at a time",
+      "points": [
+        "Once you have any price, practise raising it, especially for B2B and enterprise.",
+        "Start with 5% steps (bigger if you're confident).",
+        "Keep going until you lose about 20% of deals. That's when the price is about right: not too high, not too low."
+      ],
+      "quote": {
+        "text": "you want to keep raising prices until you're losing 20% of your customers",
+        "by": "Kevin Hale"
+      }
+    }
+  ],
+  "closing": "The 10-5-20 rule in one line: value at 10× the price, raise it 5% at a time, stop when you lose 20% of deals.",
+  "sources": [
+    {
+      "label": "Kevin Hale, \"Startup Pricing 101\", Y Combinator (YouTube, 2019)",
+      "url": "https://www.youtube.com/watch?v=jwXlo9gy_k4"
+    }
+  ],
+  "tags": [
+    "pricing",
+    "startups",
+    "y-combinator"
+  ],
+  "cover": {
+    "big": "10×",
+    "label": "how YC says to price"
+  },
+  "updated": "2026-12-03",
+  "unlisted": true
+}
