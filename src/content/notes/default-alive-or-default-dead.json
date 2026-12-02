@@ -1,0 +1,102 @@
+{
+  "slug": "default-alive-or-default-dead",
+  "title": "Default alive or default dead? Paul Graham's one-question startup test",
+  "description": "The question Paul Graham asks every startup first, how to answer it in two minutes, the trap that makes founders skip it, and what to do if the answer is 'dead'.",
+  "intro": "In October 2015 Paul Graham (co-founder of Y Combinator) wrote that when he talks to a startup that has been running for more than 8 or 9 months, the first thing he wants to know is almost always the same. And half the founders he asks don't know the answer. Here is the question, a worked example, the trap behind it, and his advice for getting out, all from his essays \"Default Alive or Default Dead?\" and \"The Fatal Pinch\".",
+  "items": [
+    {
+      "title": "1. The question",
+      "points": [
+        "Assume your expenses stay where they are, and your revenue keeps growing at the rate it has over the last several months.",
+        "Do you reach profitability on the money you have left?",
+        "Yes: you're default alive. No: you're default dead.",
+        "Why he asks it first: if you're default alive, the conversation is about ambitious new things you could do. If you're default dead, it's about how to save the company."
+      ],
+      "quote": {
+        "text": "Half the founders I talk to don't know whether they're default alive or default dead.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "2. A worked example (illustrative numbers)",
+      "points": [
+        "$300K in the bank, $50K a month in expenses, $10K a month in revenue.",
+        "Revenue growing 10% a month: the money runs out in month 9, before revenue ever catches expenses. Default dead.",
+        "Revenue growing 20% a month: revenue passes $50K in month 10, with about $58K still in the bank. Default alive.",
+        "Same company, same spending. Only the growth rate changed the answer.",
+        "These numbers are our example, not from the essay."
+      ]
+    },
+    {
+      "title": "3. Don't do the math by hand",
+      "points": [
+        "Trevor Blackwell, one of Y Combinator's co-founders, built a free Startup Growth Calculator: growth.tlb.org.",
+        "Drag the expense line and the revenue line, set the growth rate, and it shows when you'd reach profitability and how much capital you'd burn before then.",
+        "It defaults to weekly rates; there's a button for monthly or yearly."
+      ]
+    },
+    {
+      "title": "4. The trap: 'we'll just raise more'",
+      "points": [
+        "Founders skip the question because they assume raising more money will be easy.",
+        "Graham: that assumption is often false, and the more you depend on it, the falser it becomes.",
+        "He suggests saying it out loud: \"We're default dead, but we're counting on investors to save us.\" If that sets off alarms, good.",
+        "Investor interest is mostly a function of growth. With steep revenue growth (he gives over 5x a year as an example) you can start to count on investors even if you're unprofitable, but never more than as plan A.",
+        "Where it ends: the fatal pinch = default dead + slow growth + not enough time to fix it."
+      ],
+      "quote": {
+        "text": "That assumption is often false, and worse still, the more you depend on it, the falser it becomes.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "5. The biggest killer: hiring too fast",
+      "points": [
+        "Graham: hiring too fast is by far the biggest killer of startups that raise money.",
+        "The common death: a moderately appealing product, decent early growth, an easy first round. Growth is OK, not great, so the founders hire to boost it. The growth never comes, expenses are now high, and investors won't fund a company with high expenses and slow growth.",
+        "The real problem was usually the product, and hiring rarely fixes that. Early on the product needs to evolve, which is easier with fewer people.",
+        "Airbnb waited 4 months after raising money at the end of Y Combinator before hiring its first employee."
+      ],
+      "quote": {
+        "text": "Hiring too fast is by far the biggest killer of startups that raise money.",
+        "by": "Paul Graham"
+      }
+    },
+    {
+      "title": "6. If you're already default dead",
+      "points": [
+        "Y Combinator tells founders who raise money to act as if it's the last money they'll ever get. The less you need more investment, the easier it is to get.",
+        "Write down your plan B: precisely what you'll need to do to survive if you can't raise more, and precisely when you'll switch to it.",
+        "In a fatal pinch the options are: shut down, make more money, or spend less. In most startups expenses are people.",
+        "Making more money usually means making money in a different way, for example having everyone work on selling, and only building what brings the most revenue soonest.",
+        "Look for growth without hiring: do things that don't scale, or redesign the product the way only founders can."
+      ]
+    }
+  ],
+  "closing": "Ask the question earlier than feels necessary. Graham's point: worrying too early that you're default dead is cheap, and worrying too late is fatal.",
+  "sources": [
+    {
+      "label": "Paul Graham, \"Default Alive or Default Dead?\" (October 2015)",
+      "url": "https://paulgraham.com/aord.html"
+    },
+    {
+      "label": "Paul Graham, \"The Fatal Pinch\" (December 2014)",
+      "url": "https://paulgraham.com/pinch.html"
+    },
+    {
+      "label": "Trevor Blackwell, Startup Growth Calculator",
+      "url": "http://growth.tlb.org/"
+    }
+  ],
+  "tags": [
+    "startups",
+    "fundraising",
+    "y combinator"
+  ],
+  "cover": {
+    "big": "1 Q",
+    "label": "alive or dead?"
+  },
+  "updated": "2026-12-03",
+  "unlisted": true
+}
