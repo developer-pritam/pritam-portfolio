@@ -1,0 +1,112 @@
+{
+  "slug": "how-to-talk-to-users-yc",
+  "title": "How to talk to users: YC's interview cheat sheet (Gustaf Alströmer)",
+  "description": "YC partner Gustaf Alströmer's method for customer interviews: who to talk to, how to run the call, the six questions to ask, the ones to avoid, and what to do next.",
+  "intro": "Gustaf Alströmer is a Group Partner at Y Combinator and was a growth lead at Airbnb. In his Startup School talk \"How To Talk To Users\" he lays out how to learn what to build before you build it. Y Combinator turned it into an Instagram carousel; this is the whole thing on one page, step by step, with the examples from the talk.",
+  "items": [
+    {
+      "title": "Why it matters: talk to users before you have a product, and never stop",
+      "points": [
+        "Users and customers keep you honest. They're the only stakeholders actually paying you; if anyone will tell you the truth, it's them.",
+        "In 2010 Airbnb CEO Brian Chesky gave up his apartment and lived in 50 different Airbnbs over a couple of months, so he could talk to his hosts every day.",
+        "Airbnb's founders put their personal cell numbers on the website for hosts, and still get calls from hosts on them."
+      ]
+    },
+    {
+      "title": "Step 1. Find people to interview",
+      "points": [
+        "People you know: they reply most often, but may be less honest so they don't offend you. Don't be afraid of rejection.",
+        "Current and former co-workers: they often know the problem space well.",
+        "Communities: LinkedIn, Reddit, Slack and Discord groups, and in-person events.",
+        "The ask: introduce yourself, describe the project in a sentence, and ask for a 20-minute call. That's it."
+      ]
+    },
+    {
+      "title": "Step 2. Run the interview: listen, don't pitch",
+      "points": [
+        "Talk live: video, phone or in person. A 5-minute call teaches you more than 500 survey responses.",
+        "Build rapport. They need to trust you before they open up.",
+        "Hold your idea. Pitch it at the end of the call, or not at all; doing it early biases their answers.",
+        "Your role is to listen, not to talk. Take notes, even if you record."
+      ]
+    },
+    {
+      "title": "Step 3. The six questions that get to the real problem",
+      "points": [
+        "Tell me how you do X today.",
+        "What's the hardest part about X?",
+        "Why is it hard?",
+        "How often do you do X?",
+        "Why is it important to do X? (Dig into the motivation.)",
+        "What do you do to solve it today?"
+      ]
+    },
+    {
+      "title": "Go deeper: the best answers come from the follow-up",
+      "points": [
+        "\"What do you mean by that?\"",
+        "\"Can you tell me more about that?\"",
+        "\"Why is that important to you?\"",
+        "Pro move: ask them to share their screen and show you how they do it today. What people do matters more than what they say."
+      ]
+    },
+    {
+      "title": "Questions that derail an interview",
+      "points": [
+        "\"Would you use our product?\" They'll say yes. It means nothing.",
+        "\"Which features would make it better?\" Their job is the problem; yours is the solution.",
+        "Yes/no questions. You want concrete, real examples.",
+        "\"What would a better product look like?\" They aren't product designers.",
+        "Two questions at once. It muddles the answers."
+      ]
+    },
+    {
+      "title": "The biggest danger: users have good problems, but bad solutions",
+      "points": [
+        "Focus on problems, not features. The feature they ask for usually points to a deeper problem.",
+        "Gmail: early users asked to see the inbox and the open email on one screen. The real problem was that Gmail was too slow; they didn't want to wait for each email to load.",
+        "Airbnb: guests asked for hosts' phone numbers. The real problem was that they didn't trust the platform yet.",
+        "Users have no reason to say no to any extra feature. You decide which ones matter."
+      ]
+    },
+    {
+      "title": "Step 4. Is the problem worth solving?",
+      "points": [
+        "Are people already paying for a solution? If so, that's a good sign.",
+        "Are they happy with something \"basic\"? Excel and Google Sheets are serious competitors; you have to be dramatically better.",
+        "How easy is this audience to sell to? Startups try new tools all the time. Plumbers and contractors rarely do."
+      ]
+    },
+    {
+      "title": "Step 5. Turn your notes into a prototype, then test it",
+      "points": [
+        "Bucket your notes by problem, find the one that matters most, then form a hypothesis.",
+        "Build the MVP fast. Don't over-intellectualize it; a clickable mockup works.",
+        "Give a goal, not instructions. Watch them use it and have them think out loud.",
+        "Keep them close: start a Slack or WhatsApp group with them and show them every new version."
+      ]
+    }
+  ],
+  "closing": "Their job is to tell you the problem. Your job is to solve it.",
+  "sources": [
+    {
+      "label": "Y Combinator, \"How to talk to users\" (Instagram carousel, 2 Dec 2026)",
+      "url": "https://www.instagram.com/p/DgdDOErmmnY/"
+    },
+    {
+      "label": "Gustaf Alströmer, \"How To Talk To Users\", Startup School (Y Combinator, YouTube)",
+      "url": "https://www.youtube.com/watch?v=z1iF1c8w5Lg"
+    }
+  ],
+  "tags": [
+    "startups",
+    "customer-interviews",
+    "yc"
+  ],
+  "cover": {
+    "big": "6",
+    "label": "questions to ask users"
+  },
+  "updated": "2026-12-03",
+  "unlisted": true
+}
