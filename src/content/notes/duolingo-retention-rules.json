@@ -1,0 +1,185 @@
+{
+  "slug": "duolingo-retention-rules",
+  "title": "Duolingo's 15 retention rules: how Luis von Ahn gets users back every day",
+  "description": "Duolingo CEO Luis von Ahn on making an app people open every single day: tiny lessons, streaks, guilt notifications, 2,000 A/B tests a year, and when to ignore the data.",
+  "intro": "Luis von Ahn co-founded Duolingo (and reCAPTCHA before it). On Acquired's ACQ2 podcast in November 2024 he explained how Duolingo became the most popular education app in the world by treating retention, not teaching, as the hard problem. These are his 15 rules, in his own words where he said them word for word.",
+  "items": [
+    {
+      "title": "1. Motivation is the real product",
+      "points": [
+        "Most education apps focus on learning outcomes. That isn't the hard part.",
+        "The hard part is getting people to keep doing it."
+      ],
+      "quote": {
+        "text": "The reality is you can learn anything with a book.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "2. Know who you're competing with",
+      "points": [
+        "Duolingo competes for time, not against other language apps.",
+        "So the job is to make people want to do it."
+      ],
+      "quote": {
+        "text": "Our competitors are Instagram, TikTok, et cetera.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "3. Gamify to keep people there",
+      "points": [
+        "For a test you're forced to take, gamification doesn't matter. For something you choose to do, it decides whether you stay."
+      ],
+      "quote": {
+        "text": "Gamification ends up really mattering a lot because it's all about motivation actually keeping you there.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "4. Make every session tiny",
+      "points": [
+        "30-minute lessons didn't work. Three-minute lessons did.",
+        "Even if people end up spending 30 minutes, short chunks mean they can do one while waiting for the bus."
+      ],
+      "quote": {
+        "text": "Thirty minutes is just too long, so you have to be able to chunk them.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "5. Build a streak",
+      "points": [
+        "About 8 million daily active users had a streak longer than 365 days at the time of the interview.",
+        "That's about 8% of active users."
+      ],
+      "quote": {
+        "text": "Eight percent of our active users have not missed a day in at least a year.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "6. Pick daily habits",
+      "points": [
+        "When Duolingo looks at new subjects, it checks how many people do that thing every day or close to every day. That's why it added math and music."
+      ]
+    },
+    {
+      "title": "7. Earn the right to notify",
+      "points": [
+        "People accept more notifications from an app that teaches them something, because it feels good for them.",
+        "Duolingo uses an AI system trained over years to decide when to send a notification and what it says."
+      ],
+      "quote": {
+        "text": "Many apps abuse notifications, where they just notify you like crazy.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "8. Use a little guilt",
+      "points": [
+        "Duolingo stops sending reminders after five days of inactivity, and it says so in a last notification: \"These notifications don't seem to be working. We're going to stop sending them for now.\"",
+        "It brought people back because it felt like Duolingo was giving up on them."
+      ],
+      "quote": {
+        "text": "It turns out this got people to come back a lot because they thought that Duolingo was giving up on them.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "9. A/B test everything",
+      "points": [
+        "His rough guess: about 2,000 A/B tests a year, on all kinds of things.",
+        "From 2012 to 2017, day-one retention went from 13% to roughly 50% (his numbers from memory)."
+      ],
+      "quote": {
+        "text": "We have A/B-tested our way to where we are now.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "10. But don't blindly follow the data",
+      "points": [
+        "Groupon's founder Andrew Mason told Duolingo how Groupon tested one email a day against two, then three, and kept going to seven or eight until people marked it as spam and the channel died.",
+        "So every change at Duolingo goes through product review: about five leaders have to agree before it ships. Some tests they refuse to run at all."
+      ],
+      "quote": {
+        "text": "Pure experimentation can lead to really bad places.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "11. Make friends part of the loop",
+      "points": [
+        "Leaderboards took years to get right.",
+        "Now you can have streaks and quests with friends."
+      ],
+      "quote": {
+        "text": "We got them very wrong at the beginning, but we are much better now.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "12. Delay monetization",
+      "points": [
+        "Duolingo launched in 2012 with no ads and no way to pay, and stayed that way until about 2017.",
+        "With nothing else to work on, the team spent those years on teaching and retention."
+      ],
+      "quote": {
+        "text": "When we launched we made no money.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "13. Keep the core free",
+      "points": [
+        "You can learn without ever paying. Paying removes the ads.",
+        "The free version is good enough that most people never pay."
+      ],
+      "quote": {
+        "text": "Only about 9% pay. The other 91% do not pay us.",
+        "by": "Luis von Ahn"
+      }
+    },
+    {
+      "title": "14. Let users bring users",
+      "points": [
+        "Most new users come from people telling their friends about Duolingo."
+      ]
+    },
+    {
+      "title": "15. Give your brand a face",
+      "points": [
+        "The green owl got its personality by accident, through the notifications.",
+        "Duolingo estimates about 15% of its new users come from the owl's earned media."
+      ],
+      "quote": {
+        "text": "A mascot somehow will help us.",
+        "by": "Luis von Ahn"
+      }
+    }
+  ],
+  "closing": "Tests tell you what works. Not what you should build.",
+  "sources": [
+    {
+      "label": "Acquired, \"ACQ2: Why Duolingo Worked (with Luis von Ahn, CEO)\", 11 Nov 2024 (transcript)",
+      "url": "https://www.acquired.fm/acq2-episodes/why-duolingo-worked-with-luis-von-ahn-ceo"
+    },
+    {
+      "label": "The same episode on YouTube",
+      "url": "https://www.youtube.com/watch?v=vx2uIgL1QVw"
+    }
+  ],
+  "tags": [
+    "startups",
+    "product",
+    "retention",
+    "growth"
+  ],
+  "cover": {
+    "big": "15",
+    "label": "Duolingo retention rules"
+  },
+  "updated": "2026-12-13",
+  "unlisted": true
+}
