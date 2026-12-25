@@ -1,0 +1,79 @@
+---
+// One slim row on the home page: a small picture and a link for each Wrapped page.
+import { wrapped } from '../data/wrapped';
+---
+
+<div class="strip">
+  <p><strong>Make your own Wrapped</strong> <a href="/work/year-wrapped">How&nbsp;it&nbsp;works&nbsp;→</a></p>
+  <ul>
+    {
+      wrapped.map((w) => (
+        <li>
+          <a href={w.href} aria-label={w.title}>
+            <img src={`/wrapped/${w.id}.webp`} alt="" width="44" height="44" loading="lazy" decoding="async" />
+            {w.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.75rem;
+  }
+  p a {
+    font-size: 0.92rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  li a:hover {
+    color: var(--link);
+  }
+  img {
+    border-radius: 10px;
+  }
+  @media (max-width: 760px) {
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 0.7rem 0.8rem;
+    }
+    li a {
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+  }
+</style>

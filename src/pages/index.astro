@@ -5,6 +5,7 @@ import { site } from '../data/site';
 import { mediaFor } from '../lib/media';
 import { postUrl } from '../lib/posts';
 import Photo from '../components/Photo.astro';
+import WrappedRow from '../components/WrappedRow.astro';
 
 type Entry = CollectionEntry<'work'>;
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -115,6 +116,11 @@ const tagline: Record<string, string> = {
         })
       }
     </div>
+  </section>
+
+  <!-- Wrapped: one slim row -->
+  <section class="wrap" id="wrapped" aria-label="Wrapped pages">
+    <WrappedRow />
   </section>
 
   <!-- Lingopanda -->
