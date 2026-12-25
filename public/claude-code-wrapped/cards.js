@@ -30,6 +30,14 @@ function persona(S) {
   return ['Quiet Pro', `${plural(S.total, 'message')}, no drama.`];
 }
 
+// The numbers on the shareable picture. No project names and no message text.
+function summary(S) {
+  const [title, line] = persona(S), short = d => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  return { site: 'Claude Code Wrapped', when: `${short(S.first)} – ${short(S.last)} ${S.last.getFullYear()}`, title: 'The ' + title, line, link: 'developerpritam.in/claude-code-wrapped',
+    stats: [[fmt(S.total), 'messages'], [fmt(S.commands), 'commands it ran'], [fmt(S.eta), '“is it done yet?”'], [fmt(S.thanks), S.thanks === 1 ? 'thank-you' : 'thank-yous'], [fmt(S.night), 'messages after midnight'], [fmt(S.active), S.active === 1 ? 'day' : 'days active']],
+    chart: { label: 'Messages by hour', list: S.hours.map((n, i) => ({ n, label: i % 6 ? '' : hour(i) })) } };
+}
+
 function buildCards(S) {
   const out = [], add = (...a) => out.push(card(...a)), wide = n => String(fmt(n)).length > 5 ? ' s' : String(fmt(n)).length > 4 ? ' m' : '';
   add('tomato', 'cover', S.span > 300 ? 'Your year with Claude Code' : `Your ${S.span} days with Claude Code`, { cls: 's-cover', tick: '> claude > claude > claude', fx: 'pieces',
@@ -46,6 +54,6 @@ function buildCards(S) {
   if (S.span < 300) add('ink', 'keep', 'Before you go', { cls: 'red', tick: 'rm ■ rm ■ rm ■ rm ■', hd: '<h2>Claude Code deletes chats after <em>30 days.</em></h2>', viz: '<div class="code rv"><small>~/.claude/settings.json (tap to copy the line)</small>{\n  <b>"cleanupPeriodDays": 365</b>\n}</div>', ft: 'That’s the default. Add this line to your settings file and next December you get your <b>whole year</b>.' });
   const [title, line] = persona(S);
   add('tomato', 'end', 'Claude calls you', { cls: 's-end', tick: 'claude ■ wrapped ■', hd: `<h2>The ${title}</h2><p class="rv">${line}</p>`,
-    viz: `<div class="tiles">${tile(fmt(S.total), 'messages', 1, 'pop')}${tile(fmt(S.commands), 'commands', 1, 'pop')}${tile(fmt(S.eta), '“is it done yet?”', 0, 'pop')}${tile(fmt(S.thanks), 'thank-yous', 0, 'pop')}</div>`, end: '<button class="cta again" id="again">Watch again</button>' });
+    viz: `<div class="tiles">${tile(fmt(S.total), 'messages', 1, 'pop')}${tile(fmt(S.commands), 'commands', 1, 'pop')}${tile(fmt(S.eta), '“is it done yet?”', 0, 'pop')}${tile(fmt(S.thanks), 'thank-yous', 0, 'pop')}</div>` });
   return out.join('');
 }

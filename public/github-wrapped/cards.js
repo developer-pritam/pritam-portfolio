@@ -30,6 +30,14 @@ function persona(S) {
   return ['Steady Shipper', `${plural(S.active, 'day')} of work, and no drama.`];
 }
 
+// The numbers on the shareable picture.
+function summary(S) {
+  const [title, line] = persona(S);
+  return { site: 'GitHub Wrapped', who: S.user, when: String(S.year), title: 'The ' + title, line, link: 'developerpritam.in/github-wrapped',
+    stats: [[fmt(S.total), S.total === 1 ? 'contribution' : 'contributions'], [fmt(S.active), S.active === 1 ? 'day active' : 'days active'], [fmt(S.streak.n), 'days in a row'], [fmt(S.big.count), 'in one day'], ...(S.langs.length ? [[S.langs[0].key, 'top language']] : []), ...(S.stars ? [[fmt(S.stars), S.stars === 1 ? 'star, all time' : 'stars, all time']] : [])],
+    chart: { label: 'Contributions by month', list: S.months.map(m => ({ n: m.n, label: m.at.toLocaleDateString(undefined, { month: 'short' }) })) } };
+}
+
 function buildCards(S) {
   const out = [], add = (...a) => out.push(card(...a)), month = d => d.toLocaleDateString(undefined, { month: 'long' }), wday = d => d.toLocaleDateString(undefined, { weekday: 'long' });
   const from = `Counted from ${S.commits < S.commitTotal ? `${fmt(S.commits)} of your ${fmt(S.commitTotal)} public commits` : `your ${plural(S.commits, 'public commit')}`}.`;
@@ -55,6 +63,6 @@ function buildCards(S) {
   if (S.dust > 1) add('ink', 'dust', 'The graveyard', { cls: 'red', tick: 'RIP ■ RIP ■ RIP ■ RIP ■', hd: `<h2><em>${plural(S.dust, 'repo')}</em> you never went back to.</h2>`, viz: rows(S.dusty.map(r => [`<span class="nm">${esc(r.name)}</span>`, new Date(r.at).getFullYear(), 0])), ft: 'Not touched in over a year. The number is when you last did.' });
   const [title, line] = persona(S);
   add('tomato', 'end', `Your ${S.year} GitHub title`, { cls: 's-end', tick: `git commit ■ ${S.year} ■`, hd: `<h2>The ${title}</h2><p class="rv">${line}</p>`,
-    viz: `<div class="tiles">${tile(fmt(S.total), 'contributions', 1, 'pop')}${tile(fmt(S.active), S.active === 1 ? 'day' : 'days', 1, 'pop')}${tile(fmt(S.streak.n), 'best streak', 0, 'pop')}${tile(fmt(S.big.count), 'in one day', 0, 'pop')}</div>`, end: '<button class="cta again" id="again">Watch again</button>' });
+    viz: `<div class="tiles">${tile(fmt(S.total), 'contributions', 1, 'pop')}${tile(fmt(S.active), S.active === 1 ? 'day' : 'days', 1, 'pop')}${tile(fmt(S.streak.n), 'best streak', 0, 'pop')}${tile(fmt(S.big.count), 'in one day', 0, 'pop')}</div>` });
   return out.join('');
 }
