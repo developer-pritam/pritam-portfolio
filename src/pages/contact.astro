@@ -1,29 +1,89 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+
+const subject = encodeURIComponent('Project brief');
 ---
 
-<Base title="Contact" description="Get in touch with Pritam Kumar.">
-  <h1>Contact</h1>
-  <p>
-    Email is best: <a href={`mailto:${site.email}`}>{site.email}</a>. I'm in New Delhi (IST, UTC+5:30) and reply
-    within a day or two.
-  </p>
+<Base title="Contact" description="Get in touch with Pritam Kumar about a consulting or freelance project, or anything he has built.">
+  <header class="head">
+    <h1>Contact</h1>
+    <p class="lede">Email is best. I'm in New Delhi (IST, UTC+5:30) and reply within a day or two.</p>
+    <p class="actions">
+      <a class="btn primary" href={`mailto:${site.email}?subject=${subject}`}>Email me</a>
+      <a class="btn ghost" href={site.links.linkedin}>LinkedIn</a>
+    </p>
+    <p class="address"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  </header>
 
-  <h2>Good reasons to write</h2>
-  <ul>
-    <li>A consulting project: backend and platform work, a first version of your product, or an AI video pipeline. See <a href="/work-with-me">Work with me</a>.</li>
-    <li>Questions about <a href="/work/proxylens">ProxyLens</a>, <a href="/work/promptdeploy">PromptDeploy</a> or the Mac apps.</li>
-    <li>Something you built with <a href="/work/reel">/reel</a> or <a href="/work/create-vibe-project">create-vibe-project</a>.</li>
-  </ul>
-
-  <h2>Elsewhere</h2>
-  <ul class="links">
-    <li><a href={site.links.github} rel="me">GitHub</a></li>
-    <li><a href={site.links.linkedin} rel="me">LinkedIn</a></li>
-    <li><a href={site.links.instagram} rel="me">Instagram</a></li>
-    <li><a href={site.links.x} rel="me">X</a></li>
-    <li><a href={site.links.youtube} rel="me">YouTube</a></li>
-    <li><a href={site.links.npm} rel="me">npm</a></li>
-  </ul>
+  <div class="cols">
+    <section>
+      <h2>For a project</h2>
+      <p>A few lines are enough to start:</p>
+      <ul>
+        <li>What you want built or fixed.</li>
+        <li>Where it stands today: an idea, a prototype, or a product with users.</li>
+        <li>When you need it.</li>
+      </ul>
+      <p>I'll tell you whether I'm the right person, how I'd approach it, and what I'd need from you. <a href="/work-with-me">What I take on →</a></p>
+    </section>
+    <section>
+      <h2>For anything else</h2>
+      <ul>
+        <li>Questions about <a href="/work/proxylens">ProxyLens</a>, <a href="/work/promptdeploy">PromptDeploy</a> or the <a href="/work#apps">Mac apps</a>.</li>
+        <li>Something you built with <a href="/work/reel">/reel</a> or <a href="/work/create-vibe-project">create-vibe-project</a>.</li>
+        <li>A bug or an idea for any of the open-source projects: an issue on <a href={site.links.github}>GitHub</a> works too.</li>
+      </ul>
+    </section>
+  </div>
 </Base>
+
+<style>
+  .head h1 {
+    font-size: var(--fs-4);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    margin: 0 0 1rem;
+  }
+  .lede {
+    font-size: var(--fs-2);
+    line-height: 1.4;
+    color: var(--muted);
+    max-width: 44ch;
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0.75rem;
+  }
+  .address {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 0 clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .cols section {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--hairline);
+    margin-bottom: 2rem;
+  }
+  .cols h2 {
+    font-size: var(--fs-2);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.75rem;
+  }
+  .cols ul {
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.1rem;
+  }
+</style>

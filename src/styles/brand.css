@@ -175,6 +175,10 @@ button {
   color: var(--muted);
   max-width: 44ch;
 }
+/* Keep "See all work →" together so the arrow never wraps onto its own line. */
+.sec-head p a {
+  white-space: nowrap;
+}
 
 /* Long-form article body (blog posts) */
 .prose {
@@ -302,4 +306,45 @@ button {
 .top nav a[aria-current='page'],
 .menu-panel a[aria-current='page'] {
   color: var(--accent);
+}
+
+/* Paper: black on white, no site header or footer. /about printed this way is the résumé PDF (scripts/resume-pdf.mjs). */
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+}
+@media print {
+  /* html:root so these win over the theme blocks in both stylesheets. */
+  html:root,
+  html:root[data-theme='dark'],
+  html:root[data-theme='light'] {
+    color-scheme: light; /* a dark scheme paints the page margins dark */
+    --bg: #fff;
+    --bg-2: #fff;
+    --surface: #fff;
+    --ink: #111;
+    --muted: #4a5360;
+    --hairline: #d5dfea;
+    --link: #111;
+    --accent: #1f7ae0;
+    --grid: none;
+  }
+  html {
+    background: #fff;
+    font-size: 9pt;
+  }
+  main .wrap.inner {
+    padding-block: 0;
+  }
+  header.top,
+  footer.foot {
+    display: none;
+  }
+  a {
+    text-decoration: none;
+  }
+  .wrap {
+    padding-inline: 2mm; /* room for list bullets and the photo's ring */
+    max-width: none;
+  }
 }

@@ -1,12 +1,15 @@
-/** Every discipline is a metro line. Each project is a station on one line, sometimes an interchange with another. */
+/**
+ * Kinds of project. The key is the `line` field of a work entry (the name is historical: the first version of this
+ * site drew each kind as a transit line). `name` is the heading on /work, `one` the label for a single project.
+ */
 export const lines = {
-  products: { name: 'Products line', short: 'Products', color: '#4F8CFF', blurb: 'Things people pay for' },
-  apps: { name: 'Mac line', short: 'Mac apps', color: '#B18CFF', blurb: 'Native macOS utilities' },
-  tools: { name: 'Tools line', short: 'Dev tools', color: '#2ED3E6', blurb: 'CLIs and small utilities' },
-  games: { name: 'Games line', short: 'Games', color: '#3DD68C', blurb: 'Finished and unfinished' },
-  lab: { name: 'Lab line', short: 'Lab', color: '#FFC63D', blurb: 'Hardware and experiments' },
-  ai: { name: 'AI & Voice line', short: 'AI & Voice', color: '#FF5FA2', blurb: 'Speech, models, evals' },
-  lingopanda: { name: 'Lingopanda line', short: 'Lingopanda', color: '#FF7A1A', blurb: 'Platform work at the company' },
+  products: { name: 'Products', short: 'Products', one: 'Product', color: '#4F8CFF', blurb: 'Hosted products I built and run' },
+  apps: { name: 'Mac apps', short: 'Mac apps', one: 'Mac app', color: '#B18CFF', blurb: 'Native macOS utilities, free and open source' },
+  tools: { name: 'Developer tools', short: 'Developer tools', one: 'Developer tool', color: '#2ED3E6', blurb: 'CLIs, plugins and small utilities' },
+  games: { name: 'Games', short: 'Games', one: 'Game', color: '#3DD68C', blurb: 'Finished and unfinished' },
+  lab: { name: 'Experiments', short: 'Experiments', one: 'Experiment', color: '#FFC63D', blurb: 'Hardware and side projects' },
+  ai: { name: 'AI and voice', short: 'AI and voice', one: 'AI and voice', color: '#FF5FA2', blurb: 'Speech, models, evals' },
+  lingopanda: { name: 'Lingopanda', short: 'Lingopanda', one: 'Lingopanda', color: '#FF7A1A', blurb: 'Platform work at the company' },
 } as const;
 
 export type LineId = keyof typeof lines;
@@ -19,9 +22,8 @@ export const site = {
   url: 'https://developerpritam.in',
   title: 'Developer Pritam — Pritam Kumar, founding engineer',
   description:
-    'Pritam Kumar, a.k.a. Developer Pritam. Founding engineer at Lingopanda (3M+ downloads). Edge backends, voice and AI pipelines, native Mac apps, games, and the occasional ESP32 gadget.',
-  positioning:
-    'Founding engineer who ships the whole route: edge backends, voice and AI pipelines, native Mac apps, and the occasional ESP32 gadget.',
+    'Pritam Kumar, founding engineer at Lingopanda (3M+ downloads). I build backends, first versions of products and AI pipelines for startups, and ship products of my own.',
+  positioning: 'Founding engineer who builds backends, first versions of products and AI pipelines, and ships products of his own.',
   email: 'hellopritamsingh@gmail.com',
   location: 'New Delhi, India',
   timezone: 'Asia/Kolkata',
@@ -42,7 +44,7 @@ export const site = {
   },
   stats: [
     { label: 'Lingopanda downloads', value: '3M+', note: '2M+ Google Play · 1M+ App Store' },
-    { label: 'Store rating', value: '4.5 / 4.8', note: '96K Play reviews · 21K App Store ratings' },
+    { label: 'Store rating', value: '4.8 / 4.5', note: '21K App Store ratings · 96K Play reviews' },
     { label: 'Pritam Explains', value: '17.6K', note: 'YouTube subscribers · 92 daily shorts made with /reel' },
     { label: 'npm downloads', value: '4k+', note: 'node-proxylens · promptdeploy · create-vibe-project' },
   ],
@@ -84,7 +86,7 @@ export const site = {
         forWho: 'Teams whose API is slow, expensive or fragile, or who need a platform built right the first time.',
         get: ['API and data design, built on Cloudflare or Google Cloud', 'Scaling, reliability and cloud-cost reviews with the fixes shipped', 'Architecture review with a written plan your team can follow'],
         proof: 'I run the backend and platform for Lingopanda: 3M+ downloads. Google Cloud Professional Cloud Architect.',
-        link: { href: '/#lingopanda', label: 'See the Lingopanda work' },
+        link: { href: '/lingopanda', label: 'See the Lingopanda work' },
       },
       {
         id: 'mvp',
@@ -93,7 +95,7 @@ export const site = {
         forWho: 'Founders who need a first version in front of users, not a six-month build.',
         get: ['One engineer for the whole route: backend, app or web front end, deploy', 'A working product on your own accounts and domain, with the code handed over', 'Scope cut to what proves the idea'],
         proof: "I built Lingopanda's first app alone in 2021: 15k+ downloads before the company was incorporated. PortBar took two days.",
-        link: { href: '/#work', label: 'See products I shipped' },
+        link: { href: '/work', label: 'See products I shipped' },
       },
       {
         id: 'video',

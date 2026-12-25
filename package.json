@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "media": "node scripts/og-notes.mjs && node scripts/media-push.mjs",
+    "resume": "node scripts/resume-pdf.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

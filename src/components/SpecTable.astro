@@ -3,13 +3,13 @@ interface Props {
   rows: { label: string; value: string }[];
   title?: string;
 }
-const { rows, title = 'Specifications' } = Astro.props;
+const { rows, title = 'Facts' } = Astro.props;
 ---
 
 {
   rows.length > 0 && (
     <table class="sheet spec">
-      <caption class="meta">{title}</caption>
+      <caption>{title}</caption>
       <tbody>
         {rows.map((r) => (
           <tr>
@@ -25,13 +25,25 @@ const { rows, title = 'Specifications' } = Astro.props;
 <style>
   .spec {
     max-width: 48rem;
+    margin-top: 0;
   }
   caption {
     text-align: left;
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
   }
   th {
-    width: 14rem;
-    border-top: 1px solid var(--hairline) !important;
+    width: 9rem;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  td {
+    color: var(--ink);
   }
 </style>

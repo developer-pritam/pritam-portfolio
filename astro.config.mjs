@@ -10,12 +10,15 @@ const unlisted = readdirSync('./src/content/notes')
   .filter((f) => JSON.parse(readFileSync(`./src/content/notes/${f}`, 'utf8')).unlisted === true)
   .map((f) => `/blog/${f.replace(/\.json$/, '')}`);
 
+// Old addresses that now only redirect (see public/_redirects): kept out of the sitemap.
+const merged = ['/apps', '/games', '/lab', '/resume', '/now', '/uses', '/colophon'];
+
 export default defineConfig({
   site: 'https://developerpritam.in',
   // Clean URLs without trailing slashes: /work/proxylens → dist/work/proxylens.html
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/brand') && !unlisted.some((u) => page.endsWith(u)) })],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/brand') && !merged.some((m) => page.endsWith(m)) && !unlisted.some((u) => page.endsWith(u)) })],
   markdown: {
     // Code blocks follow the site theme: light tokens by default, dark via CSS variables.
     shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },

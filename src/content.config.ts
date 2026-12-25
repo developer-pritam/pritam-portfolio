@@ -6,7 +6,7 @@ const lineIds = lineOrder as unknown as [LineId, ...LineId[]];
 const spec = z.object({ label: z.string(), value: z.string() });
 
 /**
- * One entry per project ("station"). The schema enforces the publishing rule:
+ * One entry per project. The schema enforces the publishing rule:
  * private products and company work describe features only; a `stack`
  * list is allowed only when `visibility` is `public`.
  */
@@ -15,11 +15,11 @@ const work = defineCollection({
   schema: z
     .object({
       title: z.string(),
-      short: z.string().optional(), // label on the map, when the title is long
-      code: z.string(), // station code, e.g. P-01
+      short: z.string().optional(), // shorter name for tight spots, when the title is long
+      code: z.string(), // internal reference, e.g. P-01 (no longer shown on the site)
       summary: z.string(), // one line, no marketing filler
-      line: z.enum(lineIds), // the line this station sits on
-      alsoOn: z.array(z.enum(lineIds)).default([]), // interchange lines
+      line: z.enum(lineIds), // the kind of project (see `lines` in src/data/site.ts)
+      alsoOn: z.array(z.enum(lineIds)).default([]), // other kinds it touches (no longer shown on the site)
       visibility: z.enum(['public', 'private', 'company']),
       status: z.enum(['live', 'shipped', 'beta', 'wip', 'archived']),
       year: z.number().int(),
@@ -31,7 +31,7 @@ const work = defineCollection({
       video: z.string().optional(), // folder name under /media/brag/
       image: z.string().optional(), // explicit poster path under /public
       featured: z.boolean().default(false),
-      onMap: z.boolean().default(true), // draw as a station on the home map
+      onMap: z.boolean().default(true), // unused since the home map was removed
       order: z.number().default(100),
       // Blog post fields: an entry with `published` is a post at /blog/<id>.
       headline: z.string().optional(), // article title; falls back to `title`

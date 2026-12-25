@@ -18,8 +18,8 @@ export const mediaUrl = (key: string): string | undefined => (files[key] ? `${ma
  * Order: explicit `image` → brag video poster → captured screenshot (public/shots/<id>.png) → none.
  * Missing files simply yield `undefined`, so a card never points at a broken asset.
  */
-export function mediaFor(entry: CollectionEntry<'work'>): { poster?: string; video?: string; vertical: boolean } {
-  const out: { poster?: string; video?: string; vertical: boolean } = { vertical: false };
+export function mediaFor(entry: CollectionEntry<'work'>): { poster?: string; video?: string; vertical: boolean; designed: boolean } {
+  const out: { poster?: string; video?: string; vertical: boolean; designed: boolean } = { vertical: false, designed: false };
   if (entry.data.video) {
     out.poster = mediaUrl(`brag/${entry.data.video}/brag.jpg`);
     out.video = mediaUrl(`brag/${entry.data.video}/brag.mp4`);
@@ -27,7 +27,13 @@ export function mediaFor(entry: CollectionEntry<'work'>): { poster?: string; vid
     // if a vertical one is ever added: cards then show it whole instead of cropping it.
     out.vertical = ([] as string[]).includes(entry.data.video);
   }
+  // `designed`: a poster made for a card (a video's poster or an explicit image). A raw screenshot is fine at the top
+  // of the project's own page but too busy for a card, so lists show those projects as plain rows.
+  out.designed = Boolean(out.poster);
   if (!out.poster && exists(`shots/${entry.id}.png`)) out.poster = `/shots/${entry.id}.png`;
-  if (entry.data.image) out.poster = entry.data.image;
+  if (entry.data.image) {
+    out.poster = entry.data.image;
+    out.designed = true;
+  }
   return out;
 }

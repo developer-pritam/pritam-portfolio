@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
-   Theme: "Interchange". A dark transit-map scheme with a warm signal
-   accent. Each discipline is a line with its own colour; everything
-   else stays quiet so the lines and the project media carry the page.
+   Content styles for the inner pages (/work, /lingopanda, /about, project pages…).
+   Colours, type scale and the page frame come from brand.css; this file adds
+   what long pages need: headings, lists, tables, link rows.
    ------------------------------------------------------------------ */
 :root,
 :root[data-theme='dark'] {
@@ -93,7 +93,7 @@ body {
   font-size: var(--fs-1);
 }
 main {
-  min-width: 0; /* let wide children (the map) scroll instead of widening the page */
+  min-width: 0; /* let wide children scroll instead of widening the page */
 }
 
 h1,
@@ -284,15 +284,6 @@ button {
 .prose {
   max-width: var(--measure);
 }
-.prose h2 {
-  font-size: 0.8rem;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 2.5rem;
-}
 .prose li + li {
   margin-top: 0.3rem;
 }
@@ -322,7 +313,7 @@ button {
   border-color: var(--accent);
 }
 
-/* Departures-board style stats */
+/* Stat tiles */
 .board {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));

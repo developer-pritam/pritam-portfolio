@@ -1,53 +1,45 @@
 ---
+// A project card: poster (and hover video), kind and year, status, one-line summary, links.
+// Used for projects that have a designed poster; the others go in <ProjectRows>.
 import type { CollectionEntry } from 'astro:content';
-import { lines } from '../data/site';
 import { mediaFor } from '../lib/media';
+import { kindLabel, statusLabel, workUrl } from '../lib/work';
 
 interface Props {
   entry: CollectionEntry<'work'>;
 }
 const { entry: e } = Astro.props;
 const m = mediaFor(e);
-const line = lines[e.data.line];
-const href = `/work/${e.id}`;
+const href = workUrl(e);
 ---
 
-<article class="card" style={`--line:${line.color}`}>
-  <a href={href} class="media" data-video={m.video} aria-label={`${e.data.title} — open`}>
-    {
-      m.poster ? (
-        <img src={m.poster} alt="" loading="lazy" decoding="async" width="1600" height="1000" class:list={{ vertical: m.vertical }} />
-      ) : (
-        <div class="placeholder" aria-hidden="true">
-          <span class="big">{e.data.code}</span>
-          <span class="small">{line.short}</span>
-        </div>
-      )
-    }
-    {
-      m.video && (
-        <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" class:list={{ vertical: m.vertical }}>
-          <source src={m.video} type="video/mp4" />
-        </video>
-      )
-    }
-    {m.video && <span class="play meta">▶ hover to play</span>}
-  </a>
+<article class="card">
+  {
+    m.poster && (
+      <a href={href} class="media" data-video={m.video} aria-label={`${e.data.title}: read more`}>
+        <img src={m.poster} alt="" loading="lazy" decoding="async" width="1600" height="900" class:list={{ vertical: m.vertical }} />
+        {m.video && (
+          <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" class:list={{ vertical: m.vertical }}>
+            <source src={m.video} type="video/mp4" />
+          </video>
+        )}
+        {m.video && <span class="play">▶ Hover to play</span>}
+      </a>
+    )
+  }
   <div class="body">
-    <p class="meta meta-line">
-      <span class="code">{e.data.code}</span>
-      <span class="chip" data-status={e.data.status}>{e.data.status}</span>
-      <span>{e.data.year}</span>
-      {e.data.alsoOn.map((o) => <span class="also" style={`--line:${lines[o].color}`}>⇄ {lines[o].short}</span>)}
+    <p class="label">
+      <span>{kindLabel(e)} · {e.data.year}</span>
+      <span class="status" data-status={e.data.status}>{statusLabel[e.data.status]}</span>
     </p>
     <h3><a href={href}>{e.data.title}</a></h3>
     <p class="summary">{e.data.summary}</p>
-    <ul class="links">
-      {e.data.live && <li><a href={e.data.live} rel="noopener">Live ↗</a></li>}
-      {e.data.repo && <li><a href={e.data.repo} rel="noopener">GitHub ↗</a></li>}
-      {e.data.npm && <li><a href={e.data.npm} rel="noopener">npm ↗</a></li>}
-      <li><a href={href}>Details →</a></li>
-    </ul>
+    <p class="card-links">
+      <a href={href}>Read more →</a>
+      {e.data.live && <a href={e.data.live} rel="noopener">Visit ↗</a>}
+      {e.data.repo && <a href={e.data.repo} rel="noopener">GitHub ↗</a>}
+      {e.data.npm && <a href={e.data.npm} rel="noopener">npm ↗</a>}
+    </p>
   </div>
 </article>
 
@@ -67,28 +59,50 @@ const href = `/work/${e.id}`;
       });
     });
   }
+
+  // Touch screens have no hover: play a card's video (muted) while it is the one most in view, and pause it when it
+  // scrolls away, so only one plays at a time. Nothing downloads until a card is on screen, and it stays poster-only
+  // with reduced motion or the browser's data saver on.
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!reduce && !canHover && !saveData && 'IntersectionObserver' in window) {
+    const seen = new Map<Element, number>();
+    let current: HTMLVideoElement | null = null;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) seen.set(e.target, e.intersectionRatio);
+        let best: Element | null = null;
+        for (const [el, ratio] of seen) if (ratio >= 0.6 && (!best || ratio > (seen.get(best) ?? 0))) best = el;
+        const next = best?.querySelector('video') ?? null;
+        if (next === current) return;
+        current?.pause();
+        current?.parentElement?.classList.remove('playing');
+        current = next;
+        if (next) next.play().then(() => next.parentElement?.classList.add('playing')).catch(() => {});
+      },
+      { threshold: [0, 0.3, 0.6, 0.9] },
+    );
+    document.querySelectorAll<HTMLElement>('.card .media[data-video]').forEach((el) => io.observe(el));
+  }
 </script>
 
 <style>
   .card {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-2);
     border: 1px solid var(--hairline);
-    border-top: 4px solid var(--line);
-    border-radius: var(--radius-3);
+    border-radius: var(--r3);
     overflow: hidden;
-    transition: transform 160ms ease, border-color 160ms ease;
+    transition: border-color 160ms ease;
   }
   .card:hover {
-    transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--line) 55%, var(--hairline));
+    border-color: color-mix(in oklab, var(--accent) 55%, var(--hairline));
   }
   .media {
     position: relative;
     display: block;
     aspect-ratio: 16 / 9; /* the videos' shape: full-bleed with nothing cut off the sides */
-    background: var(--surface-2);
+    background: var(--surface);
     overflow: hidden;
   }
   .media img,
@@ -114,62 +128,70 @@ const href = `/work/${e.id}`;
   .play {
     position: absolute;
     right: 0.6rem;
-    bottom: 0.5rem;
-    background: color-mix(in oklab, var(--bg) 70%, transparent);
-    padding: 0.1rem 0.5rem;
+    bottom: 0.6rem;
+    background: color-mix(in oklab, #000 60%, transparent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    font-size: 0.68rem;
-    color: var(--ink);
   }
   .media:hover .play {
     opacity: 0;
   }
-  .placeholder {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-content: center;
-    gap: 0.25rem;
-    text-align: center;
-    background:
-      radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--line) 22%, transparent), transparent 60%),
-      var(--surface-2);
+  /* Touch screens: the video plays by itself in view (see the script), so it shows when playing and the "hover" hint goes. */
+  .media.playing video {
+    opacity: 1;
   }
-  .placeholder .big {
-    font-family: var(--font-mono);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--line);
-  }
-  .placeholder .small {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
+  @media (hover: none) {
+    .play {
+      display: none;
+    }
   }
   .body {
-    padding: 0.9rem 1rem 1rem;
-    display: grid;
-    gap: 0.35rem;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1rem 1.1rem 1.1rem;
   }
-  .body h3 {
-    margin: 0.1rem 0 0;
-    font-size: 1.125rem;
+  .label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0 0 0.5rem;
   }
-  .body h3 a {
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 0.4rem;
+  }
+  h3 a {
+    color: var(--ink);
     text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--accent);
   }
   .summary {
     color: var(--muted);
-    font-size: var(--fs-0);
-    margin: 0;
+    font-size: 0.95rem;
+    margin: 0 0 1rem;
   }
-  .also {
-    color: var(--line);
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+    margin: auto 0 0;
+    font-weight: 600;
+    font-size: 0.92rem;
   }
-  .links {
-    margin-top: 0.4rem;
+  .card-links a {
+    text-decoration: none;
+  }
+  .card-links a:hover {
+    text-decoration: underline;
   }
 </style>

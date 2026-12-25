@@ -9,7 +9,7 @@ year: 2021
 live: https://lingopanda.app
 spec:
   - { label: Downloads, value: "3M+ (2M+ Google Play, 1M+ App Store)" }
-  - { label: Ratings, value: "4.5★ from 96K reviews on Play · 4.8★ from 21K on the App Store" }
+  - { label: Ratings, value: "4.8★ from 21K on the App Store · 4.5★ from 96K reviews on Play" }
   - { label: Recognition, value: "Google Play Accelerator India 2026" }
   - { label: My role, value: "Founding engineer · backend, platform and AI" }
 video: lingopanda
@@ -33,4 +33,4 @@ and the company website.
 ## How we work
 
 Small team, high trust. Most things I build start as a tool for one teammate and become a service for the company.
-The [Lingopanda line](/lingopanda) describes each system at the level of approach and outcome.
+The [Lingopanda page](/lingopanda) describes each system at the level of approach and outcome.

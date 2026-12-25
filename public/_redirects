@@ -1,5 +1,14 @@
 # Pages of the old Next.js site → their new homes.
-/about       /             301
-/projects    /             301
-/experience  /resume       301
-/education   /resume       301
+/projects    /work         301
+/experience  /about        301
+/education   /about        301
+
+# Pages merged on 2026-12-26: Mac apps and the lab into /work; résumé, now, uses and colophon into /about.
+# /games goes to the games site, which holds every game now.
+/apps        /work#apps          301
+/games       https://games.developerpritam.in   301
+/lab         /work#experiments   301
+/resume      /about              301
+/now         /about#now          301
+/uses        /about#uses         301
+/colophon    /about#site         301

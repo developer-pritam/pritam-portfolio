@@ -25,7 +25,9 @@ export const GET: APIRoute = async () => {
     ...sections,
     '## Links',
     ...Object.entries(site.links).map(([k, v]) => `- ${k}: ${v}`),
-    `- resume: ${site.url}/resume`,
+    `- about and résumé: ${site.url}/about`,
+    `- services: ${site.url}/work-with-me`,
+    `- all work: ${site.url}/work`,
     `- lingopanda: ${site.url}/lingopanda`,
     '',
   ].join('\n');

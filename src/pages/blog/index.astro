@@ -8,7 +8,9 @@ import { getFeed, postUrl, formatDate, type FeedItem } from '../../lib/posts';
 
 const posts = await getFeed();
 const [lead, ...rest] = posts;
-const poster = (p: FeedItem) => (p.post ? mediaFor(p.post).poster : p.image);
+// Build logs show their project's poster. Notes get the drawn cover: their share image carries the title again and
+// does not fit the card's shape.
+const poster = (p: FeedItem) => (p.post ? mediaFor(p.post).poster : undefined);
 const kindLabel = { note: 'Cheat sheet', build: 'Build log' } as const;
 const counts = { note: posts.filter((p) => p.kind === 'note').length, build: posts.filter((p) => p.kind === 'build').length };
 

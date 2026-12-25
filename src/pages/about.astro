@@ -1,0 +1,347 @@
+---
+// About: the résumé, certifications, what I'm doing now and what I work with, on one page.
+// It prints as a résumé: the site header and footer and the sections marked .extra are left out on paper
+// (public/pritam-kumar-resume.pdf is this page printed to PDF).
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+
+const years = (t: { from: string; to: string }) => (t.from === t.to ? t.from : `${t.from} – ${t.to}`);
+const month = (ym: string) => new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const nowUpdated = 'December 2026';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: `${site.url}/about`,
+  mainEntity: { '@id': `${site.url}/#person` },
+};
+---
+
+<Base
+  title="About"
+  description="About Pritam Kumar: founding engineer at Lingopanda, backend and platform, Google Cloud Professional Cloud Architect. Experience, certifications and what he is working on now."
+  jsonLd={jsonLd}
+>
+  <header class="head">
+    <div class="who">
+      <Photo size={88} />
+      <div>
+        <h1>{site.name}</h1>
+        <p class="role">{site.role.title} · {site.role.company}</p>
+      </div>
+    </div>
+    <p class="lede">
+      I'm a founding engineer. For five years I've built and run the backend and platform of Lingopanda, a
+      language-learning app with 3M+ downloads, and on the side I ship products of my own. I take on consulting and
+      freelance projects alongside it.
+    </p>
+    <ul class="contacts">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.links.linkedin}>LinkedIn</a></li>
+      <li><a href={site.links.github}>GitHub</a></li>
+      <li>{site.location}</li>
+      <li class="paper">{site.url.replace('https://', '')}</li>
+    </ul>
+    <p class="actions">
+      <a class="btn primary" href="/pritam-kumar-resume.pdf" download>Download résumé (PDF)</a>
+      <a class="btn ghost" href="/work-with-me">Work with me</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Experience</h2>
+    <ul class="timeline">
+      {
+        site.timeline.map((t) => (
+          <li>
+            <span class="when">{years(t)}</span>
+            <div>
+              <p class="what">
+                <strong>{t.title}</strong> · {t.org}
+              </p>
+              <p class="note">{t.note}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>At Lingopanda</h2>
+    <p>
+      I built the first version of the app alone in 2021, before the company was incorporated; it helped close the
+      pre-seed round. Since 2022 I've owned the backend that serves AI conversation practice, pronunciation feedback
+      and speech, plus the platform behind it: the AI gateway, single sign-on for internal tools, an AI operations
+      agent with human-approved changes, real-time voice services, and the marketing site. The app has passed 3M+
+      downloads with a 4.8★ rating on the App Store and 4.5★ on Google Play.{' '}
+      <a class="screen" href="/lingopanda">Everything I built there →</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>What I can do, with examples</h2>
+    <ul class="can">
+      <li>Take a voice feature from microphone to production: <a href="/work/ai-tutor-voice">AI tutor voice</a>, <a href="/work/peer-calls">peer calls</a>.</li>
+      <li>Run sign-in and access for a company's internal tools: <a href="/work/pingohub">Pingohub</a>.</li>
+      <li>Put an LLM in front of production data safely: <a href="/work/ops-agent">operations agent</a>, <a href="/work/ai-gateway">AI gateway</a>.</li>
+      <li>Ship a paid product end to end: <a href="/work/proxylens">ProxyLens</a>, <a href="/work/sql-actually">SQL, Actually</a>, <a href="/work/marriage-biodata">Marriage Biodata Maker</a>.</li>
+      <li>Automate short-form video from topic to finished render: <a href="/work/reel">/reel</a>, <a href="/work/reel-studio">Reel Studio</a>.</li>
+      <li>Build native Mac software: <a href="/work#apps">three apps</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Certifications</h2>
+    <ul class="timeline">
+      {
+        site.certifications.map((c) => (
+          <li>
+            <span class="when">{month(c.issued)}</span>
+            <div>
+              <p class="what">
+                <a href={c.url}>{c.name}</a>
+              </p>
+              <p class="note">Valid to {month(c.expires)}</p>
+            </div>
+          </li>
+        ))
+      }
+      <li>
+        <span class="when">2024 – 2026</span>
+        <div>
+          <p class="what">{site.skillBadges.length} Google Cloud skill badges</p>
+          <p class="note">Cloud Run, Kubernetes, Terraform, networking and agents. <a href={site.links.credly}>All on Credly</a>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2023</span>
+        <div>
+          <p class="what">Winner, Solana track at TecHacks 3.0</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="timeline">
+      {
+        site.education.map((e) => (
+          <li>
+            <span class="when">{e.years.replace('–', ' – ')}</span>
+            <div>
+              <p class="what">
+                <strong>{e.degree}</strong>
+              </p>
+              <p class="note">{e.school}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="extra" id="now">
+    <h2>Now <span>Updated {nowUpdated}</span></h2>
+    <ul class="can">
+      <li>Lingopanda: the backend, the AI operations agent and the gateway that routes the app's model traffic.</li>
+      <li><a href="/work/proxylens">ProxyLens</a>: hosted proxy mode and team features.</li>
+      <li><a href="/work/reel-studio">Reel Studio</a>: the back office for short-video creators, invite only while in beta.</li>
+      <li>Consulting and freelance projects. <a href="/work-with-me">What I take on →</a></li>
+    </ul>
+  </section>
+
+  <section class="extra" id="uses">
+    <h2>What I work with</h2>
+    <ul class="can">
+      <li>Cloudflare for anything at the edge; Google Cloud Run for anything that needs a container.</li>
+      <li>Firebase and Postgres for data; Mixpanel for product analytics.</li>
+      <li>Hono for HTTP, Astro for sites, Swift for Mac apps.</li>
+      <li>VS Code with Claude Code, and my own skills and plugins for it (<a href="/work/reel">/reel</a> is one).</li>
+      <li>A Mac mini at home that never sleeps: it runs long jobs, video renders and iOS builds.</li>
+    </ul>
+  </section>
+
+  <section class="extra" id="site">
+    <h2>This site</h2>
+    <p>
+      Built with Astro as plain static pages and served from Cloudflare. No analytics, cookies or tracking. The short
+      project videos are made from code with my own <a href="/work/reel">/reel</a> tooling. I use AI coding agents every
+      day, including here; the decisions and the mistakes are mine. There is also an <a href="/llms.txt">llms.txt</a> for
+      machine readers.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .who h1 {
+    font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    margin: 0 0 0.5rem;
+  }
+  .role {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--fs-1);
+  }
+  .lede {
+    font-size: var(--fs-2);
+    line-height: 1.45;
+    max-width: 54ch;
+    margin: 0 0 1.25rem;
+  }
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    max-width: none;
+  }
+  section {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--hairline);
+    scroll-margin-top: 70px;
+  }
+  section h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.9rem;
+    font-size: var(--fs-3);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0 0 1rem;
+  }
+  section h2 span {
+    font-size: var(--fs-0);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  section > p {
+    max-width: 72ch;
+    margin: 0;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 0.2rem 1.5rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .timeline li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .when {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .what {
+    margin: 0;
+    max-width: none;
+  }
+  .note {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 68ch;
+  }
+  .can {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    max-width: 72ch;
+  }
+  @media (max-width: 560px) {
+    .timeline li {
+      grid-template-columns: 1fr;
+    }
+    .who {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+  }
+
+  /* On paper this page is the résumé: one A4 sheet, no buttons, no site-only sections or links. */
+  .paper {
+    display: none;
+  }
+  @media print {
+    .extra,
+    .actions,
+    .screen {
+      display: none;
+    }
+    .paper {
+      display: list-item;
+    }
+    .who {
+      margin-bottom: 0.7rem;
+    }
+    .who :global(img) {
+      width: 54px;
+      height: 54px;
+    }
+    .who h1 {
+      font-size: 1.9rem;
+      margin-bottom: 0.25rem;
+    }
+    .lede {
+      font-size: 1rem;
+      max-width: none;
+      margin-bottom: 0.6rem;
+    }
+    section {
+      margin-top: 0.9rem;
+      padding-top: 0.5rem;
+    }
+    section h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+    section > p,
+    .can,
+    .note {
+      max-width: none;
+    }
+    .timeline li {
+      padding: 0.3rem 0;
+      break-inside: avoid;
+    }
+    .can {
+      gap: 0.15rem;
+    }
+  }
+</style>

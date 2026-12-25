@@ -3,8 +3,10 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import StationGrid from '../../components/StationGrid.astro';
-import { site, lines } from '../../data/site';
+import ProjectRows from '../../components/ProjectRows.astro';
+import { site } from '../../data/site';
 import { mediaFor } from '../../lib/media';
+import { kindLabel, sectionOf, statusLabel } from '../../lib/work';
 
 export async function getStaticPaths() {
   const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -14,16 +16,21 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
-const line = lines[d.line];
 const m = mediaFor(entry);
 const showStack = d.visibility === 'public' && d.stack && d.stack.length > 0;
+const section = sectionOf(entry);
+const company = d.visibility === 'company';
 
+// "More like this" and the previous / next links stay inside the project's own list: company work with company work,
+// my own projects with my own projects.
 const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const sameLine = all.filter((e) => e.data.line === d.line && e.id !== entry.id);
-const idx = all.findIndex((e) => e.id === entry.id);
-const prev = all[idx - 1];
-const next = all[idx + 1];
-const nextStations = sameLine.slice(0, 3);
+const peers = all.filter((e) => (e.data.visibility === 'company') === company);
+const idx = peers.findIndex((e) => e.id === entry.id);
+const prev = peers[idx - 1];
+const next = peers[idx + 1];
+const sameKind = peers.filter((e) => e.id !== entry.id && (company || e.data.line === d.line));
+const more = [...sameKind.filter((e) => mediaFor(e).designed), ...sameKind.filter((e) => !mediaFor(e).designed)].slice(0, 3);
+const moreAsCards = more.every((e) => mediaFor(e).designed);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,39 +45,36 @@ const jsonLd = {
 ---
 
 <Base title={d.title} description={d.summary} type="article" jsonLd={jsonLd} image={m.poster}>
-  <article style={`--line:${line.color}`}>
-    <header class="station-head">
-      <div class="track" aria-hidden="true">
-        <span class="stop"></span>
-      </div>
-      <div class="text">
-        <p class="meta meta-line">
-          <span class="code">{d.code}</span>
-          <a href={`/#${d.line}`} class="line-name">{line.name}</a>
-          {d.alsoOn.map((o) => <a href={`/#${o}`} class="line-name" style={`--line:${lines[o].color}`}>⇄ {lines[o].name}</a>)}
-        </p>
-        <h1>{d.title}</h1>
-        <p class="summary">{d.summary}</p>
-        <p class="meta meta-line">
-          <span class="chip" data-status={d.status}>{d.status}</span>
-          <span>{d.year}</span>
-          {d.visibility === 'company' && <span>· built at Lingopanda</span>}
-          {d.visibility === 'private' && <span>· product, closed source</span>}
-          {d.visibility === 'public' && d.repo && <span>· open source</span>}
-        </p>
-        <ul class="links">
-          {d.live && <li><a href={d.live} rel="noopener">Live ↗</a></li>}
-          {d.repo && <li><a href={d.repo} rel="noopener">GitHub ↗</a></li>}
-          {d.npm && <li><a href={d.npm} rel="noopener">npm ↗</a></li>}
-        </ul>
-        {
-          showStack && (
-            <p class="meta stack">
-              <span>Stack</span> {d.stack!.join(' · ')}
-            </p>
-          )
-        }
-      </div>
+  <article>
+    <header class="head">
+      <p class="crumbs label">
+        <a href={company ? '/lingopanda' : '/work'}>{company ? 'Lingopanda' : 'Work'}</a>
+        {!company && (
+          <>
+            <span aria-hidden="true">/</span>
+            <a href={section.href}>{section.label}</a>
+          </>
+        )}
+      </p>
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+      <p class="facts-line">
+        <span class="status" data-status={d.status}>{statusLabel[d.status]}</span>
+        <span>{kindLabel(entry)} · {d.year}</span>
+        {d.visibility === 'company' && <span>Built at Lingopanda</span>}
+        {d.visibility === 'private' && <span>Closed source</span>}
+        {d.visibility === 'public' && d.repo && <span>Open source</span>}
+      </p>
+      {
+        (d.live || d.repo || d.npm) && (
+          <p class="actions">
+            {d.live && <a class="btn primary" href={d.live} rel="noopener">Visit ↗</a>}
+            {d.repo && <a class="btn ghost" href={d.repo} rel="noopener">GitHub ↗</a>}
+            {d.npm && <a class="btn ghost" href={d.npm} rel="noopener">npm ↗</a>}
+          </p>
+        )
+      }
+      {showStack && <p class="stack"><span>Built with</span> {d.stack!.join(' · ')}</p>}
     </header>
 
     {
@@ -79,7 +83,7 @@ const jsonLd = {
           <video controls preload="metadata" playsinline poster={m.poster}>
             <source src={m.video} type="video/mp4" />
           </video>
-          <figcaption class="meta">{d.title} — short launch video</figcaption>
+          <figcaption class="label">{d.title}, a short video</figcaption>
         </figure>
       ) : (
         m.poster && (
@@ -95,91 +99,98 @@ const jsonLd = {
         <Content />
       </div>
       <aside>
-        <SpecTable rows={d.spec} />
+        <SpecTable rows={d.spec} title="Facts" />
       </aside>
     </div>
 
     {
-      nextStations.length > 0 && (
-        <section class="section">
-          <h2>
-            <span class="swatch" />
-            Next stations on the {line.short} line
-          </h2>
-          <StationGrid entries={nextStations} />
+      more.length > 0 && (
+        <section class="more">
+          <h2>{company ? 'More from Lingopanda' : `More ${section.label.toLowerCase()}`}</h2>
+          {moreAsCards ? <StationGrid entries={more} /> : <ProjectRows entries={more} kind={!company} />}
         </section>
       )
     }
 
-    <nav class="pager" aria-label="Other stations">
+    <nav class="pager" aria-label="Other projects">
       {prev ? <a href={`/work/${prev.id}`}>← {prev.data.title}</a> : <span />}
-      <a href="/">Map</a>
+      <a href={company ? '/lingopanda' : '/work'}>{company ? 'All Lingopanda work' : 'All work'}</a>
       {next ? <a href={`/work/${next.id}`}>{next.data.title} →</a> : <span />}
     </nav>
   </article>
 </Base>
 
 <style>
-  .station-head {
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    gap: 1.25rem;
-    padding-block: 2rem 1.5rem;
+  .head {
+    padding-bottom: 2rem;
   }
-  .track {
-    position: relative;
-    background: var(--line);
-    border-radius: 999px;
-    width: 10px;
-    justify-self: center;
+  .crumbs {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
   }
-  .stop {
-    position: absolute;
-    left: 50%;
-    top: 3.2rem;
-    width: 20px;
-    height: 20px;
-    border-radius: 999px;
-    background: var(--bg);
-    border: 4px solid var(--ink);
-    transform: translateX(-50%);
-  }
-  .line-name {
-    color: var(--line);
+  .crumbs a {
+    color: var(--muted);
     text-decoration: none;
-    font-weight: 600;
   }
-  .station-head h1 {
+  .crumbs a:hover {
+    color: var(--accent);
+  }
+  .head h1 {
     font-size: var(--fs-4);
     font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 0.4rem 0 0.6rem;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    margin: 0 0 1rem;
   }
   .summary {
     font-size: var(--fs-2);
-    line-height: 1.3;
-    max-width: 40ch;
-    margin: 0 0 0.75rem;
+    line-height: 1.4;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0 0 1.25rem;
+  }
+  .facts-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .facts-line > span + span::before {
+    content: '·';
+    margin: 0 0.6rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.5rem 0 0;
+    max-width: none;
   }
   .stack {
-    margin-top: 0.75rem;
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: none;
   }
   .stack span {
-    color: var(--line);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.7rem;
+    color: var(--ink);
+    font-weight: 600;
+    margin-right: 0.4rem;
   }
   .hero-media {
-    margin: 0 0 2rem;
+    margin: 0 0 2.5rem;
   }
   .hero-media video,
   .hero-media img {
     width: 100%;
     max-height: 72vh;
-    background: var(--surface-2);
+    background: var(--surface);
     border: 1px solid var(--hairline);
-    border-radius: var(--radius-3);
+    border-radius: var(--r3);
     object-fit: contain;
   }
   .hero-media.vertical video {
@@ -188,27 +199,61 @@ const jsonLd = {
     margin-inline: auto;
   }
   .hero-media figcaption {
-    margin-top: 0.4rem;
+    margin-top: 0.5rem;
   }
   .columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
-    gap: var(--gutter);
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: start;
+  }
+  /* The write-up's first heading lines up with the facts beside it. */
+  .columns .prose > :global(:first-child) {
+    margin-top: 0;
   }
   @media (max-width: 820px) {
     .columns {
       grid-template-columns: 1fr;
     }
   }
+  .more {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--hairline);
+  }
+  .more h2 {
+    font-size: var(--fs-3);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 0 0 0.5rem;
+  }
   .pager {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     gap: 1rem;
     margin-top: 3rem;
-    padding-top: 1rem;
+    padding-top: 1.1rem;
     border-top: 1px solid var(--hairline);
-    font-family: var(--font-mono);
-    font-size: var(--fs-0);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .pager a {
+    text-decoration: none;
+  }
+  .pager a:hover {
+    text-decoration: underline;
+  }
+  .pager > :last-child {
+    text-align: right;
+  }
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pager > :nth-child(2) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      text-align: center;
+    }
   }
 </style>

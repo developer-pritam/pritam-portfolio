@@ -1,26 +1,33 @@
 ---
 title: Knight Duel
 code: G-01
-summary: A two-player browser game with real-time rooms. Share a link, play a friend.
+summary: "Two knights share one board, and every square a knight leaves is gone. Play a stranger, a friend or the bot."
 line: games
-visibility: private
+visibility: public
 status: live
 year: 2026
-live: https://mini-games.developerpritam.workers.dev
+live: https://games.developerpritam.in/knight-duel/
+repo: https://github.com/developer-pritam/games
+stack: [Cloudflare Workers, Durable Objects, WebSockets, TypeScript]
 spec:
-  - { label: Players, value: "Two, over a shared room link" }
+  - { label: Players, value: "Two: quick match, a friend's link or the bot" }
   - { label: Install, value: "None, runs in the browser" }
-  - { label: Latency, value: "Rooms live at the edge, close to both players" }
+  - { label: Turn clock, value: "30 seconds a move" }
 featured: false
 order: 120
 ---
 
 ## What it does
 
-Open the link, send it to someone, play. Each room is its own small real-time server that both players connect to,
-so moves arrive in a few milliseconds and a dropped connection rejoins the same room.
+Two knights share an 8×8 board. Each move is a normal knight's jump, and the square you leave is removed. The player
+with no square left to jump to loses, so a game is short and never drawn.
+
+## How you play it
+
+Quick match pairs you with another player; if nobody arrives within 10 seconds, a bot named "Bot" takes the seat. A
+friend's link opens a private room. The server checks every move, runs the turn clock and gives a dropped player 20
+seconds to come back to the same seat.
 
 ## Status
 
-Playable. It is the first game in a "mini games" shell that is meant to hold more; the shell exists, the other games
-do not yet.
+Live on the [games site](/work/games), next to seven other games.
