@@ -14,7 +14,7 @@ const targets = {
   'browser-picker': 'https://browserpicker.developerpritam.in',
   'create-vibe-project': 'https://vibestack.developerpritam.in',
   traincheck: 'https://train-seat-checker.developerpritam.in',
-  'knight-duel': 'https://mini-games.developerpritam.workers.dev',
+  'knight-duel': 'https://games.developerpritam.in/knight-duel/',
   'gcp-pca-guide': 'https://gcp-pca-exam.developerpritam.in',
   lingopanda: 'https://lingopanda.app',
   website: 'https://lingopanda.app',
