@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code Lyrics: turn song lyrics into a code video</title>
+<meta name="description" content="Paste timestamped lyrics and get a video of them typed as code on an editor floating in space. Made in your browser; nothing is uploaded.">
+<meta name="theme-color" content="#05070f">
+<style>
+@font-face{font-family:'JetBrains Mono';src:url('mono.ttf');font-weight:100 800;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#05070f;--card:#0c1020;--line:#1c2340;--ink:#e8ecff;--dim:#8793b8;--cyan:#6fd3ff;--pink:#ff7ac6;--gold:#ffd76a;color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1060px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:18px}
+#stage{position:relative;justify-self:center;width:min(100%,calc(58vh*9/16));min-width:220px}
+#view{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#020409;border:1px solid var(--line)}
+#bar{display:flex;align-items:center;gap:10px;margin-top:8px}
+#bar button{flex:none;width:40px;height:40px;border-radius:50%;font-size:14px;padding:0}
+#seek{flex:1;accent-color:var(--cyan);min-width:0}
+#clock{font:500 12px 'JetBrains Mono',monospace;color:var(--dim);white-space:nowrap}
+h1{font:700 22px/1.2 'JetBrains Mono',monospace;letter-spacing:-.3px}
+h1 i{font-style:normal;color:var(--pink)} h1 b{color:var(--cyan)} h1 u{text-decoration:none;color:var(--gold)}
+.sub{color:var(--dim);margin:4px 0 14px}
+label.t{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13px;margin:12px 0 6px}
+label.t span{font:500 11.5px 'JetBrains Mono',monospace;color:var(--dim)}
+textarea,input[type=text],select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 13px/1.55 'JetBrains Mono',ui-monospace,Menlo,monospace;outline:none}
+textarea{height:190px;resize:vertical;white-space:pre;overflow:auto}
+textarea:focus,input:focus,select:focus{border-color:#3b4a86}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+button,.pick{font:600 14px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#141a33;border:1px solid var(--line);border-radius:10px;padding:13px 12px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+button:active,.pick:active{transform:translateY(1px)}
+button.go{background:linear-gradient(135deg,#6fd3ff,#b98cff);color:#06101e;border:0}
+.pick{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pick input{display:none}
+#status{margin-top:12px;font-size:13px;color:var(--dim);min-height:19px}
+#status.bad{color:#ffb86b}
+#result{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#result video{display:block;width:100%;max-height:60vh;border-radius:10px;background:#000}
+#save{display:block;text-decoration:none}
+#tapper{display:none}
+.tapping #tapper{display:block;position:fixed;inset:0;z-index:5;background:rgba(3,5,12,.94);padding:22px;text-align:center}
+#tapCount{font:500 13px 'JetBrains Mono',monospace;color:var(--dim);margin-top:8vh}
+#tapLine{font:700 22px/1.35 'JetBrains Mono',monospace;margin:18px 0 26px;min-height:60px}
+#tapPad{width:min(100%,420px);height:38vh;font-size:20px;border-radius:22px;background:#141a33}
+#tapper p{color:var(--dim);font-size:13px;margin-top:16px}
+#tapper #tap2{margin-top:14px;width:min(100%,420px)}
+.busy #panel button:not(#play),.busy #panel textarea,.busy #panel select,.busy #panel input,.busy #panel .pick{opacity:.45;pointer-events:none}
+footer{margin-top:20px;font-size:12.5px;color:var(--dim)} footer a{color:var(--cyan)}
+@media(min-width:820px){main{grid-template-columns:minmax(260px,400px) 1fr;align-items:start;padding-top:28px;gap:34px}#stage{width:min(100%,calc((100vh - 120px)*9/16));position:sticky;top:20px}textarea{height:260px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <section id="stage">
+    <canvas id="view" width="1080" height="1920"></canvas>
+    <div id="bar"><button id="play" aria-label="Play">&#9654;</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="clock">0:00</span></div>
+  </section>
+  <section id="panel">
+    <h1><i>code</i>.<b>lyrics</b><u>()</u></h1>
+    <p class="sub">Timestamped lyrics in, a code video out. Every video gets its own camera moves.</p>
+    <label class="t" for="lyrics">Lyrics <span>[mm:ss.xx] one line each</span></label>
+    <textarea id="lyrics" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="row">
+      <label class="pick"><input type="file" id="song" accept="audio/*,video/mp4,.mp3,.m4a,.wav,.aac,.ogg"><span id="songName">Add your song (optional)</span></label>
+      <button id="tap">Tap timing</button>
+    </div>
+    <div class="row">
+      <select id="style" aria-label="Code style"><option value="py">Python</option><option value="js">JavaScript</option><option value="raw">As written</option></select>
+      <input type="text" id="name" value="song" maxlength="24" spellcheck="false" aria-label="File name">
+    </div>
+    <div class="row">
+      <button id="shuffle">Shuffle animation</button>
+      <button id="make" class="go">Make video</button>
+    </div>
+    <p id="status"></p>
+    <div id="result" hidden>
+      <video id="out" controls playsinline loop></video>
+      <div class="row"><a id="save" class="pick go" style="background:linear-gradient(135deg,#6fd3ff,#b98cff);color:#06101e;border:0">Download</a><button id="share">Share</button></div>
+    </div>
+    <footer>Runs in your browser: the lyrics and the song never leave this device. Use music you have the rights to.<br>Made by <a href="https://www.instagram.com/developerpritam/" target="_blank" rel="noopener">@developerpritam</a> · <a href="https://github.com/developer-pritam/code-lyrics" target="_blank" rel="noopener">Source</a></footer>
+  </section>
+</main>
+<div id="tapper"><div id="tapCount"></div><div id="tapLine"></div><button id="tapPad">TAP</button><p>Tap (or press space) the moment each line starts.</p><button id="tap2" onclick="document.getElementById('tap').click()">Done</button></div>
+<script src="engine.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
