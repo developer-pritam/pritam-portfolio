@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snake AI: watch it learn, then try to beat it</title>
+<meta name="description" content="A small AI that learned a snake game from nothing but plus ten for eating and minus ten for dying. Watch four stages of its training, then play against its record.">
+<meta name="theme-color" content="#0f1013">
+<style>
+  :root {
+    --bg: #0f1013; --panel: #17191e; --line: #262a31; --text: #e9ebef; --muted: #8b919c;
+    --mint: #3fe0a8; --red: #ff5a52; --amber: #ffb84a; --board: #11151b; --grid: #1b212a;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 440px; padding: 14px 16px calc(28px + env(safe-area-inset-bottom)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  h1 { font-size: 19px; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header a { font-size: 14px; }
+
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+  .seg button { appearance: none; border: 0; background: none; color: var(--muted); font: 500 14px var(--sans); padding: 8px 6px; border-radius: 7px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: #2a2e36; color: var(--text); }
+  .seg.small button { font-size: 13px; padding: 6px 10px; }
+
+  .stage { margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; }
+  .hud { display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--mono); margin-bottom: 8px; }
+  .hud small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hud b { font-size: 14px; font-weight: 600; }
+  .hud .score b { font-size: 26px; line-height: 1; }
+  .hud .score { text-align: right; }
+  #state.dead { color: var(--red); }
+  .boardwrap { position: relative; }
+  canvas { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 8px; background: var(--board); touch-action: none; }
+  #overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 20px; background: rgba(12, 14, 18, 0.88); border-radius: 8px; font-size: 15px; line-height: 1.45; cursor: pointer; }
+  #overlay b { display: block; font-size: 19px; margin-bottom: 4px; }
+  #overlay.on { display: flex; }
+
+  .sees { display: none; margin-top: 10px; gap: 12px; font-family: var(--mono); }
+  .sees.on { display: flex; }
+  .sees div { display: flex; flex-direction: column; gap: 5px; }
+  .sees span { display: flex; gap: 3px; }
+  .sees i { width: 17px; height: 12px; border-radius: 3px; background: #242830; }
+  .sees small { color: var(--muted); font-size: 10.5px; }
+
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  label.check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); cursor: pointer; }
+  label.check input { width: 16px; height: 16px; accent-color: var(--mint); margin: 0; }
+
+  .list { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .list button { appearance: none; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 10px 12px 11px 38px; cursor: pointer; position: relative; font-family: var(--sans); }
+  .list button:first-child { border-top: 0; }
+  .list button::before { content: ""; position: absolute; left: 13px; top: 14px; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #4a505b; }
+  .list button[aria-pressed="true"]::before { border-color: var(--mint); background: var(--mint); box-shadow: inset 0 0 0 2.5px var(--panel); }
+  .list b { display: block; font-size: 14.5px; font-weight: 600; }
+  .list span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .stats div { padding: 9px 12px 10px; border-left: 1px solid var(--line); }
+  .stats div:first-child { border-left: 0; }
+  .stats small { display: block; color: var(--muted); font-size: 11.5px; }
+  .stats b { font: 600 19px var(--mono); }
+
+  .pad { display: none; margin: 14px auto 0; width: 190px; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pad button { appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); height: 52px; border-radius: 10px; font-size: 18px; touch-action: manipulation; }
+  .pad button:active { background: #2a2e36; }
+  @media (pointer: coarse) { .play .pad { display: grid; } }
+
+  p.note { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 14px 2px 0; }
+  p.note b { color: var(--text); font-weight: 600; }
+  .ai-only, .play-only { display: none; }
+  .ai .ai-only { display: block; }
+  .ai .row.ai-only { display: flex; }
+  .play .play-only { display: block; }
+  .play .stats.play-only, .ai .stats.ai-only { display: grid; }
+</style>
+</head>
+<body>
+<main id="app" class="ai">
+  <header>
+    <h1>Snake AI</h1>
+    <a href="https://github.com/developer-pritam/snake-ai">Code on GitHub</a>
+  </header>
+
+  <div class="seg" id="mode">
+    <button data-mode="ai" aria-pressed="true">Watch the AI</button>
+    <button data-mode="play" aria-pressed="false">Play it yourself</button>
+  </div>
+
+  <div class="stage">
+    <div class="hud">
+      <div><small id="label">After 400 games</small><b id="state">playing</b></div>
+      <div class="score"><small>Score</small><b id="score">0</b></div>
+    </div>
+    <div class="boardwrap">
+      <canvas id="board" width="720" height="960"></canvas>
+      <div id="overlay"></div>
+    </div>
+    <div class="sees" id="sees"></div>
+  </div>
+
+  <div class="row ai-only">
+    <div class="seg small" id="speed">
+      <button data-speed="1" aria-pressed="true">1×</button>
+      <button data-speed="4" aria-pressed="false">4×</button>
+      <button data-speed="20" aria-pressed="false">20×</button>
+    </div>
+    <label class="check"><input type="checkbox" id="show"> Show what it sees</label>
+  </div>
+
+  <div class="list ai-only" id="stages">
+    <button data-stage="start" aria-pressed="false"><b>Before training</b><span>1,923 random numbers. It has never played.</span></button>
+    <button data-stage="circles" aria-pressed="false"><b>After 50 games</b><span>One second of training. It found out that going in circles is safe.</span></button>
+    <button data-stage="near" aria-pressed="true"><b>After 400 games</b><span>28 seconds of training. It sees only the 3 squares next to its head.</span></button>
+    <button data-stage="far" aria-pressed="false"><b>With more sight</b><span>Same 400 games. It also sees how much open space each move leads to.</span></button>
+  </div>
+
+  <div class="stats ai-only" id="aistats">
+    <div><small>Games</small><b id="sGames">0</b></div>
+    <div><small>Average</small><b id="sAvg">0</b></div>
+    <div><small>Best</small><b id="sBest">0</b></div>
+  </div>
+
+  <div class="pad" id="pad">
+    <span></span><button data-d="0" aria-label="Up">↑</button><span></span>
+    <button data-d="3" aria-label="Left">←</button><button data-d="2" aria-label="Down">↓</button><button data-d="1" aria-label="Right">→</button>
+  </div>
+
+  <div class="stats play-only">
+    <div><small>Your best</small><b id="yBest">0</b></div>
+    <div><small>AI's average</small><b>42</b></div>
+    <div><small>AI's record</small><b>75</b></div>
+  </div>
+
+  <p class="note ai-only">Nobody told it the rules. It gets <b>+10</b> when it eats and <b>−10</b> when it dies, and after every move the numbers that chose that move are adjusted. Every game here is played live in your browser by the trained numbers.</p>
+  <p class="note play-only">Arrow keys, W A S D or swipe. Same board and same rules as the AI gets. Its best score in training is <b>75</b>.</p>
+</main>
+
+<script src="brains.js?v=1"></script>
+<script src="snake.js?v=1"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const app = $('app'), cv = $('board'), ctx = cv.getContext('2d');
+  const C = cv.width / W;                                  // one square, in canvas pixels
+  const STAGES = { start: 'Before training', circles: 'After 50 games', near: 'After 400 games', far: 'With more sight' };
+  const WHY = { wall: 'hit the wall', self: 'hit itself', starved: 'starved', won: 'filled the board' };
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const MINT = css('--mint'), RED = css('--red'), AMBER = css('--amber');
+
+  let mode = 'ai', stage = 'near', speed = 1, show = false;
+  let game = new Game(true), waiting = 0, clock = 0, last = 0;
+  let started = false, queue = [];
+  const stats = {};
+  let yourBest = 0;
+  try { yourBest = +localStorage.getItem('snake-ai-best') || 0; } catch (e) {}
+
+  // ---------- drawing ----------
+  function draw() {
+    const dead = game.dead && game.dead !== 'won';
+    ctx.fillStyle = dead ? '#3a1719' : css('--board');
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = dead ? '#4a2023' : css('--grid');
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 1; i < W; i++) { ctx.moveTo(i * C, 0); ctx.lineTo(i * C, cv.height); }
+    for (let i = 1; i < H; i++) { ctx.moveTo(0, i * C); ctx.lineTo(cv.width, i * C); }
+    ctx.stroke();
+
+    const far = stage === 'far';
+    const seeing = mode === 'ai' && show && !game.dead;
+    if (seeing) {
+      const next = nextSquares(game);
+      next.forEach(([x, y]) => {
+        const bad = game.blocked(x, y);
+        if (x < 0 || y < 0 || x >= W || y >= H) return;
+        ctx.fillStyle = bad ? 'rgba(255,90,82,0.38)' : 'rgba(63,224,168,0.22)';
+        ctx.fillRect(x * C + 4, y * C + 4, C - 8, C - 8);
+        if (far && !bad) {
+          ctx.fillStyle = '#e9ebef';
+          ctx.font = '600 ' + Math.round(C * 0.3) + 'px ui-monospace, Menlo, monospace';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(Math.round(room(game, x, y) * 100) + '%', (x + 0.5) * C, (y + 0.5) * C);
+        }
+      });
+      if (game.food) {
+        ctx.strokeStyle = 'rgba(255,184,74,0.7)'; ctx.lineWidth = 3; ctx.setLineDash([10, 10]);
+        ctx.beginPath();
+        ctx.moveTo((game.body[0][0] + 0.5) * C, (game.body[0][1] + 0.5) * C);
+        ctx.lineTo((game.food[0] + 0.5) * C, (game.food[1] + 0.5) * C);
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+    }
+
+    if (game.food) {
+      const fx = (game.food[0] + 0.5) * C, fy = (game.food[1] + 0.5) * C;
+      ctx.fillStyle = 'rgba(255,184,74,0.2)'; ctx.beginPath(); ctx.arc(fx, fy, C * 0.5, 0, 7); ctx.fill();
+      ctx.fillStyle = AMBER; ctx.beginPath(); ctx.arc(fx, fy, C * 0.26, 0, 7); ctx.fill();
+    }
+
+    ctx.strokeStyle = dead ? RED : MINT;
+    ctx.lineWidth = C * 0.62; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    game.body.forEach(([x, y], i) => { const px = (x + 0.5) * C, py = (y + 0.5) * C; if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py); });
+    ctx.stroke();
+
+    const hx = (game.body[0][0] + 0.5) * C, hy = (game.body[0][1] + 0.5) * C;
+    if (dead) {
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = C * 0.14;
+      ctx.beginPath(); ctx.moveTo(hx - C * 0.26, hy - C * 0.26); ctx.lineTo(hx + C * 0.26, hy + C * 0.26);
+      ctx.moveTo(hx + C * 0.26, hy - C * 0.26); ctx.lineTo(hx - C * 0.26, hy + C * 0.26); ctx.stroke();
+    } else {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hx, hy, C * 0.19, 0, 7); ctx.fill();
+    }
+
+    $('score').textContent = game.score;
+    const st = $('state');
+    st.textContent = game.dead ? WHY[game.dead] : (mode === 'play' && !started ? 'ready' : 'playing');
+    st.className = dead ? 'dead' : '';
+    if (seeing) drawInputs(look(game, far));
+  }
+
+  // The row of little squares under the board: the exact numbers the AI is given.
+  function buildInputs() {
+    const groups = [['danger', 3], ['heading', 4], ['food', 4]];
+    if (stage === 'far') groups.push(['space', 3]);
+    $('sees').innerHTML = groups.map(([name, n]) => '<div><span>' + '<i></i>'.repeat(n) + '</span><small>' + name + '</small></div>').join('');
+  }
+  function drawInputs(s) {
+    const cells = $('sees').querySelectorAll('i');
+    s.forEach((v, i) => {
+      if (!cells[i]) return;
+      const col = i < 3 ? '255,90,82' : i < 7 ? '63,224,168' : i < 11 ? '255,184,74' : '140,170,255';
+      cells[i].style.background = v > 0 ? 'rgba(' + col + ',' + (0.25 + 0.75 * v).toFixed(2) + ')' : '';
+    });
+  }
+
+  // ---------- the AI plays ----------
+  function aiStats() {
+    const s = stats[stage] || (stats[stage] = { games: 0, total: 0, best: 0 });
+    $('sGames').textContent = s.games;
+    $('sAvg').textContent = s.games ? (s.total / s.games).toFixed(1) : '0';
+    $('sBest').textContent = s.best;
+  }
+  function aiTick() {
+    if (game.dead) {
+      const s = stats[stage] || (stats[stage] = { games: 0, total: 0, best: 0 });
+      s.games++; s.total += game.score; s.best = Math.max(s.best, game.score);
+      aiStats();
+      game = new Game(true);
+      return;
+    }
+    game.step(choose(BRAINS[stage], look(game, stage === 'far')));
+    if (game.dead) waiting = speed >= 20 ? 120 : 700;      // hold the ending on screen for a moment
+  }
+
+  // ---------- a person plays ----------
+  function turn(d) {
+    if (mode !== 'play') return;
+    if (game.dead) { newGame(); return; }
+    const from = queue.length ? queue[queue.length - 1] : game.d;
+    if (d === from && started) return;
+    if (d === (from + 2) % 4) return;                      // no reversing into yourself
+    if (queue.length < 2) queue.push(d);
+    if (!started) { started = true; overlay(''); clock = 0; }
+  }
+  function playTick() {
+    if (!started || game.dead) return;
+    game.move(queue.length ? queue.shift() : game.d);
+    if (game.dead) {
+      if (game.score > yourBest) {
+        yourBest = game.score;
+        try { localStorage.setItem('snake-ai-best', yourBest); } catch (e) {}
+      }
+      $('yBest').textContent = yourBest;
+      const verdict = game.score > 75 ? 'You beat its record of 75.' : game.score > 42 ? 'That beats its average of 42. Its record is 75.' : 'The AI averages 42. Its record is 75.';
+      overlay('<div><b>' + (game.dead === 'won' ? 'You filled the board' : 'You ' + WHY[game.dead]) + ' · ' + game.score + '</b>' + verdict + '<br>Press a key or tap to play again.</div>');
+    }
+  }
+  function overlay(html) { const o = $('overlay'); o.innerHTML = html; o.classList.toggle('on', !!html); }
+  function newGame() {
+    game = new Game(mode === 'ai'); queue = []; started = false; waiting = 0; clock = 0;
+    overlay(mode === 'play' ? '<div><b>Your turn</b>Press an arrow key or swipe to start.</div>' : '');
+  }
+
+  // ---------- loop ----------
+  function frame(now) {
+    const dt = Math.min(100, now - (last || now)); last = now;
+    if (mode === 'ai') {
+      if (waiting > 0) waiting -= dt;
+      else {
+        clock += dt;
+        const every = 1000 / (12 * speed);
+        let n = 0;
+        while (clock >= every && n < 40 && waiting <= 0) { clock -= every; aiTick(); n++; }
+      }
+    } else {
+      clock += dt;
+      if (clock >= 125) { clock = 0; playTick(); }
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- controls ----------
+  function press(group, attr, value) {
+    group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset[attr] === String(value)));
+  }
+  $('mode').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    mode = b.dataset.mode; press($('mode'), 'mode', mode);
+    app.className = mode;
+    $('label').textContent = mode === 'ai' ? STAGES[stage] : 'You';
+    $('sees').classList.toggle('on', mode === 'ai' && show);
+    newGame();
+  });
+  $('stages').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    stage = b.dataset.stage; press($('stages'), 'stage', stage);
+    $('label').textContent = STAGES[stage];
+    buildInputs(); aiStats(); newGame();
+  });
+  $('speed').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    speed = +b.dataset.speed; press($('speed'), 'speed', speed);
+  });
+  $('show').addEventListener('change', (e) => { show = e.target.checked; $('sees').classList.toggle('on', show); });
+  $('pad').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) turn(+b.dataset.d); });
+  $('overlay').addEventListener('click', () => { if (mode === 'play' && game.dead) newGame(); });
+
+  const KEYS = { ArrowUp: 0, ArrowRight: 1, ArrowDown: 2, ArrowLeft: 3, w: 0, d: 1, s: 2, a: 3, W: 0, D: 1, S: 2, A: 3 };
+  addEventListener('keydown', (e) => {
+    if (mode !== 'play' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key in KEYS) { e.preventDefault(); turn(KEYS[e.key]); }
+    else if (game.dead && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); newGame(); }
+  });
+  let touch = null;
+  const wrap = document.querySelector('.boardwrap');
+  wrap.addEventListener('touchstart', (e) => { touch = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  wrap.addEventListener('touchmove', (e) => {
+    if (mode !== 'play' || !touch) return;
+    e.preventDefault();
+    const dx = e.touches[0].clientX - touch[0], dy = e.touches[0].clientY - touch[1];
+    if (Math.abs(dx) < 22 && Math.abs(dy) < 22) return;
+    turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0));
+    touch = [e.touches[0].clientX, e.touches[0].clientY];
+  }, { passive: false });
+  wrap.addEventListener('touchend', () => { touch = null; });
+
+  $('yBest').textContent = yourBest;
+  buildInputs(); aiStats();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
